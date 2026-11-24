@@ -57,6 +57,7 @@ family:library:view offline_access`.
 | Folder | Title | cardId | Runtime |
 |---|---|---|---|
 | `farm-songs` | Farm Songs | `fsEQX` | 37m 44s |
+| `happy-songs` | Happy Songs | `fSupd` | 39m 48s |
 
 ## Manual alternative
 
