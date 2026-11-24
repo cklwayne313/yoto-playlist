@@ -1,0 +1,11 @@
+{
+  "title": "Old MacDonald and Other Pre-School Songs",
+  "artist": "Yoto Originals",
+  "description": "15 nursery rhymes for little ears.",
+  "cardId": "g3UgO",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}
