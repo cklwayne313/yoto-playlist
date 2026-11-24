@@ -1,0 +1,11 @@
+{
+  "title": "Singalong Songs",
+  "artist": "Caspar Babypants",
+  "description": "16 singalong songs for little ears.",
+  "cardId": "7fdTt",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

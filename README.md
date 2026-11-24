@@ -69,6 +69,16 @@ family:library:view offline_access`.
 | `sesame-street` | Sesame Street Favorite Songs! | `3ybLn` | 19m 00s |
 | `sing-and-dance-with-raffi` | Sing & Dance with Raffi | `5DIbI` | 17m 08s |
 | `super-simple-christmas` | Christmas Songs | `7bPQn` | 38m 31s |
+| `caspar-singalong` | Singalong Songs | `7fdTt` | 39m 51s |
+| `caspar-traditional` | Traditional Songs | `3KdD2` | 46m 15s |
+| `encanto` | Encanto | `B3JIx` | 31m 21s |
+| `frozen-2` | Frozen II | `grcuV` | 30m 20s |
+| `kidz-bop-party` | Kidz Bop Party Playlist! | `8PUBl` | 32m 40s |
+| `lion-king` | The Lion King | `hLyT8` | 45m 16s |
+| `moana` | Moana - The Songs | `3rr64` | 27m 56s |
+| `moana-2` | Moana 2 | `Hmxnt` | 31m 38s |
+| `sesame-elmo` | Elmo's World Songs! | `as5aM` | 16m 31s |
+| `tangled` | Songs from Tangled | `cj03K` | 21m 34s |
 
 ## Manual alternative
 

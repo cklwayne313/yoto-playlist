@@ -1,0 +1,11 @@
+{
+  "title": "Frozen II",
+  "artist": "Disney",
+  "description": "11 songs from Frozen II.",
+  "cardId": "grcuV",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Encanto",
+  "artist": "Disney",
+  "description": "9 songs from Encanto.",
+  "cardId": "B3JIx",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

@@ -1,0 +1,11 @@
+{
+  "title": "The Lion King",
+  "artist": "Disney",
+  "description": "12 songs from The Lion King.",
+  "cardId": "hLyT8",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

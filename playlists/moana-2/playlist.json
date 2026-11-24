@@ -1,0 +1,11 @@
+{
+  "title": "Moana 2",
+  "artist": "Disney",
+  "description": "16 songs from Moana 2.",
+  "cardId": "Hmxnt",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}
