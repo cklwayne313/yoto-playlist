@@ -59,6 +59,7 @@ family:library:view offline_access`.
 | `farm-songs` | Farm Songs | `fsEQX` | 37m 44s |
 | `happy-songs` | Happy Songs | `fSupd` | 39m 48s |
 | `nursery-rhymes` | Old MacDonald and Other Pre-School Songs | `g3UgO` | 32m 26s |
+| `cantonese-songs` | Cantonese Nursery Rhymes | `ar1ju` | 21m 12s |
 
 ## Manual alternative
 
