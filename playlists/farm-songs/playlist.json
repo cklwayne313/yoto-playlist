@@ -1,0 +1,11 @@
+{
+  "title": "Farm Songs",
+  "artist": "Super Simple Songs",
+  "description": "15 farm songs for little ears.",
+  "cardId": "fsEQX",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

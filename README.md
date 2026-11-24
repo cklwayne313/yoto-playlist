@@ -1,0 +1,71 @@
+# Yoto playlists
+
+Build kids' playlists locally, then upload them to a Yoto account with the
+official API. One folder per playlist, so adding the next one is copy-and-go.
+
+```
+playlist.py        # build / upload / verify / list playlists
+make_card.py       # audio prep: mono 44.1k/128k MP3, -16 LUFS, tags, zip
+yoto_upload.py     # OAuth (PKCE), cover/icon upload, playlist create/update
+icons-public.json  # all 519 public Yoto icons (title + mediaId)
+playlists/
+  farm-songs/
+    playlist.json  # title, artist, description, cardId, cover, icons, trim
+    audio/         # source tracks            (gitignored)
+    build/         # generated MP3s + zip     (gitignored)
+    cover.png
+    icons.json     # per-track icon map
+```
+
+## Adding a playlist
+
+```bash
+./playlist.py new dinosaur-songs --title "Dinosaur Songs" --artist "Super Simple Songs"
+# drop the MP3s into playlists/dinosaur-songs/audio/ and a square cover.png next to it
+./playlist.py build dinosaur-songs
+./playlist.py upload dinosaur-songs
+```
+
+`playlist.json` remembers the resulting `cardId`, so the next
+`./playlist.py upload dinosaur-songs` updates that playlist in place instead of
+creating a duplicate. `./playlist.py verify dinosaur-songs` prints what is
+actually stored on Yoto (chapters, durations, icons).
+
+## Icons
+
+- `icons.json` maps track number to an icon: `{"01": "yoto:#<mediaId>"}`.
+  Look up IDs by title in `icons-public.json`.
+- One custom icon for every chapter: add `--icon path.png` to `yoto_upload.py`.
+- Icons are 16x16; upload a large image and Yoto downscales it
+  (`autoConvert=true`). Simple, bold shapes read best.
+
+## Auth
+
+One-time: create a **public** OAuth client at <https://dashboard.yoto.dev> with
+redirect URL `http://127.0.0.1:8787/callback`.
+
+```bash
+./yoto_upload.py login --client-id <CLIENT_ID>
+```
+
+Tokens live in `.yoto-token.json` (mode 600, gitignored) and refresh
+automatically. Scopes: `user:content:manage user:content:view
+family:library:view offline_access`.
+
+## Current playlists
+
+| Folder | Title | cardId | Runtime |
+|---|---|---|---|
+| `farm-songs` | Farm Songs | `fsEQX` | 37m 44s |
+
+## Manual alternative
+
+Upload the MP3s from `build/` at <https://my.yotoplay.com> → *Make Your Own* →
+*Create playlist*. Fine for a one-off, but it won't track `cardId` for you.
+
+## Notes
+
+- Audio, builds and zips stay out of git (`.gitignore`); only scripts,
+  metadata, covers and icon maps are committed.
+- Uploads are SHA-256 deduplicated by Yoto, so re-running is cheap.
+- Only use audio you have the right to use.

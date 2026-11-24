@@ -1,0 +1,8 @@
+.yoto-token.json
+.yoto-client-id
+__pycache__/
+
+# source audio, generated builds and zips are local only
+playlists/*/audio/
+playlists/*/build/
+playlists/*/*.zip
