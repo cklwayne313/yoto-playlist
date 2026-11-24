@@ -1,0 +1,11 @@
+{
+  "title": "Blippi Vehicle Songs",
+  "artist": "Blippi",
+  "description": "12 vehicle songs for little ears.",
+  "cardId": "hPJFO",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

@@ -60,6 +60,15 @@ family:library:view offline_access`.
 | `happy-songs` | Happy Songs | `fSupd` | 39m 48s |
 | `nursery-rhymes` | Old MacDonald and Other Pre-School Songs | `g3UgO` | 32m 26s |
 | `cantonese-songs` | Cantonese Nursery Rhymes | `ar1ju` | 21m 12s |
+| `best-of-the-wiggles` | The Best of The Wiggles | `6oYkg` | 38m 03s |
+| `little-bo-peep` | Little Bo Peep and Other Pre-School Songs | `i0cxM` | 35m 41s |
+| `row-your-boat` | Row Your Boat and Other Pre-School Songs | `hntrr` | 36m 40s |
+| `sing-with-raffi` | Sing with Raffi | `2R9u4` | 20m 57s |
+| `blippi-vehicles` | Blippi Vehicle Songs | `hPJFO` | 34m 46s |
+| `doggyland` | Doggyland | `5CjQf` | 33m 38s |
+| `sesame-street` | Sesame Street Favorite Songs! | `3ybLn` | 19m 00s |
+| `sing-and-dance-with-raffi` | Sing & Dance with Raffi | `5DIbI` | 17m 08s |
+| `super-simple-christmas` | Christmas Songs | `7bPQn` | 38m 31s |
 
 ## Manual alternative
 

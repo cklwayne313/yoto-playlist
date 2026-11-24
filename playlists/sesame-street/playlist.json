@@ -1,0 +1,11 @@
+{
+  "title": "Sesame Street Favorite Songs!",
+  "artist": "Sesame Street",
+  "description": "10 favourite Sesame Street songs.",
+  "cardId": "3ybLn",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}
