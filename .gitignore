@@ -10,3 +10,6 @@ playlists/*/*.zip
 # icon-lab working art (source renders + 16px intermediates)
 icon-lab/src/
 icon-lab/icons16/
+
+# downloaded reference art from Yoto product pages
+icon-lab/ref/
