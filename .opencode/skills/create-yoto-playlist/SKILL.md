@@ -87,6 +87,19 @@ Fallbacks when there is no retail card:
 - generate custom 16x16 pixel art with `icon-lab/` (see its README section;
   `build_icons.py` then `apply_icons.py`).
 
+## Artwork-only updates
+
+Replace the cover on an existing card without touching chapters, audio or icons:
+
+```bash
+./playlist.py cover <name>            # uses playlists/<name>/cover.png
+./playlist.py cover <name> --cover new-art.jpg
+```
+
+Re-square the source art first (step 1). This patches `metadata.cover` only —
+do **not** re-run `upload` just for artwork, or the chapter icons get rebuilt
+from `icons.json`/defaults and the retail icons are lost.
+
 ## 5. Verify and commit
 
 ```bash

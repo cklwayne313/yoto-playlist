@@ -191,6 +191,32 @@ def cmd_official(args) -> None:
     run(cmd)
 
 
+
+def cmd_cover(args) -> None:
+    """Replace just the card artwork, leaving chapters and icons untouched."""
+    import types
+    import yoto_upload as y
+
+    d = playlist_dir(args)
+    cfg = config(d)
+    if not cfg.get("cardId"):
+        sys.exit(f"error: {args.name} has not been uploaded yet")
+    cover = args.cover or (d / cfg.get("cover", "cover.png"))
+    if not cover.exists():
+        sys.exit(f"error: cover not found: {cover}")
+    if args.dry_run:
+        print(f"{args.name}: would upload {cover}")
+        return
+
+    token = y.access_token(types.SimpleNamespace(client_id=None))
+    url = y.upload_cover(cover, token)
+    card = y.api("GET", f"/content/{cfg['cardId']}", token)["card"]
+    card.setdefault("metadata", {}).setdefault("cover", {})["imageL"] = url
+    card["cardId"] = cfg["cardId"]
+    y.api("POST", "/content", token, payload=card)
+    print(f"{args.name}: cover updated -> {url}")
+
+
 def cmd_verify(args) -> None:
     d = playlist_dir(args)
     cfg = config(d)
@@ -228,11 +254,15 @@ def main() -> None:
         ("verify", cmd_verify, "print the card as stored on Yoto"),
         ("status", cmd_status, "show local config"),
         ("official", cmd_official, "apply the matching retail card's icons"),
+        ("cover", cmd_cover, "replace the card artwork only"),
     ]:
         p = sub.add_parser(name, help=helptext)
         p.add_argument("name")
         if name == "verify":
             p.add_argument("--card-id")
+        if name == "cover":
+            p.add_argument("--cover", type=Path, help="image to use (default: the playlist's cover.png)")
+            p.add_argument("--dry-run", action="store_true")
         if name == "official":
             p.add_argument("--handle", help="product handle or full URL (skips the search)")
             p.add_argument("--domain", default="us", help="store locale for --handle")
@@ -243,7 +273,8 @@ def main() -> None:
     args = ap.parse_args()
     {"list": lambda a: cmd_list(),
      "new": cmd_new, "build": cmd_build, "upload": cmd_upload,
-     "verify": cmd_verify, "status": cmd_status, "official": cmd_official}[args.cmd](args)
+     "verify": cmd_verify, "status": cmd_status, "official": cmd_official,
+     "cover": cmd_cover}[args.cmd](args)
 
 
 if __name__ == "__main__":
