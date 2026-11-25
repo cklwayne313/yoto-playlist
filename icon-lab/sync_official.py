@@ -31,8 +31,11 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def official_tracks(handle: str) -> list[dict]:
-    url = f"https://us.yotoplay.com/products/{handle}"
+def official_tracks(handle: str, domain: str = "us") -> list[dict]:
+    if handle.startswith("http"):
+        url = handle
+    else:
+        url = f"https://{domain}.yotoplay.com/products/{handle}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     html = urllib.request.urlopen(req, timeout=60).read().decode(errors="replace")
     i = html.find('"trackList":[')
@@ -45,7 +48,9 @@ def official_tracks(handle: str) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("playlist")
-    ap.add_argument("--handle", required=True)
+    ap.add_argument("--handle", required=True,
+                    help="product handle or full product URL")
+    ap.add_argument("--domain", default="us", help="store locale: us, uk, eu, ca ...")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--min-ratio", type=float, default=0.85)
     args = ap.parse_args()
@@ -54,7 +59,7 @@ def main() -> None:
     cfg = json.loads((folder / "playlist.json").read_text())
     card_id = cfg.get("cardId") or y.die(f"{args.playlist} has no cardId")
 
-    off = official_tracks(args.handle)
+    off = official_tracks(args.handle, args.domain)
     keys = [(norm(t["title"]), t) for t in off if t.get("iconUrl")]
     if not keys:
         y.die("official tracks have no icons")
