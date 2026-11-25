@@ -6,3 +6,7 @@ __pycache__/
 playlists/*/audio/
 playlists/*/build/
 playlists/*/*.zip
+
+# icon-lab working art (source renders + 16px intermediates)
+icon-lab/src/
+icon-lab/icons16/

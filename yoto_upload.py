@@ -273,24 +273,20 @@ def upload_cover(path: Path, token: str) -> str:
 
 
 def upload_icon(path: Path, token: str) -> str:
-    """Upload a PNG/JPEG/GIF as a 16x16 playlist icon; returns `yoto:#mediaId`."""
-    boundary = "----yoto" + secrets.token_hex(12)
+    """Upload a PNG as a 16x16 playlist icon; returns `yoto:#mediaId`.
+
+    The API takes the raw image bytes (not multipart, despite older docs).
+    """
     ctype = {
         ".png": "image/png",
         ".gif": "image/gif",
         ".webp": "image/webp",
     }.get(path.suffix.lower(), "image/jpeg")
-    body = (
-        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; '
-        f'filename="{path.name}"\r\nContent-Type: {ctype}\r\n\r\n'
-    ).encode() + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
-
     q = urllib.parse.urlencode({"autoConvert": "true", "filename": path.stem})
     status, raw = request(
         "POST", f"{API}/media/displayIcons/user/me/upload?{q}",
-        body=body,
-        headers={"Authorization": f"Bearer {token}",
-                 "Content-Type": f"multipart/form-data; boundary={boundary}"},
+        body=path.read_bytes(),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": ctype},
         timeout=300,
     )
     if status >= 300:

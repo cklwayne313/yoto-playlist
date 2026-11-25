@@ -39,6 +39,25 @@ actually stored on Yoto (chapters, durations, icons).
 - Icons are 16x16; upload a large image and Yoto downscales it
   (`autoConvert=true`). Simple, bold shapes read best.
 
+## Custom pixel icons
+
+`icon-lab/` turns illustrations into exact 16x16 icons and applies them to a
+card, one icon per chapter:
+
+```bash
+cd icon-lab
+python3 build_icons.py src icons16 --crop 0.04   # snap to 16x16 + contact sheet
+python3 apply_icons.py farm-songs --dir icons16  # upload icons, patch the card
+python3 apply_icons.py farm-songs --dir icons16 --dry-run   # preview mapping
+```
+
+- `src/` holds the generated sprite art (gitignored); `sheet.png` previews the
+  set. The applied 16x16 icons are committed under `playlists/<name>/icons/`.
+- Icons are uploaded raw as PNGs (`autoConvert`) and referenced as
+  `yoto:#<mediaId>` on both chapter and track.
+- `apply_icons.py` patches the existing card in place: audio, titles and
+  chapter order are untouched.
+
 ## Auth
 
 One-time: create a **public** OAuth client at <https://dashboard.yoto.dev> with
