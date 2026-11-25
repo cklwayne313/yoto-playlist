@@ -1,0 +1,11 @@
+{
+  "title": "Animals",
+  "artist": "Yoto Originals",
+  "description": "10 animal songs for little ears.",
+  "cardId": "bS91e",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

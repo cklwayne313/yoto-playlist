@@ -1,0 +1,11 @@
+{
+  "title": "Food",
+  "artist": "Yoto Originals",
+  "description": "10 food songs for little ears.",
+  "cardId": "8C2qv",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

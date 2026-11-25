@@ -1,0 +1,11 @@
+{
+  "title": "Routines",
+  "artist": "Yoto Originals",
+  "description": "10 routine songs for little ears.",
+  "cardId": "cPguM",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Cantonese Songs",
+  "artist": "",
+  "description": "12 Cantonese songs for little ears.",
+  "cardId": "eaLXs",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

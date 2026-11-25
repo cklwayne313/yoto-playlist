@@ -1,0 +1,11 @@
+{
+  "title": "Silly Songs",
+  "artist": "Super Simple Songs",
+  "description": "15 silly songs for little ears.",
+  "cardId": "cMXX0",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

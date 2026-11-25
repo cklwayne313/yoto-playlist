@@ -106,6 +106,20 @@ family:library:view offline_access`.
 | `moana-2` | Moana 2 | `Hmxnt` | 31m 38s |
 | `sesame-elmo` | Elmo's World Songs! | `as5aM` | 16m 31s |
 | `tangled` | Songs from Tangled | `cj03K` | 21m 34s |
+| `bedtime-songs` | Bedtime Songs | `4mWnv` | 37m 25s |
+| `silly-songs` | Silly Songs | `cMXX0` | 40m 46s |
+| `super-simple-favourites` | My Favourites | `1oSyS` | 37m 08s |
+| `underwater-songs` | Underwater Songs | `abQS2` | 36m 37s |
+| `speech-therapy-english` | I'm So Happy | `bOOrn` | 27m 49s |
+| `speech-therapy-actions` | Actions | `4Kb4e` | 21m 13s |
+| `speech-therapy-animals` | Animals | `bS91e` | 27m 42s |
+| `speech-therapy-feelings` | Feelings | `3qj9w` | 23m 29s |
+| `speech-therapy-food` | Food | `8C2qv` | 23m 23s |
+| `speech-therapy-routines` | Routines | `cPguM` | 20m 09s |
+| `speech-therapy-social` | Social | `fGXSP` | 21m 10s |
+| `speech-therapy-cantonese` | Cantonese Songs | `eaLXs` | 23m 39s |
+| `speech-therapy-cantonese-animals` | 動物歌 | `gaXU1` | 21m 57s |
+| `speech-therapy-cantonese-routines` | 日常歌 | `9sA21` | 20m 49s |
 
 ## Manual alternative
 

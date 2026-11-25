@@ -1,0 +1,11 @@
+{
+  "title": "Bedtime Songs",
+  "artist": "Super Simple Songs",
+  "description": "15 bedtime songs for little ears.",
+  "cardId": "4mWnv",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}
