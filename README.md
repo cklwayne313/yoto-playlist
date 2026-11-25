@@ -24,6 +24,7 @@ playlists/
 # drop the MP3s into playlists/dinosaur-songs/audio/ and a square cover.png next to it
 ./playlist.py build dinosaur-songs
 ./playlist.py upload dinosaur-songs
+./playlist.py official dinosaur-songs   # retail card icons, if one exists
 ```
 
 `playlist.json` remembers the resulting `cardId`, so the next

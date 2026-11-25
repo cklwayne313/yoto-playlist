@@ -155,6 +155,42 @@ def cmd_upload(args) -> None:
             print(f"saved cardId {card_id} to playlists/{args.name}/playlist.json")
 
 
+
+def cmd_official(args) -> None:
+    """Apply the retail card's icons if we can confidently match one."""
+    d = playlist_dir(args)
+    cfg = config(d)
+    if not cfg.get("cardId"):
+        sys.exit(f"error: {args.name} has not been uploaded yet")
+
+    handle, domain = args.handle, args.domain
+    if not handle:
+        out = subprocess.run(
+            [sys.executable, str(HERE / "icon-lab" / "find_card.py"), args.name, "--json"],
+            capture_output=True, text=True,
+        )
+        if out.returncode != 0:
+            sys.exit(out.stderr.strip() or "error: card search failed")
+        results = json.loads(out.stdout or "[]")
+        if not results:
+            sys.exit(f"no retail card found for {cfg['title']!r}")
+        best = results[0]
+        print(f"best candidate: {best['domain']}/{best['handle']} "
+              f"(title {best['title_score']:.2f}, tracks {best['match']:.2f})")
+        if best["match"] < args.min_match:
+            for r in results[:5]:
+                print(f"  {r['match']:.2f} {r['domain']}/{r['handle']}  {r['title']}")
+            sys.exit(f"no confident match (needs {args.min_match:.0%}); "
+                     "pass --handle to force one")
+        handle, domain = best["handle"], best["domain"]
+
+    cmd = [sys.executable, str(HERE / "icon-lab" / "sync_official.py"),
+           args.name, "--handle", handle, "--domain", domain]
+    if not args.dry_run:
+        cmd.append("--apply")
+    run(cmd)
+
+
 def cmd_verify(args) -> None:
     d = playlist_dir(args)
     cfg = config(d)
@@ -191,16 +227,23 @@ def main() -> None:
         ("upload", cmd_upload, "create or update the Yoto playlist"),
         ("verify", cmd_verify, "print the card as stored on Yoto"),
         ("status", cmd_status, "show local config"),
+        ("official", cmd_official, "apply the matching retail card's icons"),
     ]:
         p = sub.add_parser(name, help=helptext)
         p.add_argument("name")
         if name == "verify":
             p.add_argument("--card-id")
+        if name == "official":
+            p.add_argument("--handle", help="product handle or full URL (skips the search)")
+            p.add_argument("--domain", default="us", help="store locale for --handle")
+            p.add_argument("--min-match", type=float, default=0.8,
+                           help="required fraction of tracks matched (default 0.8)")
+            p.add_argument("--dry-run", action="store_true")
 
     args = ap.parse_args()
     {"list": lambda a: cmd_list(),
      "new": cmd_new, "build": cmd_build, "upload": cmd_upload,
-     "verify": cmd_verify, "status": cmd_status}[args.cmd](args)
+     "verify": cmd_verify, "status": cmd_status, "official": cmd_official}[args.cmd](args)
 
 
 if __name__ == "__main__":
