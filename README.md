@@ -49,7 +49,14 @@ cd icon-lab
 python3 build_icons.py src icons16 --crop 0.04   # snap to 16x16 + contact sheet
 python3 apply_icons.py farm-songs --dir icons16  # upload icons, patch the card
 python3 apply_icons.py farm-songs --dir icons16 --dry-run   # preview mapping
+python3 sync_official.py <playlist> --handle <product-handle> [--apply]
 ```
+
+`sync_official.py` reads the tracklist (title + 16x16 icon) from the matching
+product page at us.yotoplay.com, matches chapters by title, and applies those
+icons, saving them under `playlists/<name>/icons/`. Used for the 19 playlists
+that correspond to retail cards; `happy-songs`, `cantonese-songs` and the two
+Caspar Babypants albums have no matching retail card.
 
 - `src/` holds the generated sprite art (gitignored); `sheet.png` previews the
   set. The applied 16x16 icons are committed under `playlists/<name>/icons/`.
