@@ -1,0 +1,11 @@
+{
+  "title": "\u904a\u6232\u6b4c",
+  "artist": "HimHim",
+  "description": "14 Cantonese play songs for little ears.",
+  "cardId": "i8Kiu",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

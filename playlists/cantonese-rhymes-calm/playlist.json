@@ -1,0 +1,11 @@
+{
+  "title": "\u6162\u6162\u6b4c",
+  "artist": "HimHim",
+  "description": "14 gentle Cantonese rhymes for little ears.",
+  "cardId": "aplJp",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

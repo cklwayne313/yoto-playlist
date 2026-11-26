@@ -1,0 +1,11 @@
+{
+  "title": "\u793e\u5340\u82f1\u96c4",
+  "artist": "HimHim",
+  "description": "7 Cantonese songs about community helpers.",
+  "cardId": "99ne4",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

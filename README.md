@@ -121,6 +121,20 @@ family:library:view offline_access`.
 | `speech-therapy-cantonese` | Cantonese Songs | `eaLXs` | 23m 39s |
 | `speech-therapy-cantonese-animals` | 動物歌 | `gaXU1` | 21m 57s |
 | `speech-therapy-cantonese-routines` | 日常歌 | `9sA21` | 20m 49s |
+| `cantonese-christmas-songs` | 聖誕歌 | `2CgGf` | 29m 52s |
+| `cantonese-animal-songs` | 動物朋友 | `1o3zW` | 19m 54s |
+| `cantonese-community-songs` | 社區英雄 | `99ne4` | 15m 37s |
+| `cantonese-concept-songs` | 認知歌 | `7lPpq` | 13m 40s |
+| `cantonese-dinosaur-songs` | 恐龍歌 | `3pj8v` | 7m 32s |
+| `cantonese-faith-songs` | 跟隨歌 | `8oSMf` | 30m 37s |
+| `cantonese-happy-songs` | 開心歌 | `i1DOp` | 24m 14s |
+| `cantonese-life-songs` | 生活歌 | `f3Ewf` | 22m 49s |
+| `cantonese-movement-songs` | 動作歌 | `fArHb` | 17m 42s |
+| `cantonese-play-songs` | 遊戲歌 | `i8Kiu` | 33m 29s |
+| `cantonese-rhymes-active` | 跳跳歌 | `5ruyX` | 36m 56s |
+| `cantonese-rhymes-calm` | 慢慢歌 | `aplJp` | 39m 43s |
+| `cantonese-singles` | 精選歌 | `70yuv` | 38m 34s |
+| `cantonese-transport-songs` | 交通工具 | `7kNzN` | 31m 45s |
 
 ## Manual alternative
 
