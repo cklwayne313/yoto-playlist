@@ -118,7 +118,7 @@ family:library:view offline_access`.
 | `speech-therapy-food` | Food | `8C2qv` | 23m 23s |
 | `speech-therapy-routines` | Routines | `cPguM` | 20m 09s |
 | `speech-therapy-social` | Social | `fGXSP` | 21m 10s |
-| `speech-therapy-cantonese` | Cantonese Songs | `eaLXs` | 23m 39s |
+| `speech-therapy-cantonese` | 說話歌 | `eaLXs` | 23m 39s |
 | `speech-therapy-cantonese-animals` | 動物歌 | `gaXU1` | 21m 57s |
 | `speech-therapy-cantonese-routines` | 日常歌 | `9sA21` | 20m 49s |
 | `cantonese-christmas-songs` | 聖誕歌 | `2CgGf` | 29m 52s |
