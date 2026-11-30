@@ -88,9 +88,18 @@ build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選�
 build_cjk cantonese-transport-songs   '#234462' 嘉芙姐姐 "$JIA"  140 交通工具
 build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
-build_cjk speech-therapy-cantonese-routines '#FDF1B9' 學前 "$YIN" 140 日常歌
 
-# 聖誕歌 is the one optical exception. Its hat sits high and wide, so the title
+# 日常歌 was repainted as a morning scene (the sleep-story dinosaur waking up),
+# so its title moved from cream to the house green and its band stops at the
+# head, which now sits at 31% rather than 34%.
+python3 "$S/build_cover.py" \
+  --bg "$A/speech-therapy-cantonese-routines-plate.jpg" --font "$CJK" --jitter 0.35 \
+  --title-bottom 0.31 --max-size 140 \
+  --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
+  --title 日常歌 --colour '#235325' \
+  --out "$P/speech-therapy-cantonese-routines/cover.jpg"
+
+# 聖誕歌 is the other optical exception. Its hat sits high and wide, so the title
 # is capped at 124 px and lifted 16 px: measured between the *visible* mark and
 # the brim, that is where the two gaps read equal. Everything else stays on the
 # geometric centring.
