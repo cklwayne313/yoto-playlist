@@ -82,12 +82,20 @@ build_cjk cantonese-happy-songs       '#B4401C' 志安哥哥 "$ZHI"  140 開心�
 build_cjk cantonese-life-songs        '#0D534D' 志安哥哥 "$ZHI"  140 生活歌
 build_cjk cantonese-movement-songs    '#7F2644' 嘉芙姐姐 "$JIA"  140 動作歌
 build_cjk cantonese-play-songs        '#12544F' 志安哥哥 "$ZHI"  140 遊戲歌
-build_cjk cantonese-rhymes-active     '#A93E23' 天晴童謠 "$TIAN" 140 跳跳歌
 build_cjk cantonese-rhymes-calm       '#312F5F' 天晴童謠 "$TIAN" 140 慢慢歌
 build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選歌
 build_cjk cantonese-transport-songs   '#234462' 嘉芙姐姐 "$JIA"  140 交通工具
 build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
+
+# 跳跳歌 uses Jim Field's mid-jump frog, whose eyes sit at 38%, so its band
+# stops there rather than at the usual 34%.
+python3 "$S/build_cover.py" \
+  --bg "$A/cantonese-rhymes-active-plate.jpg" --font "$CJK" --jitter 0.35 \
+  --title-bottom 0.37 --max-size 140 \
+  --series 天晴童謠 --series-colour "$TIAN" --series-size "$SERIES_SIZE" \
+  --title 跳跳歌 --colour '#A93E23' \
+  --out "$P/cantonese-rhymes-active/cover.jpg"
 
 # 日常歌 was repainted as a morning scene (the sleep-story dinosaur waking up),
 # so its title moved from cream to the house green and its band stops at the
