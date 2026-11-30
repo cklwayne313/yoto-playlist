@@ -84,9 +84,19 @@ build_cjk cantonese-movement-songs    '#7F2644' 嘉芙姐姐 "$JIA"  140 動作�
 build_cjk cantonese-play-songs        '#12544F' 志安哥哥 "$ZHI"  140 遊戲歌
 build_cjk cantonese-rhymes-calm       '#312F5F' 天晴童謠 "$TIAN" 140 慢慢歌
 build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選歌
-build_cjk cantonese-transport-songs   '#234462' 嘉芙姐姐 "$JIA"  140 交通工具
 build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
+
+# 交通工具 is painted as one street scene rather than a composited bus. The bus
+# is mid-ground, so its roof sits at ~55%: the title stays in the open sky and
+# the street carries the eye down to it. Forcing the head to 33% would zoom the
+# street and lose the shophouses that make it read as Hong Kong.
+python3 "$S/build_cover.py" \
+  --bg "$A/cantonese-transport-songs-plate.jpg" --font "$CJK" --jitter 0.35 \
+  --title-bottom 0.34 --max-size 140 \
+  --series 嘉芙姐姐 --series-colour "$JIA" --series-size "$SERIES_SIZE" \
+  --title 交通工具 --colour '#234462' \
+  --out "$P/cantonese-transport-songs/cover.jpg"
 
 # 跳跳歌 uses Jim Field's mid-jump frog, whose eyes sit at 38%, so its band
 # stops there rather than at the usual 34%.
