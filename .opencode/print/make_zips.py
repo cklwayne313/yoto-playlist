@@ -48,6 +48,12 @@ def main():
     pack("yoto-labels-top20-54x85.5.zip",
          [(f"{i:02d}-{f}.jpg", os.path.join(VENDOR, "trim", f + ".jpg"))
           for i, f in enumerate(folders[:20], 1)])
+    pack("yoto-labels-21-40-54x85.5.zip",
+         [(f"{i:02d}-{f}.jpg", os.path.join(VENDOR, "trim", f + ".jpg"))
+          for i, f in enumerate(folders[20:40], 21)])
+    pack("yoto-labels-41-51-54x85.5.zip",
+         [(f"{i:02d}-{f}.jpg", os.path.join(VENDOR, "trim", f + ".jpg"))
+          for i, f in enumerate(folders[40:], 41)])
 
 
 if __name__ == "__main__":
