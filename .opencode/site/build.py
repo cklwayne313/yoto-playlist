@@ -207,6 +207,7 @@ CUSTOM_COVERS = {
     "cantonese-rhymes-calm",
     "cantonese-nursery-rhymes",
     "speech-therapy-cantonese",
+    "classic-christmas",
 }
 
 
@@ -220,6 +221,7 @@ SERIES = {
     "farm-songs": ("Super Simple", "super-simple"),
     "super-simple-christmas": ("Super Simple", "super-simple"),
     "super-simple-favourites": ("Super Simple", "super-simple"),
+    "classic-christmas": ("Christmas", "christmas"),
 
     "moana": ("Disney", "disney"),
     "moana-2": ("Disney", "disney"),

@@ -87,6 +87,16 @@ build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選�
 build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
 
+# Classic Christmas composites the publisher's Snowman rather than repainting him:
+# white pencil on white snow only survives as the exact Raymond Briggs art.
+python3 "$S/build_cover.py" \
+  --bg "$A/classic-christmas-plate.jpg" \
+  --char "$A/classic-christmas-character.png" \
+  --char-top 0.35 --char-bottom 0.0 \
+  --title-bottom 0.34 --max-size 128 \
+  --title CLASSIC CHRISTMAS --colour '#FBF3DE' \
+  --out "$P/classic-christmas/cover.jpg"
+
 # 交通工具 is painted as one street scene rather than a composited bus. The bus
 # is mid-ground, so its roof sits at ~55%: the title stays in the open sky and
 # the street carries the eye down to it. Forcing the head to 33% would zoom the

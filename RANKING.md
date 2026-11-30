@@ -47,40 +47,41 @@ Last checked: **26 Nov 2026**.
 | 14 | `cantonese-singles` | 18 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | 精選歌 — the loose ones: 早晨歌, 拜拜歌, 排隊歌, the postman, the festivals. Completes his 100-song catalogue alongside the five albums. |
 | 15 | `cantonese-rhymes-calm` | 14 | ★★★★☆ | ★★★★☆ | ★★☆☆☆ | GOOD | 慢慢歌 — the same channel's slower, wordier songs. For winding down and hearing tone, not for joining in yet. |
 | 16 | `cantonese-christmas-songs` | 11 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | 聖誕歌 — his Christmas album, the most story-like of the Cantonese set. Four weeks of the year it is the best card on the shelf; the other eleven months it is the one you put away. |
-| 17 | `speech-therapy-actions` | 10 | ★★★★★ | ★★★★★ | — | CORE | Ten Noodle & Pals verb songs — Super Simple's own recordings, one verb each, and a gesture to copy on every line. |
-| 18 | `speech-therapy-animals` | 10 | ★★★★★ | ★★★★★ | — | CORE | Naming and sound imitation, ending in Old MacDonald. |
-| 19 | `speech-therapy-food` | 10 | ★★★★★ | ★★★★★ | — | CORE | Yes/no and choosing, usable at the table tonight. |
-| 20 | `speech-therapy-routines` | 10 | ★★★★★ | ★★★★★ | — | CORE | One routine a week: shoes, teeth, hands, bath, tidy, bed. Below the Cantonese routines card because that one already does this in his home language. |
-| 21 | `speech-therapy-social` | 10 | ★★★★★ | ★★★★☆ | — | CORE | Name, please, turns, thank you, bye — whole phrases, so it lands after single words and routines, not before them. |
-| 22 | `speech-therapy-feelings` | 10 | ★★★★★ | ★★★☆☆ | — | CORE | Names the feeling, then gives him a way to settle. Emotion words are the last to arrive, so this is the gentlest of the therapy cards. |
-| 23 | `speech-therapy-english` | 12 | ★★★★★ | ★★★★★ | — | CORE | What EI SLPs actually name, with a language target per track. A survey of the cards above rather than a target of its own, so it sits last of the therapy set. |
-| 24 | `sing-with-raffi` | 10 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | The best English speech input you own: slow, one clear voice, every duration exact. |
-| 25 | `caspar-traditional` | 20 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | Acoustic, unhurried, traditional rhymes. Durations within 3 seconds. |
-| 26 | `sing-and-dance-with-raffi` | 10 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | Action songs — he can do them before he can say them. |
-| 27 | `caspar-singalong` | 16 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | Same acoustic feel, with call-and-response built in. |
-| 28 | `super-simple-favourites` | 16 | ★★★★★ | ★★★★★ | ★★★★☆ | CORE | Your six plus routines and body parts. Five match the card to the second. |
-| 29 | `farm-songs` | 15 | ★★★★☆ | ★★★★★ | ★★★★☆ | GOOD | Super Simple, animal names and sounds. The Old MacDonald pause — animal sound, then silence, then he tries — is the best late-talker move in the whole library. |
-| 30 | `underwater-songs` | 14 | ★★★★☆ | ★★★★★ | ★★★★☆ | GOOD | Sea nouns, colours and counting, one idea per line. Finny uploads run slightly long. |
-| 31 | `happy-songs` | 14 | ★★★★☆ | ★★★★☆ | ★★★★★ | GOOD | 13 of 14 durations match exactly. Feelings, greetings and "here you are, thank you" — singable versions of the therapy targets. |
-| 32 | `bedtime-songs` | 15 | ★★★★☆ | ★★★★★ | ★★★★☆ | GOOD | Low word density by design, but the same routine words at the same time every night is how they stick. End of the day, not teaching. |
-| 33 | `row-your-boat` | 15 | ★★★★☆ | ★★★★☆ | ★★☆☆☆ | GOOD | Action songs — he does the rowing long before he can say the line, which is the order imitation comes in. Recordings differ from the card. |
-| 34 | `little-bo-peep` | 15 | ★★★★☆ | ★★★★☆ | ★★☆☆☆ | GOOD | Sequence songs: every verse repeats the one before, so the repetition is built in and there is a pause where the next word goes. Yoto Original, so recordings differ. |
-| 35 | `pre-school-songs` | 15 | ★★★★☆ | ★★★★☆ | ★★☆☆☆ | GOOD | Traditional rhymes, but the weakest of the pre-school trio: same repertoire the Super Simple cards already cover, different recordings. |
-| 36 | `super-simple-christmas` | 15 | ★★★★☆ | ★★★★☆ | ★★★★★ | GOOD | Same quality as the other Super Simple cards, with festive nouns he will hear everywhere in December. December card, so it sits below the all-year set despite matching it on score. |
-| 37 | `doggyland` | 17 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | Short, repetitive, affirmations and social scripts. Busier beats than Raffi. |
-| 38 | `silly-songs` | 15 | ★★★★☆ | ★★★★☆ | ★★★★☆ | FUN | Nonsense and wrong words. Not vocabulary — but spotting the wrong word is prediction, and prediction is what fill-in-the-blank singing runs on. He asks for it by name, which pulls it this far up on its own. |
-| 39 | `sesame-elmo` | 10 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | Elmo's World songs, all official, action-based — but Elmo talks fast, so the words blur together. |
-| 40 | `sesame-street` | 10 | ★★★★☆ | ★★★☆☆ | ★★★★☆ | GOOD | The ABC and number tracks do the language work, but the vocals run fast and overlap. Better once he is talking more. |
-| 41 | `blippi-vehicles` | 12 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | Concrete vocabulary (dig, lift, spray), but screen-show energy. |
-| 42 | `best-of-the-wiggles` | 20 | ★★★☆☆ | ★★★★☆ | ★★★★☆ | GOOD | Movement first. Use when he is restless, not to wind down. |
-| 43 | `cantonese-faith-songs` | 7 | ★★★☆☆ | ★★☆☆☆ | ★★★★☆ | LATER | 跟隨歌 — his faith album. Wordy, and one track runs twelve minutes, so it waits until he can sit through a story. Cantonese, so it comes before the Disney cards despite the age. |
-| 44 | `moana-2` | 16 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | 3-minute pop songs, dense lyrics. Great in the car. |
-| 45 | `frozen-2` | 11 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | Same: exact songs, not speech material. |
-| 46 | `encanto` | 9 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | Same. |
-| 47 | `moana` | 13 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | Same. |
-| 48 | `tangled` | 9 | ★★☆☆☆ | ★★★★☆ | ★★★★☆ | FUN | A few reprises only exist on soundtrack uploaders. |
-| 49 | `lion-king` | 12 | ★★☆☆☆ | ★★★☆☆ | ★★★★☆ | FUN | Includes tense score cues; skip those at bedtime. |
-| 50 | `kidz-bop-party` | 10 | ★★☆☆☆ | ★☆☆☆☆ | ★★★★★ | LATER | Perfect links, but it is 5–8 material. Two years early; it is the only card here that is simply the wrong age. |
+| 17 | `classic-christmas` | 14 | ★★★★☆ | ★★★★★ | ★★★★☆ | GOOD | Classic Christmas — fourteen traditional carols in one children's-choir recording, Jingle Bells through Silent Night. The English counterpart to 聖誕歌; a December card, so it lives beside it rather than in the all-year set. |
+| 18 | `speech-therapy-actions` | 10 | ★★★★★ | ★★★★★ | — | CORE | Ten Noodle & Pals verb songs — Super Simple's own recordings, one verb each, and a gesture to copy on every line. |
+| 19 | `speech-therapy-animals` | 10 | ★★★★★ | ★★★★★ | — | CORE | Naming and sound imitation, ending in Old MacDonald. |
+| 20 | `speech-therapy-food` | 10 | ★★★★★ | ★★★★★ | — | CORE | Yes/no and choosing, usable at the table tonight. |
+| 21 | `speech-therapy-routines` | 10 | ★★★★★ | ★★★★★ | — | CORE | One routine a week: shoes, teeth, hands, bath, tidy, bed. Below the Cantonese routines card because that one already does this in his home language. |
+| 22 | `speech-therapy-social` | 10 | ★★★★★ | ★★★★☆ | — | CORE | Name, please, turns, thank you, bye — whole phrases, so it lands after single words and routines, not before them. |
+| 23 | `speech-therapy-feelings` | 10 | ★★★★★ | ★★★☆☆ | — | CORE | Names the feeling, then gives him a way to settle. Emotion words are the last to arrive, so this is the gentlest of the therapy cards. |
+| 24 | `speech-therapy-english` | 12 | ★★★★★ | ★★★★★ | — | CORE | What EI SLPs actually name, with a language target per track. A survey of the cards above rather than a target of its own, so it sits last of the therapy set. |
+| 25 | `sing-with-raffi` | 10 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | The best English speech input you own: slow, one clear voice, every duration exact. |
+| 26 | `caspar-traditional` | 20 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | Acoustic, unhurried, traditional rhymes. Durations within 3 seconds. |
+| 27 | `sing-and-dance-with-raffi` | 10 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | Action songs — he can do them before he can say them. |
+| 28 | `caspar-singalong` | 16 | ★★★★★ | ★★★★★ | ★★★★★ | CORE | Same acoustic feel, with call-and-response built in. |
+| 29 | `super-simple-favourites` | 16 | ★★★★★ | ★★★★★ | ★★★★☆ | CORE | Your six plus routines and body parts. Five match the card to the second. |
+| 30 | `farm-songs` | 15 | ★★★★☆ | ★★★★★ | ★★★★☆ | GOOD | Super Simple, animal names and sounds. The Old MacDonald pause — animal sound, then silence, then he tries — is the best late-talker move in the whole library. |
+| 31 | `underwater-songs` | 14 | ★★★★☆ | ★★★★★ | ★★★★☆ | GOOD | Sea nouns, colours and counting, one idea per line. Finny uploads run slightly long. |
+| 32 | `happy-songs` | 14 | ★★★★☆ | ★★★★☆ | ★★★★★ | GOOD | 13 of 14 durations match exactly. Feelings, greetings and "here you are, thank you" — singable versions of the therapy targets. |
+| 33 | `bedtime-songs` | 15 | ★★★★☆ | ★★★★★ | ★★★★☆ | GOOD | Low word density by design, but the same routine words at the same time every night is how they stick. End of the day, not teaching. |
+| 34 | `row-your-boat` | 15 | ★★★★☆ | ★★★★☆ | ★★☆☆☆ | GOOD | Action songs — he does the rowing long before he can say the line, which is the order imitation comes in. Recordings differ from the card. |
+| 35 | `little-bo-peep` | 15 | ★★★★☆ | ★★★★☆ | ★★☆☆☆ | GOOD | Sequence songs: every verse repeats the one before, so the repetition is built in and there is a pause where the next word goes. Yoto Original, so recordings differ. |
+| 36 | `pre-school-songs` | 15 | ★★★★☆ | ★★★★☆ | ★★☆☆☆ | GOOD | Traditional rhymes, but the weakest of the pre-school trio: same repertoire the Super Simple cards already cover, different recordings. |
+| 37 | `super-simple-christmas` | 15 | ★★★★☆ | ★★★★☆ | ★★★★★ | GOOD | Same quality as the other Super Simple cards, with festive nouns he will hear everywhere in December. December card, so it sits below the all-year set despite matching it on score. |
+| 38 | `doggyland` | 17 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | Short, repetitive, affirmations and social scripts. Busier beats than Raffi. |
+| 39 | `silly-songs` | 15 | ★★★★☆ | ★★★★☆ | ★★★★☆ | FUN | Nonsense and wrong words. Not vocabulary — but spotting the wrong word is prediction, and prediction is what fill-in-the-blank singing runs on. He asks for it by name, which pulls it this far up on its own. |
+| 40 | `sesame-elmo` | 10 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | Elmo's World songs, all official, action-based — but Elmo talks fast, so the words blur together. |
+| 41 | `sesame-street` | 10 | ★★★★☆ | ★★★☆☆ | ★★★★☆ | GOOD | The ABC and number tracks do the language work, but the vocals run fast and overlap. Better once he is talking more. |
+| 42 | `blippi-vehicles` | 12 | ★★★★☆ | ★★★★☆ | ★★★★☆ | GOOD | Concrete vocabulary (dig, lift, spray), but screen-show energy. |
+| 43 | `best-of-the-wiggles` | 20 | ★★★☆☆ | ★★★★☆ | ★★★★☆ | GOOD | Movement first. Use when he is restless, not to wind down. |
+| 44 | `cantonese-faith-songs` | 7 | ★★★☆☆ | ★★☆☆☆ | ★★★★☆ | LATER | 跟隨歌 — his faith album. Wordy, and one track runs twelve minutes, so it waits until he can sit through a story. Cantonese, so it comes before the Disney cards despite the age. |
+| 45 | `moana-2` | 16 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | 3-minute pop songs, dense lyrics. Great in the car. |
+| 46 | `frozen-2` | 11 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | Same: exact songs, not speech material. |
+| 47 | `encanto` | 9 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | Same. |
+| 48 | `moana` | 13 | ★★☆☆☆ | ★★★★☆ | ★★★★★ | FUN | Same. |
+| 49 | `tangled` | 9 | ★★☆☆☆ | ★★★★☆ | ★★★★☆ | FUN | A few reprises only exist on soundtrack uploaders. |
+| 50 | `lion-king` | 12 | ★★☆☆☆ | ★★★☆☆ | ★★★★☆ | FUN | Includes tense score cues; skip those at bedtime. |
+| 51 | `kidz-bop-party` | 10 | ★★☆☆☆ | ★☆☆☆☆ | ★★★★★ | LATER | Perfect links, but it is 5–8 material. Two years early; it is the only card here that is simply the wrong age. |
 
 ## What the order means
 

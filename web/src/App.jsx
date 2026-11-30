@@ -7,7 +7,7 @@ const BASE = import.meta.env.BASE_URL
 const LANGS = [['all', 'All'], ['cantonese', 'Cantonese'], ['english', 'English']]
 const SERIES = [['all', 'All series'], ['zeongogo', '志安哥哥'], ['kafoo', '嘉芙姐姐'],
   ['sunshine', '天晴童謠'], ['therapy', 'Pre-school'], ['super-simple', 'Super Simple'],
-  ['disney', 'Disney'], ['other', 'Other']]
+  ['disney', 'Disney'], ['christmas', 'Christmas'], ['other', 'Other']]
 const LENGTHS = [['all', 'Any length'], ['short', 'Under 20 min'], ['mid', '20–35 min'], ['long', '35 min +']]
 const USES = [['all', 'Any use'], ['table', 'Table'], ['bath', 'Bath'], ['bedtime', 'Bedtime'],
   ['car', 'Car'], ['play', 'Play'], ['anywhere', 'Anywhere']]
