@@ -240,6 +240,29 @@ def cmd_cover(args) -> None:
     print(f"{args.name}: cover updated -> {url}")
 
 
+def cmd_delete(args) -> None:
+    """Delete the card on Yoto and remove the local playlist folder."""
+    import shutil
+    import types
+    import yoto_upload as y
+
+    d = playlist_dir(args)
+    cfg = config(d)
+    if args.dry_run:
+        print(f"{args.name}: would delete card {cfg.get('cardId') or '(none)'} and {d}")
+        return
+    if not args.yes:
+        sys.exit(f"refusing to delete {args.name} without --yes")
+
+    card_id = cfg.get("cardId")
+    if card_id:
+        token = y.access_token(types.SimpleNamespace(client_id=None))
+        y.api("DELETE", f"/content/{card_id}", token)
+        print(f"{args.name}: deleted card {card_id} from Yoto")
+    shutil.rmtree(d)
+    print(f"{args.name}: removed {d}")
+
+
 def cmd_verify(args) -> None:
     d = playlist_dir(args)
     cfg = config(d)
@@ -279,11 +302,15 @@ def main() -> None:
         ("official", cmd_official, "apply the matching retail card's icons"),
         ("cover", cmd_cover, "replace the card artwork only"),
         ("title", cmd_title, "rename the card only"),
+        ("delete", cmd_delete, "delete the card and local folder"),
     ]:
         p = sub.add_parser(name, help=helptext)
         p.add_argument("name")
         if name == "verify":
             p.add_argument("--card-id")
+        if name == "delete":
+            p.add_argument("--yes", action="store_true", help="confirm deletion")
+            p.add_argument("--dry-run", action="store_true")
         if name == "title":
             p.add_argument("--title", required=True)
             p.add_argument("--dry-run", action="store_true")
@@ -301,7 +328,7 @@ def main() -> None:
     {"list": lambda a: cmd_list(),
      "new": cmd_new, "build": cmd_build, "upload": cmd_upload,
      "verify": cmd_verify, "status": cmd_status, "official": cmd_official,
-     "cover": cmd_cover, "title": cmd_title}[args.cmd](args)
+     "cover": cmd_cover, "title": cmd_title, "delete": cmd_delete}[args.cmd](args)
 
 
 if __name__ == "__main__":

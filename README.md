@@ -26,6 +26,8 @@ playlists/
 ./playlist.py upload dinosaur-songs
 ./playlist.py official dinosaur-songs   # retail card icons, if one exists
 ./playlist.py cover dinosaur-songs      # artwork-only update
+./playlist.py title dinosaur-songs --title "New Title"
+./playlist.py delete dinosaur-songs --yes   # delete the card + folder
 ```
 
 `playlist.json` remembers the resulting `cardId`, so the next
@@ -125,7 +127,6 @@ family:library:view offline_access`.
 | `cantonese-animal-songs` | 動物朋友 | `1o3zW` | 19m 54s |
 | `cantonese-community-songs` | 社區英雄 | `99ne4` | 15m 37s |
 | `cantonese-concept-songs` | 認知歌 | `7lPpq` | 13m 40s |
-| `cantonese-dinosaur-songs` | 恐龍歌 | `3pj8v` | 7m 32s |
 | `cantonese-faith-songs` | 跟隨歌 | `8oSMf` | 30m 37s |
 | `cantonese-happy-songs` | 開心歌 | `i1DOp` | 24m 14s |
 | `cantonese-life-songs` | 生活歌 | `f3Ewf` | 22m 49s |

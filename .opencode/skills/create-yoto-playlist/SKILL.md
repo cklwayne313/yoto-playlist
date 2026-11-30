@@ -105,6 +105,13 @@ Replace the cover on an existing card without touching chapters, audio or icons:
 ./playlist.py title <name> --title "New Title"   # rename only
 ```
 
+To remove a card entirely (soft-deletes it on Yoto — it disappears from the
+library — then deletes the local folder):
+
+```bash
+./playlist.py delete <name> --yes
+```
+
 Re-square the source art first (step 1). This uploads one image and patches
 `metadata.cover` on the card — no audio is uploaded or re-transcoded, and
 chapters/icons are untouched. Do **not** re-run `upload` just for artwork, or
