@@ -29,6 +29,14 @@ def order():
     return folders
 
 
+def custom_covers():
+    """Read the painted-cover set from build.py, so the print pack and the
+    site agree on which cards are HimHim art rather than publisher art."""
+    src = open(os.path.join(ROOT, ".opencode", "site", "build.py"), encoding="utf-8").read()
+    block = re.search(r"CUSTOM_COVERS\s*=\s*\{(.*?)\n\}", src, re.S)
+    return set(re.findall(r'"([a-z0-9-]+)"', block.group(1))) if block else set()
+
+
 def main():
     folders = order()
     if not folders:
@@ -54,6 +62,19 @@ def main():
     pack("yoto-labels-41-51-54x85.5.zip",
          [(f"{i:02d}-{f}.jpg", os.path.join(VENDOR, "trim", f + ".jpg"))
           for i, f in enumerate(folders[40:], 41)])
+
+    custom = custom_covers()
+    painted = [(i, f) for i, f in enumerate(folders, 1) if f in custom]
+    pack("yoto-labels-custom-54x85.5.zip",
+         [(f"{i:02d}-{f}.jpg", os.path.join(VENDOR, "trim", f + ".jpg")) for i, f in painted])
+
+    # Repainted after the series lockup went onto every custom masthead.
+    changed = {"speech-therapy-cantonese-routines", "cantonese-rhymes-active",
+               "cantonese-transport-songs", "cantonese-christmas-songs",
+               "classic-christmas"}
+    pack("yoto-labels-custom-changed-54x85.5.zip",
+         [(f"{i:02d}-{f}.jpg", os.path.join(VENDOR, "trim", f + ".jpg"))
+          for i, f in painted if f in changed])
 
 
 if __name__ == "__main__":
