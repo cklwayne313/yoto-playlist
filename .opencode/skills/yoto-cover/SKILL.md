@@ -42,6 +42,7 @@ cover, the app and the shelf cannot drift.
 | Canvas | **638 × 1011 px at 300 DPI** = 54 × 85.6 mm, the card itself. One file per card: app upload and print sheet use the same image |
 | Side margin | **7%** of width — a title never runs into the card edge |
 | Mark | `HimHim`, centred above the title, 38 px tall, in the house two-tone: ink `#26323A` + coral `#C9552F`; cream `#FBF3DE` + coral on a dark card |
+| Series lockup | One masthead, not a badge: `HimHim · 志安哥哥`, set at 24 px in the series colour with a dot separator. The second word is the **artist** (志安哥哥 / 嘉芙姐姐 / 天晴童謠) or the **stage** (學前 / PRE-SCHOOL); My Picks and 童謠 carry none. Never a chip, pill, ribbon or second logo |
 | Title | chunky rounded, hand-lettered, two lines with `SONGS` on the second, tight leading (~0.03 em between lines). Sized to the band between the mark and the character, never overlapping either |
 | Background | a simple painted scene, generated per card — sky, hills, waves, bunting, stars. Not a flat fill: flat is what makes a custom card look homemade |
 | Character top | **just under the title**, not at a fixed percentage. The title ink is centred between the mark and the character, so the gap below the mark and the gap above the head are equal. One CJK line puts the head at **~33%**; two Latin lines at **~35%** — the head follows the title, so every card has the same two gaps however tall the type is |

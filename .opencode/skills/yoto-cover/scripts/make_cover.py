@@ -234,7 +234,7 @@ def render_hand_line(text, font_path, size, colour, seed, jitter=1.0):
     glyphs = []
     for ch in text:
         if ch.isspace():
-            glyphs.append((None, int(size * 0.30)))
+            glyphs.append((None, int(size * 0.30), 0))
             continue
         s = max(8, int(size * rnd.uniform(0.94, 1.06)))
         font = load_font(font_path, s)

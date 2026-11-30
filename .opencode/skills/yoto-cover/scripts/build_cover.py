@@ -18,11 +18,11 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from add_brand import colours_for, render_mark  # noqa: E402
-from make_cover import ensure_font, render_hand_line  # noqa: E402
+from make_cover import ensure_font, load_font, render_hand_line  # noqa: E402
 
 W, H = 638, 1011
 MARGIN = 0.07
@@ -30,6 +30,8 @@ MARK_TOP = 0.050
 MARK_SIZE = 38
 MARK_GAP = 0.016
 BOTTOM_GAP = 0.040
+
+CREAM = (251, 243, 222)
 
 
 def hand(layer, seed, size):
@@ -122,6 +124,12 @@ def main():
                     help="force the title band end, as a fraction of card height")
     ap.add_argument("--char-top", type=float, default=None,
                     help="place the top of the character at this fraction of the card height")
+    ap.add_argument("--series", default=None,
+                    help="series word set beside the HimHim mark, e.g. 志安")
+    ap.add_argument("--series-colour", default=None,
+                    help="series word colour; default is the title colour")
+    ap.add_argument("--series-size", type=int, default=0,
+                    help="series word size in px; default is 79%% of the mark")
     args = ap.parse_args()
 
     canvas = plate(args.bg).convert("RGBA")
@@ -173,6 +181,36 @@ def main():
 
     mark_top = int(H * MARK_TOP)
     title_top = mark_top + (mark.height + int(H * MARK_GAP) if mark else 0)
+
+    lock = None
+    if mark is not None and args.series:
+        v = (args.series_colour or args.colour).lstrip("#")
+        s_col = tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
+        band = np.asarray(canvas.convert("RGB").crop(
+            (0, mark_top, W, mark_top + 120))).astype(np.float32)
+        s_ink = CREAM if band.mean() < 110 else s_col
+        s_size = args.series_size or max(18, int(args.mark_size * 0.79))
+        seed = (args.seed * 97 + len(args.series)) & 0xFFFFFFFF
+        # render_hand_line is tuned for title sizes; draw at 120 px and scale
+        # down so the shadow and padding do not clip the small glyphs
+        ref = 120
+        word = hand(render_hand_line(args.series, font_path, ref, s_ink, seed,
+                                     args.jitter), seed, ref)
+        k = s_size / ref
+        word = word.resize((max(1, round(word.width * k)),
+                            max(1, round(word.height * k))), Image.LANCZOS)
+        gap = max(10, int(args.mark_size * 0.34))
+        dot_r = max(2, int(s_size * 0.12))
+        dot_w = dot_r * 2
+        lock = Image.new("RGBA", (mark.width + gap + dot_w + gap + word.width,
+                                  max(mark.height, word.height)), (0, 0, 0, 0))
+        lock.alpha_composite(mark, (0, 0))
+        dx = mark.width + gap
+        dy = int(lock.height * 0.58)
+        ImageDraw.Draw(lock).ellipse((dx, dy - dot_r, dx + dot_w, dy + dot_r),
+                                     fill=s_ink + (255,))
+        lock.alpha_composite(word, (dx + dot_w + gap, lock.height - word.height))
+
     band_top = title_top
     band_bottom = top_of_art
     if args.title_top is not None:
@@ -205,7 +243,10 @@ def main():
     left = int((W - block_w) / 2)
 
     if mark:
-        canvas.alpha_composite(mark, (int((W - mark.width) / 2), mark_top))
+        if lock is not None:
+            canvas.alpha_composite(lock, (int((W - lock.width) / 2), mark_top))
+        else:
+            canvas.alpha_composite(mark, (int((W - mark.width) / 2), mark_top))
 
     # compose the block, then centre its *ink*, not its line boxes, so the gap
     # under the mark and the gap above the character are equal
@@ -226,6 +267,8 @@ def main():
 
     if char:
         canvas.alpha_composite(char, (char_x, char_y))
+
+
     out = canvas.convert("RGB")
     out.save(args.out, dpi=(300, 300), quality=92, optimize=True)
     print(f"{args.out}  art_top {top_of_art}  band {band_top}  ink_gap {gap_top}  "

@@ -3,14 +3,18 @@
 #
 #   bash .opencode/skills/yoto-cover/scripts/rebuild_custom_covers.sh
 #
-# Plates are finished paintings with the character already in the scene. Nine of
-# them were re-composed with recompose_plate.py so the head sits just under the
-# title (see the "character top" note in SKILL.md); the plate in assets/ is the
-# composed one, so this script only sets the mark and the title.
+# Plates are finished paintings with the character already in the scene. The
+# plate in assets/ is the composed one, so this script only sets the mark, the
+# series lockup and the title.
+#
+# The top line is one masthead: `HimHim · 志安哥哥`. The second word is either
+# the artist (13 Cantonese albums) or the stage (學前 / PRE-SCHOOL on the nine
+# speech cards). It is typeset in the same hand as the mark, never a chip.
 #
 # After a re-typeset:
 #   python3 .opencode/print/build_print.py
 #   python3 .opencode/print/build_vendor.py
+#   python3 .opencode/print/make_zips.py
 set -euo pipefail
 
 cd "$(dirname "$0")/../../../.."
@@ -19,51 +23,76 @@ S=.opencode/skills/yoto-cover/scripts
 A=.opencode/skills/yoto-cover/assets
 P=playlists
 CJK="/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc#2"
+SERIES_SIZE=24
 
-# The title ink is centred between the mark and the head, so the obvious gap
-# under the mark and the gap above the character stay equal. The title band
-# stops where the character starts: 34% for one CJK line, 36% for two Latin.
-build_en() { # card colour max-size WORD...
-  local card=$1 colour=$2 cap=$3; shift 3
+# One colour per series, fixed across its cards. Never taken from the title,
+# which varies per card. "-" means no series word.
+ZHI='#B4401C'    # 志安哥哥
+JIA='#216347'    # 嘉芙姐姐
+TIAN='#312F5F'   # 天晴童謠
+YIN='#165462'    # 學前 (Cantonese speech)
+SPE='#A63352'    # PRE-SCHOOL (English speech)
+
+# The title ink is centred between the mark and the head, so the gap under the
+# mark and the gap above the character stay equal. One CJK line wants 34%;
+# two Latin lines want 36%. The series word is set at 24 px so an artist name
+# never competes with the title.
+series_args() { # series colour
+  if [ "$1" = "-" ]; then
+    return
+  fi
+  printf '%s\n' --series "$1" --series-colour "$2" --series-size "$SERIES_SIZE"
+}
+
+build_en() { # card colour max-size series series-colour WORD...
+  local card=$1 colour=$2 cap=$3 series=$4 scol=$5; shift 5
+  mapfile -t extra < <(series_args "$series" "$scol")
   python3 "$S/build_cover.py" \
     --bg "$A/$card-plate.jpg" \
     --title-bottom 0.36 --max-size "$cap" \
+    "${extra[@]}" \
     --title "$@" --colour "$colour" --out "$P/$card/cover.jpg"
 }
 
-build_cjk() { # card colour WORD
-  local card=$1 colour=$2; shift 2
+build_cjk() { # card colour series series-colour max-size WORD...
+  local card=$1 colour=$2 series=$3 scol=$4 cap=$5; shift 5
+  mapfile -t extra < <(series_args "$series" "$scol")
   python3 "$S/build_cover.py" \
     --bg "$A/$card-plate.jpg" --font "$CJK" --jitter 0.35 \
-    --title-bottom 0.34 --max-size 140 \
+    --title-bottom 0.34 --max-size "$cap" \
+    "${extra[@]}" \
     --title "$@" --colour "$colour" --out "$P/$card/cover.jpg"
 }
 
-# --- speech therapy, English -------------------------------------------------
-build_en speech-therapy-animals   '#A63352' 128 ANIMAL  SONGS
-build_en speech-therapy-actions   '#C25E1E' 120 ACTION  SONGS
-build_en speech-therapy-food      '#056158' 128 FOOD    SONGS
-build_en speech-therapy-routines  '#134574' 120 ROUTINE SONGS
-build_en speech-therapy-social    '#902D65' 124 SOCIAL  SONGS
-build_en speech-therapy-feelings  '#74380F' 120 FEELING SONGS
-build_en super-simple-favourites  '#0B6FA8' 118 MY PICKS
+# --- speech therapy, English: stage, not a clinical label --------------------
+build_en speech-therapy-animals   '#A63352' 128 PRE-SCHOOL "$SPE" ANIMAL  SONGS
+build_en speech-therapy-actions   '#C25E1E' 120 PRE-SCHOOL "$SPE" ACTION  SONGS
+build_en speech-therapy-food      '#056158' 128 PRE-SCHOOL "$SPE" FOOD    SONGS
+build_en speech-therapy-routines  '#134574' 120 PRE-SCHOOL "$SPE" ROUTINE SONGS
+build_en speech-therapy-social    '#902D65' 124 PRE-SCHOOL "$SPE" SOCIAL  SONGS
+build_en speech-therapy-feelings  '#74380F' 120 PRE-SCHOOL "$SPE" FEELING SONGS
+build_en super-simple-favourites  '#0B6FA8' 118 -         -    MY PICKS
 
 # --- Cantonese ---------------------------------------------------------------
-build_cjk speech-therapy-cantonese     '#165462' 說話歌
-build_cjk cantonese-animal-songs      '#216347' 動物朋友
-build_cjk cantonese-christmas-songs    '#FDFCEA' 聖誕歌
-build_cjk cantonese-community-songs    '#863C23' 社區英雄
-build_cjk cantonese-concept-songs      '#2A455F' 認知歌
-build_cjk cantonese-faith-songs        '#3F3F7A' 跟隨歌
-build_cjk cantonese-happy-songs        '#B4401C' 開心歌
-build_cjk cantonese-life-songs         '#0D534D' 生活歌
-build_cjk cantonese-movement-songs     '#7F2644' 動作歌
-build_cjk cantonese-play-songs         '#12544F' 遊戲歌
-build_cjk cantonese-rhymes-active      '#A93E23' 跳跳歌
-build_cjk cantonese-rhymes-calm        '#312F5F' 慢慢歌
-build_cjk cantonese-singles            '#603562' 精選歌
-build_cjk cantonese-transport-songs    '#234462' 交通工具
-build_cjk speech-therapy-cantonese-animals   '#235325' 動物歌
-build_cjk speech-therapy-cantonese-routines  '#FDF1B9' 日常歌
+build_cjk cantonese-animal-songs      '#216347' 嘉芙姐姐 "$JIA"  140 動物朋友
+build_cjk cantonese-christmas-songs   '#FDFCEA' 志安哥哥 "$ZHI"  124 聖誕歌
+build_cjk cantonese-community-songs   '#863C23' 嘉芙姐姐 "$JIA"  140 社區英雄
+build_cjk cantonese-concept-songs     '#2A455F' 嘉芙姐姐 "$JIA"  140 認知歌
+build_cjk cantonese-faith-songs       '#3F3F7A' 志安哥哥 "$ZHI"  140 跟隨歌
+build_cjk cantonese-happy-songs       '#B4401C' 志安哥哥 "$ZHI"  140 開心歌
+build_cjk cantonese-life-songs        '#0D534D' 志安哥哥 "$ZHI"  140 生活歌
+build_cjk cantonese-movement-songs    '#7F2644' 嘉芙姐姐 "$JIA"  140 動作歌
+build_cjk cantonese-play-songs        '#12544F' 志安哥哥 "$ZHI"  140 遊戲歌
+build_cjk cantonese-rhymes-active     '#A93E23' 天晴童謠 "$TIAN" 140 跳跳歌
+build_cjk cantonese-rhymes-calm       '#312F5F' 天晴童謠 "$TIAN" 140 慢慢歌
+build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選歌
+build_cjk cantonese-transport-songs   '#234462' 嘉芙姐姐 "$JIA"  140 交通工具
+build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
+build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
+build_cjk speech-therapy-cantonese-routines '#FDF1B9' 學前 "$YIN" 140 日常歌
+
+# 聖誕歌's hat sits high and wide, so its title is capped at 124 px to give the
+# hat the same air as the other cards instead of crowding it.
+#
 # cantonese-nursery-rhymes (童謠) is not rebuilt: its white title is part of the
 # blue brush in the borrowed Yoto art, not typeset over a plate.
