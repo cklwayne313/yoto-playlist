@@ -16,6 +16,7 @@ const TARGETS = [['all', 'Any target'], ['animals', 'Animals'], ['body', 'Body']
   ['actions', 'Actions'], ['food', 'Food'], ['feelings', 'Feelings'], ['social', 'Social'],
   ['numbers', 'Numbers'], ['sounds', 'Noises'], ['choice', 'Choice'], ['concepts', 'Concepts']]
 const ENERGIES = [['all', 'Any energy'], ['calm', 'Calm'], ['mixed', 'Mixed'], ['active', 'Active']]
+const SORTS = [['rank', 'Best first'], ['short', 'Shortest first'], ['name', 'A–Z']]
 
 const countBy = (key) => Object.fromEntries(
   SERIES.map(([group]) => [group, group === 'all' ? playlists.length : playlists.filter(p => p.series === group).length])
@@ -92,17 +93,6 @@ function Stars({ n, max = 5 }) {
   return (
     <span className="stars" aria-label={`${n} of ${max}`}>
       {'★'.repeat(n)}<span className="starsOff">{'★'.repeat(max - n)}</span>
-    </span>
-  )
-}
-
-function Select({ label, options, value, onChange }) {
-  return (
-    <span className="selectWrap">
-      <select className="select" aria-label={label} value={value}
-        onChange={e => onChange(e.target.value)}>
-        {options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}
-      </select>
     </span>
   )
 }
@@ -208,13 +198,26 @@ export default function App() {
   }, [q, filters.lang, filters.series, filters.length, filters.use, filters.level, filters.target, filters.energy, sort])
 
   const activeCount = Object.values(filters).filter(v => v !== 'all').length
-  const panelCount = [filters.length, filters.use, filters.level, filters.target, filters.energy].filter(v => v !== 'all').length
+  const panelCount = activeCount
+  const labelOf = (options, v) => (options.find(([value]) => value === v) || [null, v])[1]
+  const activeLabels = [
+    filters.series !== 'all' && labelOf(SERIES, filters.series),
+    filters.lang !== 'all' && labelOf(LANGS, filters.lang),
+    filters.use !== 'all' && labelOf(USES, filters.use),
+    filters.length !== 'all' && labelOf(LENGTHS, filters.length),
+    filters.level !== 'all' && labelOf(LEVELS, filters.level),
+    filters.target !== 'all' && labelOf(TARGETS, filters.target),
+    filters.energy !== 'all' && labelOf(ENERGIES, filters.energy),
+    sort !== 'rank' && labelOf(SORTS, sort),
+  ].filter(Boolean)
 
   const facets = useMemo(() => {
     const make = (key, options) => Object.fromEntries(options.map(([value]) => [
       value, playlists.filter(p => matchesFilters(p, { ...filters, [key]: value }, q)).length,
     ]))
     return {
+      series: make('series', SERIES),
+      lang: make('lang', LANGS),
       length: make('length', LENGTHS),
       use: make('use', USES),
       level: make('level', LEVELS),
@@ -277,8 +280,23 @@ export default function App() {
           <input className="search" id="q" type="search" value={q} enterKeyHint="search"
             placeholder="Search a card by name" aria-label="Search cards"
             onChange={e => set({ q: e.target.value })} />
+          <button className="moreBtn" type="button" onClick={() => setOpen(o => !o)}
+            aria-expanded={open}>
+            Filters{panelCount > 0 && <span className="filterCount">{panelCount}</span>}
+          </button>
         </div>
+        <div className="langRow" role="group" aria-label="Language">
+          {LANGS.map(([value, label]) => (
+            <button key={value} type="button" className="chip"
+              aria-pressed={filters.lang === value}
+              onClick={() => set({ lang: value })}>
+              {label}<span className="chipCount">{facets.lang[value]}</span>
+            </button>
+          ))}
+        </div>
+      </header>
 
+      <div className="filtersFlow">
         <div className="rail" role="group" aria-label="Series">
           {SERIES.map(([group, label]) => (
             <button key={group} type="button" className="chip"
@@ -289,23 +307,18 @@ export default function App() {
           ))}
         </div>
 
-        <div className="controls">
-          <span className="seg" role="group" aria-label="Language">
-            {LANGS.map(([value, label]) => (
-              <button key={value} type="button" className="segBtn"
-                aria-pressed={filters.lang === value}
-                onClick={() => set({ lang: value })}>{label}</button>
-            ))}
-          </span>
-          <span className="spacer" />
-          <Select label="Order" options={[['rank', 'Best first'], ['short', 'Shortest first'], ['name', 'A–Z']]}
-            value={sort} onChange={v => set({ sort: v })} />
-          <button className="moreBtn" type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}>
-            {open ? 'Fewer filters' : 'Filters'}{panelCount > 0 && !open ? ` · ${panelCount}` : ''}
-          </button>
-        </div>
+        {(activeCount > 0 || q || sort !== 'rank') && (
+          <div className="statusLine">
+            <span className="counting">
+              {shown.length} of {stats.count} cards
+              {activeLabels.length > 0 && ` · ${activeLabels.join(' · ')}`}
+            </span>
+            <button className="clearBtn" type="button" onClick={() => go('/', {}, true)}>Clear</button>
+          </div>
+        )}
+      </div>
 
-        {open && (
+      {open && (
           <div className="sheetScrim" onMouseDown={() => setOpen(false)}>
             <div className="sheet" role="dialog" aria-modal="true" aria-label="Filters"
               onMouseDown={e => e.stopPropagation()}>
@@ -317,6 +330,10 @@ export default function App() {
                 <button className="sheetClose" type="button" onClick={() => setOpen(false)}>Done</button>
               </div>
               <div className="sheetBody">
+                <ChipGroup label="Series" options={SERIES} value={filters.series}
+                  counts={facets.series} onChange={v => set({ series: v })} />
+                <ChipGroup label="Language" options={LANGS} value={filters.lang}
+                  counts={facets.lang} onChange={v => set({ lang: v })} />
                 <ChipGroup label="Length" options={LENGTHS} value={filters.length}
                   counts={facets.length} onChange={v => set({ length: v })} />
                 <ChipGroup label="Use it" options={USES} value={filters.use}
@@ -327,6 +344,8 @@ export default function App() {
                   counts={facets.target} onChange={v => set({ target: v })} />
                 <ChipGroup label="Energy" options={ENERGIES} value={filters.energy}
                   counts={facets.energy} onChange={v => set({ energy: v })} />
+                <ChipGroup label="Sort" options={SORTS} value={sort}
+                  onChange={v => set({ sort: v })} />
               </div>
               <div className="sheetFoot">
                 <button className="clearBtn" type="button" onClick={() => go('/', {}, true)}>Clear all</button>
@@ -336,15 +355,7 @@ export default function App() {
               </div>
             </div>
           </div>
-        )}
-
-        {(activeCount > 0 || q) && (
-          <div className="statusLine">
-            <span className="counting">{shown.length} of {stats.count} cards</span>
-            <button className="clearBtn" type="button" onClick={() => go('/', {}, true)}>Clear</button>
-          </div>
-        )}
-      </header>
+      )}
 
       <main className="shelf" aria-live="polite">
         {shown.map(p => <Card key={p.folder} p={p} />)}
