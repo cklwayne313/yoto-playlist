@@ -300,13 +300,10 @@ h1 {
   max-width: 1200px;
   margin: 12px auto 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
   padding-bottom: 4px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
-.rail::-webkit-scrollbar { display: none; }
 
 .chip {
   flex: 0 0 auto;
@@ -384,16 +381,9 @@ h1 {
 }
 .chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
   padding: 2px 0 4px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.chips::-webkit-scrollbar { display: none; }
-
-@media (min-width: 720px) {
-  .chips { flex-wrap: wrap; overflow: visible; }
 }
 
 .statusLine {
