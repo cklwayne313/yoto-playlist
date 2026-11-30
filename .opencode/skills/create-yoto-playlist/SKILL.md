@@ -104,9 +104,10 @@ Replace the cover on an existing card without touching chapters, audio or icons:
 ./playlist.py cover <name> --cover new-art.jpg
 ```
 
-Re-square the source art first (step 1). This patches `metadata.cover` only —
-do **not** re-run `upload` just for artwork, or the chapter icons get rebuilt
-from `icons.json`/defaults and the retail icons are lost.
+Re-square the source art first (step 1). This uploads one image and patches
+`metadata.cover` on the card — no audio is uploaded or re-transcoded, and
+chapters/icons are untouched. Do **not** re-run `upload` just for artwork, or
+the chapter icons get rebuilt from `icons.json`/defaults.
 
 ## 5. Verify and commit
 
