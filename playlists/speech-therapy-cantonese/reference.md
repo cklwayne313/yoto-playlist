@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-4"
+energy: mixed
+use: [play, anywhere]
+speech:
+  level: words
+  targets: [body, numbers, routines, social, sounds]
+---
 # 說話歌 — Cantonese speech-therapy songs
 
 **Title:** 說話歌

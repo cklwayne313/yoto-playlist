@@ -119,6 +119,7 @@ def main():
     ranking = build.parse_ranking()
     playlists = []
     total_min = 0
+    issues = []
 
     for r in ranking:
         folder = r["folder"]
@@ -126,11 +127,14 @@ def main():
         if not os.path.exists(src):
             continue
         text = build.read(src)
-        raw = build.title_of(text, build.pretty(folder))
-        card_title = build.card_title_of(text)
+        meta, body_text = build.split_front(text)
+        issues.extend(build.validate_meta(meta, folder))
+        speech = meta.get("speech") or {}
+        raw = build.title_of(body_text, build.pretty(folder))
+        card_title = build.card_title_of(body_text)
         if card_title:
             name = card_title
-            subtitle = build.card_subtitle_of(text)
+            subtitle = build.card_subtitle_of(body_text)
         else:
             name = build.display_title(raw)
             subtitle = ""
@@ -139,7 +143,7 @@ def main():
         label, group = build.series_of(folder)
         rt = build.runtime_of(folder)
         total_min += minutes(rt)
-        body = build.md_to_html(build.prep_markdown(text))
+        body = build.md_to_html(build.prep_markdown(body_text))
 
         cover_src = os.path.join(ROOT, "playlists", folder, "cover.jpg")
         if os.path.exists(cover_src):
@@ -160,6 +164,12 @@ def main():
             "series": group,
             "lang": "cantonese" if "cantonese" in folder else "english",
             "cover": "custom" if folder in build.CUSTOM_COVERS else "official",
+            "format": meta.get("format"),
+            "ageBand": meta.get("age") or "",
+            "energy": meta.get("energy"),
+            "use": meta.get("use") or [],
+            "speechLevel": speech.get("level"),
+            "targets": speech.get("targets") or [],
             "tracks": int(r["tracks"]),
             "runtime": rt,
             "speech": stars(r["speech"]),
@@ -182,6 +192,11 @@ def main():
     build.DOCS = PUB
     build.build_sheet(ranking)
     icons()
+
+    if issues:
+        print(f"schema: {len(issues)} warning(s)")
+        for issue in issues[:20]:
+            print("  " + issue)
 
     print(f"data  -> {os.path.join(DATA, 'playlists.json')}")
     print(f"covers-> {os.path.join(PUB, 'covers')} (+ full/)")

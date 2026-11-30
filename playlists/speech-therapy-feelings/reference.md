@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-4"
+energy: calm
+use: [bedtime, play]
+speech:
+  level: words
+  targets: [feelings, body, social]
+---
 # Speech therapy — feelings & regulation
 
 **Title:** Feeling Songs

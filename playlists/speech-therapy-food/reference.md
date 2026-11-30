@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-3"
+energy: mixed
+use: [table]
+speech:
+  level: words
+  targets: [food, choice, social]
+---
 # Speech therapy — food & choosing
 
 **Title:** Food Songs

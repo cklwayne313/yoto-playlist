@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-3"
+energy: active
+use: [play, car]
+speech:
+  level: words
+  targets: [animals, sounds, numbers]
+---
 # Speech therapy — animals & sounds
 
 **Title:** Animal Songs

@@ -16,6 +16,7 @@ import re
 import shutil
 
 import markdown
+import yaml
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -95,6 +96,54 @@ def title_of(text, fallback):
     return first.lstrip("# ").strip() or fallback
 
 
+def split_front(text):
+    """Return (front matter, body). Cards may open with a YAML block for the
+    structured fields the shelf filters on; the body is everything after it."""
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) == 3:
+            try:
+                meta = yaml.safe_load(parts[1]) or {}
+            except yaml.YAMLError:
+                return {}, text
+            if isinstance(meta, dict):
+                return meta, parts[2].lstrip("\n")
+    return {}, text
+
+
+FORMATS = {"songs", "rhymes", "story", "lesson"}
+ENERGIES = {"calm", "mixed", "active"}
+USES = {"table", "bath", "bedtime", "car", "play", "anywhere"}
+LEVELS = {"sounds", "words", "phrases"}
+TARGETS = {"animals", "food", "routines", "actions", "body", "feelings",
+           "social", "numbers", "sounds", "choice", "concepts"}
+
+
+def validate_meta(meta, folder):
+    """Collect schema warnings, so a typo in a front-matter block shows up in
+    the build log instead of silently dropping a card out of a filter."""
+    issues = []
+    if not meta:
+        return issues
+    for key, allowed in (("format", FORMATS), ("energy", ENERGIES)):
+        if key in meta and meta[key] not in allowed:
+            issues.append(f"{folder}: {key}={meta[key]!r} not in {sorted(allowed)}")
+    for value in meta.get("use") or []:
+        if value not in USES:
+            issues.append(f"{folder}: use {value!r} not in {sorted(USES)}")
+    speech = meta.get("speech")
+    if speech is not None and not isinstance(speech, dict):
+        issues.append(f"{folder}: speech must be a mapping")
+        speech = {}
+    if isinstance(speech, dict):
+        if speech.get("level") and speech["level"] not in LEVELS:
+            issues.append(f"{folder}: level={speech['level']!r} not in {sorted(LEVELS)}")
+        for value in speech.get("targets") or []:
+            if value not in TARGETS:
+                issues.append(f"{folder}: target {value!r} not in {sorted(TARGETS)}")
+    return issues
+
+
 def pretty(folder):
     return folder.replace("-", " ")
 
@@ -123,6 +172,7 @@ def prep_markdown(text):
     """Make the reference files render well: drop the leading H1 (the page has
     one), split the metadata block into real paragraphs, and turn bare YouTube
     links into compact ▶ links."""
+    _, text = split_front(text)
     lines = text.splitlines()
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
@@ -356,7 +406,8 @@ def main():
                      f' · Speech {rank["speech"]} · Age 2 {rank["age"]}</p>')
         cover = f'<img class="cover" src="../covers/{folder}.jpg" alt="{html.escape(pretty(folder))} cover">'
         content = f'<div class="page">{cover}<article>{body}</article></div>'
-        out = page_shell(title_of(text, pretty(folder)), content, rel="../", extra=extra)
+        _meta, body = split_front(text)
+        out = page_shell(title_of(body, pretty(folder)), content, rel="../", extra=extra)
         with open(os.path.join(DOCS, "pages", f"{folder}.html"), "w", encoding="utf-8") as fh:
             fh.write(out)
 
@@ -370,7 +421,7 @@ def main():
     for r in ranking:
         folder = r["folder"]
         page = os.path.join(ROOT, "playlists", folder, "reference.md")
-        raw = title_of(read(page), pretty(folder)) if os.path.exists(page) else pretty(folder)
+        raw = title_of(split_front(read(page))[1], pretty(folder)) if os.path.exists(page) else pretty(folder)
         name = display_title(raw)
         label, group = series_of(folder)
         kicker = label

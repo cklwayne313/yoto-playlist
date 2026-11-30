@@ -9,12 +9,19 @@ const SERIES = [['all', 'All series'], ['zeongogo', '志安哥哥'], ['kafoo', '
   ['sunshine', '天晴童謠'], ['therapy', 'Pre-school'], ['super-simple', 'Super Simple'],
   ['disney', 'Disney'], ['other', 'Other']]
 const LENGTHS = [['all', 'Any length'], ['short', 'Under 20 min'], ['mid', '20–35 min'], ['long', '35 min +']]
-const TIERS = [['all', 'Any tier'], ['CORE', 'Core'], ['GOOD', 'Good'], ['FUN', 'Fun'], ['LATER', 'Later']]
+const USES = [['all', 'Any use'], ['table', 'Table'], ['bath', 'Bath'], ['bedtime', 'Bedtime'],
+  ['car', 'Car'], ['play', 'Play'], ['anywhere', 'Anywhere']]
+const LEVELS = [['all', 'Any level'], ['sounds', 'Sounds'], ['words', 'Words'], ['phrases', 'Phrases']]
+const TARGETS = [['all', 'Any target'], ['animals', 'Animals'], ['body', 'Body'], ['routines', 'Routines'],
+  ['actions', 'Actions'], ['food', 'Food'], ['feelings', 'Feelings'], ['social', 'Social'],
+  ['numbers', 'Numbers'], ['sounds', 'Noises'], ['choice', 'Choice'], ['concepts', 'Concepts']]
+const ENERGIES = [['all', 'Any energy'], ['calm', 'Calm'], ['mixed', 'Mixed'], ['active', 'Active']]
 
 const countBy = (key) => Object.fromEntries(
   SERIES.map(([group]) => [group, group === 'all' ? playlists.length : playlists.filter(p => p.series === group).length])
 )
 const SERIES_COUNTS = countBy()
+const TAGGED = playlists.filter(p => p.speechLevel).length
 
 const minutesOf = (p) => {
   const parts = (p.runtime || '').split(':').map(Number)
@@ -26,6 +33,22 @@ const lengthOf = (p) => {
   const m = minutesOf(p)
   if (m == null) return null
   return m < 20 ? 'short' : m < 35 ? 'mid' : 'long'
+}
+
+const matchesFilters = (p, f, q, skip = '') => {
+  const needle = q.trim().toLowerCase()
+  if (skip !== 'lang' && f.lang !== 'all' && p.lang !== f.lang) return false
+  if (skip !== 'series' && f.series !== 'all' && p.series !== f.series) return false
+  if (skip !== 'length' && f.length !== 'all' && lengthOf(p) !== f.length) return false
+  if (skip !== 'use' && f.use !== 'all' && !(p.use || []).includes(f.use)) return false
+  if (skip !== 'level' && f.level !== 'all' && p.speechLevel !== f.level) return false
+  if (skip !== 'target' && f.target !== 'all' && !(p.targets || []).includes(f.target)) return false
+  if (skip !== 'energy' && f.energy !== 'all' && p.energy !== f.energy) return false
+  if (needle) {
+    const hay = (p.name + ' ' + (p.subtitle || '') + ' ' + p.kicker + ' ' + p.why).toLowerCase()
+    if (!hay.includes(needle)) return false
+  }
+  return true
 }
 
 
@@ -84,6 +107,22 @@ function Select({ label, options, value, onChange }) {
   )
 }
 
+function ChipGroup({ label, options, value, counts, onChange }) {
+  return (
+    <div className="panelGroup">
+      <p className="panelLabel">{label}</p>
+      <div className="chips">
+        {options.map(([v, text]) => (
+          <button key={v} type="button" className="chip"
+            aria-pressed={value === v} onClick={() => onChange(v)}>
+            {text}{counts && counts[v] != null && <span className="chipCount">{counts[v]}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Card({ p }) {
   const facts = [p.tracks + (p.tracks === 1 ? ' song' : ' songs'), p.runtime].filter(Boolean)
   return (
@@ -93,17 +132,14 @@ function Card({ p }) {
       <div className="cardText">
         <p className="cardLine">{p.rank} · {p.kicker}</p>
         <h2 className="cardTitle">{shortName(p)}</h2>
-        <p className="cardFacts">
-          {facts.join(' · ')}
-          {(p.verdict === 'CORE' || p.verdict === 'LATER') &&
-            <span className={'verdict ' + p.verdict}>{p.verdict}</span>}
-        </p>
+        <p className="cardFacts">{facts.join(' · ')}</p>
       </div>
     </a>
   )
 }
 
 function Detail({ p, onBack }) {
+  const structured = Boolean(p.speechLevel || (p.targets && p.targets.length))
   return (
     <main className="detail">
       <button className="back" type="button" onClick={onBack}>← All cards</button>
@@ -116,10 +152,19 @@ function Detail({ p, onBack }) {
           <p className="detailMeta">
             Rank {p.rank} of {stats.count} · {p.tracks} songs{p.runtime ? ` · ${p.runtime}` : ''}
           </p>
-          <p className="detailScores">
-            <span>Speech <Stars n={p.speech} /></span>
-            <span>Age 2 <Stars n={p.age} /></span>
-          </p>
+          {structured ? (
+            <p className="detailTags">
+              {p.speechLevel && <span><em>Level</em>{p.speechLevel}</span>}
+              {p.targets && p.targets.length > 0 && <span><em>Targets</em>{p.targets.join(' · ')}</span>}
+              {p.use && p.use.length > 0 && <span><em>Use</em>{p.use.join(' · ')}</span>}
+              {p.energy && <span><em>Energy</em>{p.energy}</span>}
+            </p>
+          ) : (
+            <p className="detailScores">
+              <span>Speech <Stars n={p.speech} /></span>
+              <span>Age 2 <Stars n={p.age} /></span>
+            </p>
+          )}
         </div>
       </div>
       <p className="why">{p.why}</p>
@@ -132,39 +177,51 @@ export default function App() {
   const [route, go] = useHashRoute()
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previous }
+  }, [open])
+
   const { path, params } = route
   const q = params.q || ''
   const filters = {
     lang: params.lang || 'all',
     series: params.series || 'all',
     length: params.length || 'all',
-    tier: params.tier || 'all',
+    use: params.use || 'all',
+    level: params.level || 'all',
+    target: params.target || 'all',
+    energy: params.energy || 'all',
   }
   const sort = params.sort === 'short' || params.sort === 'name' ? params.sort : 'rank'
 
   const set = (patch, replace = true) => go(path, { ...params, ...patch }, replace)
 
   const shown = useMemo(() => {
-    const needle = q.trim().toLowerCase()
-    const list = playlists.filter(p => {
-      if (filters.lang !== 'all' && p.lang !== filters.lang) return false
-      if (filters.series !== 'all' && p.series !== filters.series) return false
-      if (filters.length !== 'all' && lengthOf(p) !== filters.length) return false
-      if (filters.tier !== 'all' && p.verdict !== filters.tier) return false
-      if (needle) {
-        const hay = (p.name + ' ' + (p.subtitle || '') + ' ' + p.kicker + ' ' + p.why).toLowerCase()
-        if (!hay.includes(needle)) return false
-      }
-      return true
-    })
+    const list = playlists.filter(p => matchesFilters(p, filters, q))
     if (sort === 'name') list.sort((a, b) => shortName(a).localeCompare(shortName(b), 'zh-Hant'))
     if (sort === 'short') list.sort((a, b) => (minutesOf(a) ?? 99) - (minutesOf(b) ?? 99) || a.rank - b.rank)
     if (sort === 'rank') list.sort((a, b) => a.rank - b.rank)
     return list
-  }, [q, filters.lang, filters.series, filters.length, filters.tier, sort])
+  }, [q, filters.lang, filters.series, filters.length, filters.use, filters.level, filters.target, filters.energy, sort])
 
   const activeCount = Object.values(filters).filter(v => v !== 'all').length
-  const panelCount = [filters.length, filters.tier].filter(v => v !== 'all').length
+  const panelCount = [filters.length, filters.use, filters.level, filters.target, filters.energy].filter(v => v !== 'all').length
+
+  const facets = useMemo(() => {
+    const make = (key, options) => Object.fromEntries(options.map(([value]) => [
+      value, playlists.filter(p => matchesFilters(p, { ...filters, [key]: value }, q)).length,
+    ]))
+    return {
+      length: make('length', LENGTHS),
+      use: make('use', USES),
+      level: make('level', LEVELS),
+      target: make('target', TARGETS),
+      energy: make('energy', ENERGIES),
+    }
+  }, [q, filters.lang, filters.series, filters.length, filters.use, filters.level, filters.target, filters.energy])
   const detail = path.startsWith('/p/') ? playlists.find(p => p.folder === path.slice(3)) : null
 
   const onBack = () => {
@@ -249,25 +306,33 @@ export default function App() {
         </div>
 
         {open && (
-          <div className="morePanel">
-            <div className="panelGroup">
-              <p className="panelLabel">Length</p>
-              <div className="chips">
-                {LENGTHS.map(([value, label]) => (
-                  <button key={value} type="button" className="chip"
-                    aria-pressed={filters.length === value}
-                    onClick={() => set({ length: value })}>{label}</button>
-                ))}
+          <div className="sheetScrim" onMouseDown={() => setOpen(false)}>
+            <div className="sheet" role="dialog" aria-modal="true" aria-label="Filters"
+              onMouseDown={e => e.stopPropagation()}>
+              <div className="sheetHead">
+                <div>
+                  <h2>Filters</h2>
+                  <p className="sheetNote">Speech tags cover {TAGGED} of {stats.count} cards so far.</p>
+                </div>
+                <button className="sheetClose" type="button" onClick={() => setOpen(false)}>Done</button>
               </div>
-            </div>
-            <div className="panelGroup">
-              <p className="panelLabel">Shelf tier</p>
-              <div className="chips">
-                {TIERS.map(([value, label]) => (
-                  <button key={value} type="button" className="chip"
-                    aria-pressed={filters.tier === value}
-                    onClick={() => set({ tier: value })}>{label}</button>
-                ))}
+              <div className="sheetBody">
+                <ChipGroup label="Length" options={LENGTHS} value={filters.length}
+                  counts={facets.length} onChange={v => set({ length: v })} />
+                <ChipGroup label="Use it" options={USES} value={filters.use}
+                  counts={facets.use} onChange={v => set({ use: v })} />
+                <ChipGroup label="Speech level" options={LEVELS} value={filters.level}
+                  counts={facets.level} onChange={v => set({ level: v })} />
+                <ChipGroup label="Target" options={TARGETS} value={filters.target}
+                  counts={facets.target} onChange={v => set({ target: v })} />
+                <ChipGroup label="Energy" options={ENERGIES} value={filters.energy}
+                  counts={facets.energy} onChange={v => set({ energy: v })} />
+              </div>
+              <div className="sheetFoot">
+                <button className="clearBtn" type="button" onClick={() => go('/', {}, true)}>Clear all</button>
+                <button className="applyBtn" type="button" onClick={() => setOpen(false)}>
+                  Show {shown.length} cards
+                </button>
               </div>
             </div>
           </div>

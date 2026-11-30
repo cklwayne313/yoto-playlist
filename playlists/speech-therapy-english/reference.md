@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-3"
+energy: mixed
+use: [play, anywhere]
+speech:
+  level: words
+  targets: [body, actions, animals, numbers, feelings]
+---
 # Speech therapy — English Starters
 
 **Inspired by:** early-intervention SLP practice — the

@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-4"
+energy: mixed
+use: [bath, bedtime]
+speech:
+  level: words
+  targets: [routines, body, actions]
+---
 # Speech therapy — daily routines
 
 **Title:** Routine Songs

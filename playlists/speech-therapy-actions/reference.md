@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-3"
+energy: active
+use: [play, anywhere]
+speech:
+  level: words
+  targets: [actions, body, concepts]
+---
 # Speech therapy — action verbs
 
 **Title:** Action Songs

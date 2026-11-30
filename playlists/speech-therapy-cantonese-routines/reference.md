@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-4"
+energy: mixed
+use: [bath, bedtime, table]
+speech:
+  level: words
+  targets: [routines, body, social]
+---
 # 言語治療：日常程序
 
 **Title:** 日常歌

@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-4"
+energy: mixed
+use: [play, anywhere]
+speech:
+  level: sounds
+  targets: [animals, sounds, numbers]
+---
 # 言語治療：動物與聲音
 
 **Title:** 動物歌

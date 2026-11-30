@@ -1,3 +1,12 @@
+---
+format: songs
+age: "2-4"
+energy: mixed
+use: [play, anywhere]
+speech:
+  level: phrases
+  targets: [social, choice]
+---
 # Speech therapy — hello, please, turn-taking
 
 **Title:** Social Songs
