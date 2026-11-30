@@ -1,5 +1,8 @@
 # 聖誕歌 — ZeonGogo songs
 
+**Title:** 聖誕歌
+**Subtitle:** ZeonGogo songs
+
 **Inspired by:** the 志安哥哥 songs in the playlist screenshots you sent. This is
 his own **小禮物** album, taken complete from the channel's playlist.
 **Cover:** `cover.jpg` — a full-bleed painted scene with Paddington from Yoto's *Paddington: The Musical*, painted into the scene in the same gouache style, titled **聖誕歌**. The character is the publisher's art; the scene and lettering are ours. Not a Yoto card.

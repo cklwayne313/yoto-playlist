@@ -17,6 +17,24 @@ Yoto cover is always better than custom art — search the product page first
 If a card exists, stop. This skill is for the gap: a playlist built from a
 YouTube list, or a language/theme Yoto doesn't sell.
 
+## Naming — one name per card
+
+The words on the cover are the card's name, and that name is what the Yoto app
+and the site show. Series, rank and the editorial description are separate
+fields, never part of the name.
+
+| Field | Lives in | Example |
+|---|---|---|
+| Name | `reference.md` → `**Title:**`, the cover lettering, the app's card title | `Food Songs` |
+| Editorial line | `reference.md` → `**Subtitle:**` | `food & choosing` |
+| Series / brand | the site kicker (`build.SERIES`), the artist in the app | `Speech therapy`, `HimHim` |
+| Shelf heading | `reference.md` H1 — descriptive, never the name | `Speech therapy — food & choosing` |
+
+Uppercase lettering on a cover (`FOOD SONGS`) is a style, not a second name: the
+app and the site use title case. `.opencode/yoto/rename_titles.py` reads the
+`**Title:**` lines and renames the matching cards in the uploader repo, so the
+cover, the app and the shelf cannot drift.
+
 ## House style — measured, not guessed
 
 | Property | Value |

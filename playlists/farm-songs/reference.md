@@ -1,4 +1,4 @@
-# Farm songs
+# Farm Songs
 
 **Inspired by:** Super Simple [Farm Songs](https://us.yotoplay.com/products/super-simple-farm-songs)
 **Cover:** `cover.jpg` — the card's own art, 1200×1902, from the Yoto product page

@@ -1,5 +1,8 @@
 # 認知歌 — Miss Ka Foo naming songs
 
+**Title:** 認知歌
+**Subtitle:** Miss Ka Foo naming songs
+
 **Inspired by:** 嘉芙姐姐's Vol.8 and vocabulary songs in the screenshots you sent.
 **Cover:** `cover.jpg` — a full-bleed painted scene with two Numberblocks from Yoto's *Sing with Numberblocks*, painted into the scene in the same gouache style, titled **認知歌**. The character is the publisher's art; the scene and lettering are ours. Not a Yoto card.
 **Tracks:** 7 · **Runtime:** 14:19 · **Status:** verified

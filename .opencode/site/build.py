@@ -107,6 +107,18 @@ def display_title(title):
     return title
 
 
+def card_title_of(text):
+    """The name printed on the cover and used in the Yoto app, if recorded."""
+    m = re.search(r"^\*\*Title:\*\*\s*(.+?)\s*$", text, re.M)
+    return m.group(1) if m else ""
+
+
+def card_subtitle_of(text):
+    """The editorial line under the name on the site, if recorded."""
+    m = re.search(r"^\*\*Subtitle:\*\*\s*(.+?)\s*$", text, re.M)
+    return m.group(1) if m else ""
+
+
 def prep_markdown(text):
     """Make the reference files render well: drop the leading H1 (the page has
     one), split the metadata block into real paragraphs, and turn bare YouTube
@@ -114,6 +126,7 @@ def prep_markdown(text):
     lines = text.splitlines()
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
+    lines = [l for l in lines if not re.match(r"\*\*(?:Title|Subtitle):\*\*", l)]
     text = "\n".join(lines)
     text = re.sub(r"\n(\*\*(?:Cover|Tracks|Inspired by):\*\*)", r"\n\n\1", text)
     text = re.sub(r"(?<!\()(https://youtu\.be/[A-Za-z0-9_-]+)", r"[▶](\1)", text)

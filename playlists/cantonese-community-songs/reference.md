@@ -1,5 +1,8 @@
 # 社區英雄 — Miss Ka Foo songs
 
+**Title:** 社區英雄
+**Subtitle:** Miss Ka Foo songs
+
 **Inspired by:** the 嘉芙姐姐 playlist in the screenshots you sent.
 **Cover:** `cover.jpg` — a full-bleed painted scene with the little superhero from Yoto's *Songs for Little Superheroes*, painted into the scene in the same gouache style, titled **社區英雄**. The character is the publisher's art; the scene and lettering are ours. Not a Yoto card.
 **Tracks:** 7 · **Runtime:** 16:20 · **Status:** verified

@@ -1,5 +1,8 @@
 # 動作歌 — Miss Ka Foo movement songs
 
+**Title:** 動作歌
+**Subtitle:** Miss Ka Foo movement songs
+
 **Inspired by:** 嘉芙姐姐's 跟我跳跳跳 / 跟我做早操 singles in the screenshots you sent,
 plus her other movement songs from the same channel.
 **Cover:** `cover.jpg` — a full-bleed painted scene with Daniel Tiger from Yoto's *Daniel Tiger's Neighborhood: Fun in the Sun*, painted into the scene in the same gouache style, titled **動作歌**. The character is the publisher's art; the scene and lettering are ours. Not a Yoto card.

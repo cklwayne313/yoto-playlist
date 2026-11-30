@@ -1,4 +1,4 @@
-# Super Simple — Silly Songs
+# Silly Songs
 
 **Inspired by:** Super Simple's own card in the
 [Super Simple Songs Collection](https://us.yotoplay.com/products/super-simple-songs-collection),

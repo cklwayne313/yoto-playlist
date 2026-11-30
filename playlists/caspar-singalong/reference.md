@@ -1,4 +1,4 @@
-# Caspar Babypants — Singalong Songs
+# Singalong Songs
 
 **Inspired by:** https://us.yotoplay.com/products/caspar-babypants-singalong-songs
 **Cover:** `cover.jpg` — the card's own art, from the Yoto product page

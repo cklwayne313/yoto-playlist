@@ -1,5 +1,8 @@
 # 精選歌 — ZeonGogo singles
 
+**Title:** 精選歌
+**Subtitle:** ZeonGogo singles
+
 **Inspired by:** the remaining 志安哥哥 tracks in the playlist screenshots you
 sent — the ones that are not on any of his five albums.
 **Cover:** `cover.jpg` — a full-bleed painted scene with the little pirate from Yoto's *Songs for Little Pirates*, painted into the scene in the same gouache style, titled **精選歌**. The character is the publisher's art; the scene and lettering are ours. Not a Yoto card.

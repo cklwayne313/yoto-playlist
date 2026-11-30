@@ -1,5 +1,8 @@
 # 跳跳歌 — Sunshine Cantonese rhymes
 
+**Title:** 跳跳歌
+**Subtitle:** Sunshine Cantonese rhymes
+
 **Inspired by:** the 30-track Cantonese playlist sold as a ready-made Make Your
 Own card (`天晴童謠・粵語兒歌30首`), split into two cards so each one is a session
 rather than a shelf. Every track is the **official upload** from [天晴童謠

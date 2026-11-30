@@ -1,5 +1,8 @@
 # 開心歌 — ZeonGogo songs
 
+**Title:** 開心歌
+**Subtitle:** ZeonGogo songs
+
 **Inspired by:** the 志安哥哥 songs in the playlist screenshots you sent. This is
 his own **HAPPY!** album, taken complete from the channel's playlist.
 **Cover:** `cover.jpg` — a full-bleed painted scene with the tiger from Yoto's *The Tiger Who Came to Tea*, painted into the scene in the same gouache style, titled **開心歌**. The character is the publisher's art; the scene and lettering are ours. Not a Yoto card.

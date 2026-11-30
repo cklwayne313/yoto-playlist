@@ -90,11 +90,11 @@ function Detail({ p, onBack }) {
     <main className="detail">
       <button className="back" type="button" onClick={onBack}>← All cards</button>
       <div className="detailHead">
-        <img className="detailCover" src={`${BASE}covers/full/${p.folder}.jpg`} alt={`${shortName(p)} cover`} />
+        <img className="detailCover" src={`${BASE}covers/full/${p.folder}.jpg`} alt={`${p.name} cover`} />
         <div>
           <p className="detailLine">{p.kicker}</p>
-          <h1 className="detailTitle">{shortName(p)}</h1>
-          {p.name !== shortName(p) && <p className="detailSub">{p.name.split(' — ').slice(1).join(' — ')}</p>}
+          <h1 className="detailTitle">{p.name}</h1>
+          {p.subtitle && <p className="detailSub">{p.subtitle}</p>}
           <p className="detailMeta">
             Rank {p.rank} of {stats.count} · {p.tracks} songs{p.runtime ? ` · ${p.runtime}` : ''}
           </p>
@@ -137,7 +137,7 @@ export default function App() {
       if (filters.speech === '5' && p.speech !== 5) return false
       if (filters.speech === '4' && p.speech < 4) return false
       if (needle) {
-        const hay = (p.name + ' ' + p.kicker + ' ' + p.why).toLowerCase()
+        const hay = (p.name + ' ' + (p.subtitle || '') + ' ' + p.kicker + ' ' + p.why).toLowerCase()
         if (!hay.includes(needle)) return false
       }
       return true

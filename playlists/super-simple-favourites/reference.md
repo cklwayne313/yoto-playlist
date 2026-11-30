@@ -1,5 +1,8 @@
 # Super Simple Songs — Favourites
 
+**Title:** My Picks
+**Subtitle:** Super Simple favourites
+
 **Inspired by:** your own YouTube Music list (6 tracks) plus the
 [Super Simple Songs Collection](https://us.yotoplay.com/products/super-simple-songs-collection)
 **Cover:** `cover.jpg` — a PAW Patrol pup from Yoto's *PAW Patrol: Let's Dino Do This!*, painted into the scene in the same gouache style, titled **MY PICKS**. The character is the publisher's art; the scene and lettering are ours. Not a Yoto card.

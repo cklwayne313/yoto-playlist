@@ -1,4 +1,4 @@
-# Caspar Babypants — Traditional Songs
+# Traditional Songs
 
 **Inspired by:** https://us.yotoplay.com/products/caspar-babypants-traditional-songs
 **Cover:** `cover.jpg` — the card's own art, from the Yoto product page

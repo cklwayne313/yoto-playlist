@@ -127,7 +127,15 @@ def main():
             continue
         text = build.read(src)
         raw = build.title_of(text, build.pretty(folder))
-        name = build.display_title(raw)
+        card_title = build.card_title_of(text)
+        if card_title:
+            name = card_title
+            subtitle = build.card_subtitle_of(text)
+        else:
+            name = build.display_title(raw)
+            subtitle = ""
+            if " — " in name:
+                name, _, subtitle = name.partition(" — ")
         label, group = build.series_of(folder)
         rt = build.runtime_of(folder)
         total_min += minutes(rt)
@@ -146,7 +154,8 @@ def main():
             "rank": r["rank"],
             "folder": folder,
             "name": name,
-            "title": raw,
+            "title": name,
+            "subtitle": subtitle,
             "kicker": label,
             "series": group,
             "lang": "cantonese" if "cantonese" in folder else "english",

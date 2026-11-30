@@ -1,5 +1,8 @@
 # 生活歌 — ZeonGogo daily-life songs
 
+**Title:** 生活歌
+**Subtitle:** ZeonGogo daily-life songs
+
 **Inspired by:** the 志安哥哥 songs in the playlist screenshots you sent. This is
 his own *BB 超人* album — the baby daily-life songs — taken complete from the
 channel's playlist, not a selection from the 100-song compilation.

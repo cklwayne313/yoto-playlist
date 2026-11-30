@@ -1,5 +1,8 @@
 # 動物朋友 — Miss Ka Foo animal songs
 
+**Title:** 動物朋友
+**Subtitle:** Miss Ka Foo animal songs
+
 **Inspired by:** 嘉芙姐姐's dinosaur and animal songs in the screenshots you sent.
 The four dinosaurs were too few for a card on their own, and she has only those
 four — so this card widens to the animals around them: pandas, a lion, the forest

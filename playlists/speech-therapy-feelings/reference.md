@@ -1,5 +1,8 @@
 # Speech therapy — feelings & regulation
 
+**Title:** Feeling Songs
+**Subtitle:** feelings & regulation
+
 **Inspired by:** early-intervention SLP practice — the
 [r/slp thread you sent](https://www.reddit.com/r/slp/comments/1e0cm4i/early_intervention_slps_what_are_your_favorite/),
 [Wee Speech](https://weespeech.com/songs-that-support-early-speech-and-language-development),

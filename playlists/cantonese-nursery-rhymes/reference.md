@@ -1,5 +1,8 @@
 # 廣東話童謠 — Cantonese nursery rhymes (Hong Kong)
 
+**Title:** 童謠
+**Subtitle:** Cantonese nursery rhymes (Hong Kong)
+
 **Inspired by:** your request — Cantonese nursery rhymes for a toddler who may
 have a speech delay
 **Cover:** `cover.jpg` — Yoto's *Nursery Rhymes* art (bear with a clarinet), with their title removed and **童謠** set in its place, plus the HimHim mark. Art is Yoto's; the title is ours. Not a Yoto card.
