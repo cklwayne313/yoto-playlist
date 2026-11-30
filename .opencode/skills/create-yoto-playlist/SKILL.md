@@ -102,6 +102,7 @@ Replace the cover on an existing card without touching chapters, audio or icons:
 ```bash
 ./playlist.py cover <name>            # uses playlists/<name>/cover.png
 ./playlist.py cover <name> --cover new-art.jpg
+./playlist.py title <name> --title "New Title"   # rename only
 ```
 
 Re-square the source art first (step 1). This uploads one image and patches

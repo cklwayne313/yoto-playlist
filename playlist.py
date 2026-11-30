@@ -192,6 +192,29 @@ def cmd_official(args) -> None:
 
 
 
+def cmd_title(args) -> None:
+    """Rename the card, leaving chapters, audio, cover and icons untouched."""
+    import types
+    import yoto_upload as y
+
+    d = playlist_dir(args)
+    cfg = config(d)
+    if not cfg.get("cardId"):
+        sys.exit(f"error: {args.name} has not been uploaded yet")
+    if args.dry_run:
+        print(f"{args.name}: {cfg.get('title')!r} -> {args.title!r}")
+        return
+
+    token = y.access_token(types.SimpleNamespace(client_id=None))
+    card = y.api("GET", f"/content/{cfg['cardId']}", token)["card"]
+    card["title"] = args.title
+    card["cardId"] = cfg["cardId"]
+    y.api("POST", "/content", token, payload=card)
+    cfg["title"] = args.title
+    save(d, cfg)
+    print(f"{args.name}: title updated -> {args.title}")
+
+
 def cmd_cover(args) -> None:
     """Replace just the card artwork, leaving chapters and icons untouched."""
     import types
@@ -255,11 +278,15 @@ def main() -> None:
         ("status", cmd_status, "show local config"),
         ("official", cmd_official, "apply the matching retail card's icons"),
         ("cover", cmd_cover, "replace the card artwork only"),
+        ("title", cmd_title, "rename the card only"),
     ]:
         p = sub.add_parser(name, help=helptext)
         p.add_argument("name")
         if name == "verify":
             p.add_argument("--card-id")
+        if name == "title":
+            p.add_argument("--title", required=True)
+            p.add_argument("--dry-run", action="store_true")
         if name == "cover":
             p.add_argument("--cover", type=Path, help="image to use (default: the playlist's cover.png)")
             p.add_argument("--dry-run", action="store_true")
@@ -274,7 +301,7 @@ def main() -> None:
     {"list": lambda a: cmd_list(),
      "new": cmd_new, "build": cmd_build, "upload": cmd_upload,
      "verify": cmd_verify, "status": cmd_status, "official": cmd_official,
-     "cover": cmd_cover}[args.cmd](args)
+     "cover": cmd_cover, "title": cmd_title}[args.cmd](args)
 
 
 if __name__ == "__main__":

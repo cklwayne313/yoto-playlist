@@ -1,0 +1,11 @@
+{
+  "title": "Classic Christmas",
+  "artist": "HimHim",
+  "description": "14 classic Christmas carols for little ears.",
+  "cardId": "uIN6Q",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

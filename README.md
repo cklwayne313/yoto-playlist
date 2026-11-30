@@ -112,12 +112,12 @@ family:library:view offline_access`.
 | `super-simple-favourites` | My Favourites | `1oSyS` | 37m 08s |
 | `underwater-songs` | Underwater Songs | `abQS2` | 36m 37s |
 | `speech-therapy-english` | I'm So Happy | `bOOrn` | 27m 49s |
-| `speech-therapy-actions` | Actions | `4Kb4e` | 21m 13s |
-| `speech-therapy-animals` | Animals | `bS91e` | 27m 42s |
-| `speech-therapy-feelings` | Feelings | `3qj9w` | 23m 29s |
-| `speech-therapy-food` | Food | `8C2qv` | 23m 23s |
-| `speech-therapy-routines` | Routines | `cPguM` | 20m 09s |
-| `speech-therapy-social` | Social | `fGXSP` | 21m 10s |
+| `speech-therapy-actions` | Action Songs | `4Kb4e` | 21m 13s |
+| `speech-therapy-animals` | Animal Songs | `bS91e` | 27m 42s |
+| `speech-therapy-feelings` | Feeling Songs | `3qj9w` | 23m 29s |
+| `speech-therapy-food` | Food Songs | `8C2qv` | 23m 23s |
+| `speech-therapy-routines` | Routine Songs | `cPguM` | 20m 09s |
+| `speech-therapy-social` | Social Songs | `fGXSP` | 21m 10s |
 | `speech-therapy-cantonese` | 說話歌 | `eaLXs` | 23m 39s |
 | `speech-therapy-cantonese-animals` | 動物歌 | `gaXU1` | 21m 57s |
 | `speech-therapy-cantonese-routines` | 日常歌 | `9sA21` | 20m 49s |
@@ -135,6 +135,7 @@ family:library:view offline_access`.
 | `cantonese-rhymes-calm` | 慢慢歌 | `aplJp` | 39m 43s |
 | `cantonese-singles` | 精選歌 | `70yuv` | 38m 34s |
 | `cantonese-transport-songs` | 交通工具 | `7kNzN` | 31m 45s |
+| `classic-christmas` | Classic Christmas | `uIN6Q` | 27m 30s |
 
 ## Manual alternative
 
