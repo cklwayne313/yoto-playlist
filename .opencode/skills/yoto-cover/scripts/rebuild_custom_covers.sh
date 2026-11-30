@@ -75,7 +75,6 @@ build_en super-simple-favourites  '#0B6FA8' 118 -         -    MY PICKS
 
 # --- Cantonese ---------------------------------------------------------------
 build_cjk cantonese-animal-songs      '#216347' 嘉芙姐姐 "$JIA"  140 動物朋友
-build_cjk cantonese-christmas-songs   '#FDFCEA' 志安哥哥 "$ZHI"  124 聖誕歌
 build_cjk cantonese-community-songs   '#863C23' 嘉芙姐姐 "$JIA"  140 社區英雄
 build_cjk cantonese-concept-songs     '#2A455F' 嘉芙姐姐 "$JIA"  140 認知歌
 build_cjk cantonese-faith-songs       '#3F3F7A' 志安哥哥 "$ZHI"  140 跟隨歌
@@ -91,8 +90,16 @@ build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
 build_cjk speech-therapy-cantonese-routines '#FDF1B9' 學前 "$YIN" 140 日常歌
 
-# 聖誕歌's hat sits high and wide, so its title is capped at 124 px to give the
-# hat the same air as the other cards instead of crowding it.
+# 聖誕歌 is the one optical exception. Its hat sits high and wide, so the title
+# is capped at 124 px and lifted 16 px: measured between the *visible* mark and
+# the brim, that is where the two gaps read equal. Everything else stays on the
+# geometric centring.
+python3 "$S/build_cover.py" \
+  --bg "$A/cantonese-christmas-songs-plate.jpg" --font "$CJK" --jitter 0.35 \
+  --title-bottom 0.34 --max-size 124 --title-nudge 16 \
+  --series 志安哥哥 --series-colour "$ZHI" --series-size "$SERIES_SIZE" \
+  --title 聖誕歌 --colour '#FDFCEA' \
+  --out "$P/cantonese-christmas-songs/cover.jpg"
 #
 # cantonese-nursery-rhymes (童謠) is not rebuilt: its white title is part of the
 # blue brush in the borrowed Yoto art, not typeset over a plate.

@@ -120,6 +120,8 @@ def main():
                     help="horizontal nudge, as a fraction of card width")
     ap.add_argument("--title-top", type=float, default=None,
                     help="force the title band start, as a fraction of card height")
+    ap.add_argument("--title-nudge", type=int, default=0,
+                    help="lift the centred title by this many px (optical correction)")
     ap.add_argument("--title-bottom", type=float, default=None,
                     help="force the title band end, as a fraction of card height")
     ap.add_argument("--char-top", type=float, default=None,
@@ -130,6 +132,7 @@ def main():
                     help="series word colour; default is the title colour")
     ap.add_argument("--series-size", type=int, default=0,
                     help="series word size in px; default is 79%% of the mark")
+
     args = ap.parse_args()
 
     canvas = plate(args.bg).convert("RGBA")
@@ -180,7 +183,6 @@ def main():
         mark = hand(line, args.seed, args.mark_size)
 
     mark_top = int(H * MARK_TOP)
-    title_top = mark_top + (mark.height + int(H * MARK_GAP) if mark else 0)
 
     lock = None
     if mark is not None and args.series:
@@ -211,6 +213,8 @@ def main():
                                      fill=s_ink + (255,))
         lock.alpha_composite(word, (dx + dot_w + gap, lock.height - word.height))
 
+    title_top = mark_top + ((lock.height if lock is not None else
+                             (mark.height if mark else 0)) + int(H * MARK_GAP))
     band_top = title_top
     band_bottom = top_of_art
     if args.title_top is not None:
@@ -262,7 +266,7 @@ def main():
     band_top = title_top_eff if (args.title_top is not None) else mark_top + (mark.getbbox()[3] if mark else 0)
     space = band_bottom - int(H * 0.015) - band_top
     gap_top = max(0, (space - ink_h) // 2)
-    y = band_top + gap_top - ink[1]
+    y = band_top + gap_top - ink[1] - args.title_nudge
     canvas.alpha_composite(block, (0, y))
 
     if char:
