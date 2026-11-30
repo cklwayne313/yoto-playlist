@@ -23,14 +23,22 @@ playlists/<name>/    # playlist.json, cover.png, icons/, audio/, build/
 
 - Confirm the folder and list the MP3s (`*.mp3`).
 - Check whether the folder has `cover.jpg` / `cover.png`.
-- If the cover is portrait, square it to 1024x1024 with a blurred background:
+- If the cover is portrait, square it to 1024x1024 with a blurred background.
+  The `in_range=full:out_range=full` flags are required — without them ffmpeg
+  reads a full-range JPEG as limited range and every cover comes out ~6%
+  darker than the source:
 
 ```bash
 ffmpeg -v error -y -i SRC -filter_complex \
-"[0:v]scale=1024:1024:force_original_aspect_ratio=increase,crop=1024:1024,gblur=sigma=45[bg];\
-[0:v]scale=-1:1024:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=rgb24" \
+"[0:v]scale=1024:1024:force_original_aspect_ratio=increase:in_range=full:out_range=full,crop=1024:1024,gblur=sigma=45[bg];\
+[0:v]scale=-1:1024:in_range=full:out_range=full:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=rgb24" \
 -frames:v 1 playlists/<name>/cover.png
 ```
+
+- Yoto stores card art at 638x1011 and centre-crops whatever you upload. A
+  correct square master therefore shows the artwork edge-to-edge on the card;
+  a dark master looks washed out next to the original. After uploading, compare
+  the stored art with the source folder to catch this.
 
 - Read the cover to get the real title/artist (e.g. "Old MacDonald and Other
   Pre-School Songs", "Yoto Originals"). Ask only if the cover is ambiguous.
