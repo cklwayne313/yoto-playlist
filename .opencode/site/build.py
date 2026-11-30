@@ -209,16 +209,16 @@ SERIES = {
     "cantonese-rhymes-active": ("天晴童謠", "sunshine"),
     "cantonese-rhymes-calm": ("天晴童謠", "sunshine"),
 
-    "speech-therapy-cantonese": ("言語治療", "therapy"),
-    "speech-therapy-cantonese-routines": ("言語治療", "therapy"),
-    "speech-therapy-cantonese-animals": ("言語治療", "therapy"),
-    "speech-therapy-english": ("Speech therapy", "therapy"),
-    "speech-therapy-actions": ("Speech therapy", "therapy"),
-    "speech-therapy-animals": ("Speech therapy", "therapy"),
-    "speech-therapy-food": ("Speech therapy", "therapy"),
-    "speech-therapy-routines": ("Speech therapy", "therapy"),
-    "speech-therapy-social": ("Speech therapy", "therapy"),
-    "speech-therapy-feelings": ("Speech therapy", "therapy"),
+    "speech-therapy-cantonese": ("學前", "therapy"),
+    "speech-therapy-cantonese-routines": ("學前", "therapy"),
+    "speech-therapy-cantonese-animals": ("學前", "therapy"),
+    "speech-therapy-english": ("Pre-school", "therapy"),
+    "speech-therapy-actions": ("Pre-school", "therapy"),
+    "speech-therapy-animals": ("Pre-school", "therapy"),
+    "speech-therapy-food": ("Pre-school", "therapy"),
+    "speech-therapy-routines": ("Pre-school", "therapy"),
+    "speech-therapy-social": ("Pre-school", "therapy"),
+    "speech-therapy-feelings": ("Pre-school", "therapy"),
 }
 
 

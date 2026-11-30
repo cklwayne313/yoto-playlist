@@ -8,7 +8,7 @@ const VERDICTS = [['all', 'All cards'], ['CORE', 'Core cards'], ['GOOD', 'Good c
 const LANGS = [['all', 'All languages'], ['cantonese', 'Cantonese'], ['english', 'English']]
 const COVERS = [['all', 'All covers'], ['official', 'Yoto art'], ['custom', 'Made here']]
 const SERIES = [['all', 'All series'], ['kafoo', '嘉芙姐姐'], ['zeongogo', '志安哥哥'], ['sunshine', '天晴童謠'],
-  ['super-simple', 'Super Simple'], ['disney', 'Disney'], ['therapy', 'Speech therapy'], ['other', 'Other']]
+  ['super-simple', 'Super Simple'], ['disney', 'Disney'], ['therapy', 'Pre-school speech'], ['other', 'Other']]
 const SPEECH = [['all', 'Any speech score'], ['5', 'Best for talking'], ['4', 'Good for talking']]
 
 const shortName = (p) => p.name.split(' — ')[0]
