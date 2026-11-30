@@ -4,12 +4,30 @@ import data from './data/playlists.json'
 const { stats, playlists } = data
 const BASE = import.meta.env.BASE_URL
 
-const VERDICTS = [['all', 'All cards'], ['CORE', 'Core cards'], ['GOOD', 'Good cards'], ['FUN', 'Fun cards'], ['LATER', 'Later cards']]
-const LANGS = [['all', 'All languages'], ['cantonese', 'Cantonese'], ['english', 'English']]
-const COVERS = [['all', 'All covers'], ['official', 'Yoto art'], ['custom', 'Made here']]
-const SERIES = [['all', 'All series'], ['kafoo', '嘉芙姐姐'], ['zeongogo', '志安哥哥'], ['sunshine', '天晴童謠'],
-  ['super-simple', 'Super Simple'], ['disney', 'Disney'], ['therapy', 'Pre-school speech'], ['other', 'Other']]
-const SPEECH = [['all', 'Any speech score'], ['5', 'Best for talking'], ['4', 'Good for talking']]
+const LANGS = [['all', 'All'], ['cantonese', 'Cantonese'], ['english', 'English']]
+const SERIES = [['all', 'All series'], ['zeongogo', '志安哥哥'], ['kafoo', '嘉芙姐姐'],
+  ['sunshine', '天晴童謠'], ['therapy', 'Pre-school'], ['super-simple', 'Super Simple'],
+  ['disney', 'Disney'], ['other', 'Other']]
+const LENGTHS = [['all', 'Any length'], ['short', 'Under 20 min'], ['mid', '20–35 min'], ['long', '35 min +']]
+const TIERS = [['all', 'Any tier'], ['CORE', 'Core'], ['GOOD', 'Good'], ['FUN', 'Fun'], ['LATER', 'Later']]
+
+const countBy = (key) => Object.fromEntries(
+  SERIES.map(([group]) => [group, group === 'all' ? playlists.length : playlists.filter(p => p.series === group).length])
+)
+const SERIES_COUNTS = countBy()
+
+const minutesOf = (p) => {
+  const parts = (p.runtime || '').split(':').map(Number)
+  if (parts.length === 2 && parts.every(Number.isFinite)) return parts[0] + parts[1] / 60
+  if (parts.length === 3 && parts.every(Number.isFinite)) return parts[0] * 60 + parts[1] + parts[2] / 60
+  return null
+}
+const lengthOf = (p) => {
+  const m = minutesOf(p)
+  if (m == null) return null
+  return m < 20 ? 'short' : m < 35 ? 'mid' : 'long'
+}
+
 
 const shortName = (p) => p.name.split(' — ')[0]
 
@@ -117,25 +135,22 @@ export default function App() {
   const { path, params } = route
   const q = params.q || ''
   const filters = {
-    verdict: params.v || 'all',
     lang: params.lang || 'all',
-    cover: params.cover || 'all',
     series: params.series || 'all',
-    speech: params.speech || 'all',
+    length: params.length || 'all',
+    tier: params.tier || 'all',
   }
-  const sort = params.sort || 'rank'
+  const sort = params.sort === 'short' || params.sort === 'name' ? params.sort : 'rank'
 
   const set = (patch, replace = true) => go(path, { ...params, ...patch }, replace)
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase()
     const list = playlists.filter(p => {
-      if (filters.verdict !== 'all' && p.verdict !== filters.verdict) return false
       if (filters.lang !== 'all' && p.lang !== filters.lang) return false
-      if (filters.cover !== 'all' && p.cover !== filters.cover) return false
       if (filters.series !== 'all' && p.series !== filters.series) return false
-      if (filters.speech === '5' && p.speech !== 5) return false
-      if (filters.speech === '4' && p.speech < 4) return false
+      if (filters.length !== 'all' && lengthOf(p) !== filters.length) return false
+      if (filters.tier !== 'all' && p.verdict !== filters.tier) return false
       if (needle) {
         const hay = (p.name + ' ' + (p.subtitle || '') + ' ' + p.kicker + ' ' + p.why).toLowerCase()
         if (!hay.includes(needle)) return false
@@ -143,12 +158,13 @@ export default function App() {
       return true
     })
     if (sort === 'name') list.sort((a, b) => shortName(a).localeCompare(shortName(b), 'zh-Hant'))
-    if (sort === 'speech') list.sort((a, b) => b.speech - a.speech || a.rank - b.rank)
+    if (sort === 'short') list.sort((a, b) => (minutesOf(a) ?? 99) - (minutesOf(b) ?? 99) || a.rank - b.rank)
     if (sort === 'rank') list.sort((a, b) => a.rank - b.rank)
     return list
-  }, [q, filters.verdict, filters.lang, filters.cover, filters.series, filters.speech, sort])
+  }, [q, filters.lang, filters.series, filters.length, filters.tier, sort])
 
   const activeCount = Object.values(filters).filter(v => v !== 'all').length
+  const panelCount = [filters.length, filters.tier].filter(v => v !== 'all').length
   const detail = path.startsWith('/p/') ? playlists.find(p => p.folder === path.slice(3)) : null
 
   const onBack = () => {
@@ -206,21 +222,54 @@ export default function App() {
             onChange={e => set({ q: e.target.value })} />
         </div>
 
+        <div className="rail" role="group" aria-label="Series">
+          {SERIES.map(([group, label]) => (
+            <button key={group} type="button" className="chip"
+              aria-pressed={filters.series === group}
+              onClick={() => set({ series: group })}>
+              {label}<span className="chipCount">{SERIES_COUNTS[group]}</span>
+            </button>
+          ))}
+        </div>
+
         <div className="controls">
-          <Select label="Language" options={LANGS} value={filters.lang} onChange={v => set({ lang: v })} />
-          <Select label="Series" options={SERIES} value={filters.series} onChange={v => set({ series: v })} />
-          <Select label="Order" options={[['rank', 'Best first'], ['name', 'A–Z'], ['speech', 'Talking first']]}
+          <span className="seg" role="group" aria-label="Language">
+            {LANGS.map(([value, label]) => (
+              <button key={value} type="button" className="segBtn"
+                aria-pressed={filters.lang === value}
+                onClick={() => set({ lang: value })}>{label}</button>
+            ))}
+          </span>
+          <span className="spacer" />
+          <Select label="Order" options={[['rank', 'Best first'], ['short', 'Shortest first'], ['name', 'A–Z']]}
             value={sort} onChange={v => set({ sort: v })} />
           <button className="moreBtn" type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}>
-            {open ? 'Fewer filters' : 'More filters'}
+            {open ? 'Fewer filters' : 'Filters'}{panelCount > 0 && !open ? ` · ${panelCount}` : ''}
           </button>
         </div>
 
         {open && (
           <div className="morePanel">
-            <Select label="Show" options={VERDICTS} value={filters.verdict} onChange={v => set({ v })} />
-            <Select label="Cover" options={COVERS} value={filters.cover} onChange={v => set({ cover: v })} />
-            <Select label="For talking" options={SPEECH} value={filters.speech} onChange={v => set({ speech: v })} />
+            <div className="panelGroup">
+              <p className="panelLabel">Length</p>
+              <div className="chips">
+                {LENGTHS.map(([value, label]) => (
+                  <button key={value} type="button" className="chip"
+                    aria-pressed={filters.length === value}
+                    onClick={() => set({ length: value })}>{label}</button>
+                ))}
+              </div>
+            </div>
+            <div className="panelGroup">
+              <p className="panelLabel">Shelf tier</p>
+              <div className="chips">
+                {TIERS.map(([value, label]) => (
+                  <button key={value} type="button" className="chip"
+                    aria-pressed={filters.tier === value}
+                    onClick={() => set({ tier: value })}>{label}</button>
+                ))}
+              </div>
+            </div>
           </div>
         )}
 
