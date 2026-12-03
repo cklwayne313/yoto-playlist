@@ -144,12 +144,7 @@ python3 "$S/build_cover.py" \
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-nursery-rhymes-plate.jpg" \
   --char "$A/cantonese-nursery-rhymes-character.png" \
-  --char-width 0.672 --char-x 0.164 --char-bottom 0.169 \
+  --char-width 0.82 --char-bottom 0.0 \
   --title-bottom 0.33 --max-size 170 --font "$CJK" --jitter 0.35 \
   --title 童謠 --colour '#A94A2E' \
-  --out "$P/cantonese-nursery-rhymes/cover.jpg"
-# the official render blurs the stool and feet; a painted desk sits in front,
-# so the cut at the lap is hidden and the foreground is sharp
-python3 "$S/overlay_bottom.py" --cover "$P/cantonese-nursery-rhymes/cover.jpg" \
-  --fg "$A/cantonese-nursery-rhymes-desk.png" \
   --out "$P/cantonese-nursery-rhymes/cover.jpg"
