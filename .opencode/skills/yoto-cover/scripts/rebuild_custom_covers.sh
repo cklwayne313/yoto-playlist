@@ -138,5 +138,13 @@ python3 "$S/build_cover.py" \
   --title 聖誕歌 --colour '#FDFCEA' \
   --out "$P/cantonese-christmas-songs/cover.jpg"
 #
-# cantonese-nursery-rhymes (童謠) is not rebuilt: its white title is part of the
-# blue brush in the borrowed Yoto art, not typeset over a plate.
+# 童謠: McDull in a Hong Kong school hall, from the official 3D render, set on a
+# painted stage. The character is composited here so the title can centre on his
+# head; the horn runs off the right edge, as the official crop does.
+python3 "$S/build_cover.py" \
+  --bg "$A/cantonese-nursery-rhymes-plate.jpg" \
+  --char "$A/cantonese-nursery-rhymes-character.png" \
+  --char-width 0.52 --char-x 0.24 --char-bottom 0.015 \
+  --title-bottom 0.33 --max-size 170 --font "$CJK" --jitter 0.35 \
+  --title 童謠 --colour '#A94A2E' \
+  --out "$P/cantonese-nursery-rhymes/cover.jpg"

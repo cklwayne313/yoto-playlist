@@ -5,7 +5,7 @@
 
 **Inspired by:** your request — Cantonese nursery rhymes for a toddler who may
 have a speech delay
-**Cover:** `cover.jpg` — Yoto's *Nursery Rhymes* art (bear with a clarinet), with their title removed and **童謠** set in its place, plus the HimHim mark. Art is Yoto's; the title is ours. Not a Yoto card.
+**Cover:** `cover.jpg` — McDull, from the official Hong Kong Sinfonietta render, composited onto a painted Hong Kong school-hall stage; **童謠** and the HimHim mark set over it. The McDull art belongs to Bliss Concepts; the stage, title and mark are ours. Not a Yoto card.
 **Tracks:** 12 · **Runtime:** 21:49 · **Status:** verified
 
 Every recording below is a **Hong Kong production** — 奇音樂奇世界, 天晴童謠,
