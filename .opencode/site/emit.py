@@ -15,6 +15,7 @@ Parsing is not duplicated: RANKING.md and playlists/*/reference.md are read by
 build.py, so the ranking and the prose stay single-sourced.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -185,8 +186,16 @@ def main():
         "runtime": hhmm(total_min),
         "minutes": total_min,
     }
+    # Bust the cover URLs whenever any card art changes, so the service worker's
+    # long-lived image cache cannot serve yesterday's cover after a reprint.
+    digest = hashlib.sha1()
+    for p in playlists:
+        with open(os.path.join(ROOT, "playlists", p["folder"], "cover.jpg"), "rb") as fh:
+            digest.update(fh.read())
+    cover_version = digest.hexdigest()[:10]
     with open(os.path.join(DATA, "playlists.json"), "w", encoding="utf-8") as fh:
-        json.dump({"stats": stats, "playlists": playlists}, fh, ensure_ascii=False)
+        json.dump({"stats": stats, "coverVersion": cover_version, "playlists": playlists},
+                  fh, ensure_ascii=False)
 
     # contact sheet, written straight into the app's public folder
     build.DOCS = PUB

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import data from './data/playlists.json'
 
-const { stats, playlists } = data
+const { stats, playlists, coverVersion } = data
 const BASE = import.meta.env.BASE_URL
+const COVER_V = coverVersion ? `?v=${coverVersion}` : ''
 
 const LANGS = [['all', 'All'], ['cantonese', 'Cantonese'], ['english', 'English']]
 const SERIES = [['all', 'All series'], ['zeongogo', '志安哥哥'], ['kafoo', '嘉芙姐姐'],
@@ -117,7 +118,7 @@ function Card({ p }) {
   const facts = [p.tracks + (p.tracks === 1 ? ' song' : ' songs'), p.runtime].filter(Boolean)
   return (
     <a className="card" href={`#/p/${p.folder}`}>
-      <img className="cardCover" src={`${BASE}covers/${p.folder}.jpg`} alt=""
+      <img className="cardCover" src={`${BASE}covers/${p.folder}.jpg${COVER_V}`} alt=""
         loading="lazy" decoding="async" width="400" height="634" />
       <div className="cardText">
         <p className="cardLine">{p.rank} · {p.kicker}</p>
@@ -134,7 +135,7 @@ function Detail({ p, onBack }) {
     <main className="detail">
       <button className="back" type="button" onClick={onBack}>← All cards</button>
       <div className="detailHead">
-        <img className="detailCover" src={`${BASE}covers/full/${p.folder}.jpg`} alt={`${p.name} cover`} />
+        <img className="detailCover" src={`${BASE}covers/full/${p.folder}.jpg${COVER_V}`} alt={`${p.name} cover`} />
         <div>
           <p className="detailLine">{p.kicker}</p>
           <h1 className="detailTitle">{p.name}</h1>
@@ -244,7 +245,7 @@ export default function App() {
         <Detail p={detail} onBack={onBack} />
         <footer className="foot">
           <span>Art belongs to its owners · built from RANKING.md</span>
-          <a href={`${BASE}covers-sheet.jpg`}>All covers</a>
+          <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>All covers</a>
         </footer>
       </div>
     )
@@ -269,7 +270,7 @@ export default function App() {
           <p className="aside">
             {stats.songs} songs · {stats.runtime}
             <br />
-            <a href={`${BASE}covers-sheet.jpg`}>Every cover on one page</a>
+            <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>Every cover on one page</a>
           </p>
         </div>
       </div>
@@ -369,7 +370,7 @@ export default function App() {
 
       <footer className="foot">
         <span>{stats.songs} songs · {stats.runtime} · art belongs to its owners</span>
-        <a href={`${BASE}covers-sheet.jpg`}>Every cover on one page</a>
+        <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>Every cover on one page</a>
       </footer>
     </div>
   )

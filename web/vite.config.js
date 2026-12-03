@@ -29,19 +29,21 @@ export default defineConfig({
       workbox: {
         // Shell + the 50 grid thumbnails are precached; full covers are fetched
         // when a card is opened and kept after that.
-        globPatterns: ['**/*.{js,css,html,json,png,svg}', 'covers/*.jpg'],
+        globPatterns: ['**/*.{js,css,html,json,png,svg}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
-            urlPattern: /\/covers\/full\/.*\.jpg$/,
+            // Versioned cover URLs (?v=...) make a changed cover a new cache
+            // key; unchanged covers stay instant.
+            urlPattern: /\/covers\/.*\.jpg(\?.*)?$/,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'full-covers',
-              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 365 }
+              cacheName: 'covers',
+              expiration: { maxEntries: 140, maxAgeSeconds: 60 * 60 * 24 * 90 }
             }
           },
           {
-            urlPattern: /covers-sheet\.jpg$/,
+            urlPattern: /covers-sheet\.jpg(\?.*)?$/,
             handler: 'CacheFirst',
             options: { cacheName: 'sheet' }
           }
