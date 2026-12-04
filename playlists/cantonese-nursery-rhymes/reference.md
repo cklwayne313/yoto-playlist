@@ -5,7 +5,7 @@
 
 **Inspired by:** your request — Cantonese nursery rhymes for a toddler who may
 have a speech delay
-**Cover:** `cover.jpg` — McDull, from Alice Mak's watercolour *Love Socks* (Sotheby's, 2022), on a warm-toned paper page; **童謠** and the HimHim mark are set above him. The McDull art belongs to Bliss Concepts; the title and mark are ours. Not a Yoto card.
+**Cover:** `cover.jpg` — McDull, from Alice Mak's full-bleed portrait (Sotheby's, 2022); **童謠** and the HimHim mark are set above him. The McDull art belongs to Bliss Concepts; the title and mark are ours. Not a Yoto card.
 **Tracks:** 12 · **Runtime:** 21:49 · **Status:** verified
 
 Every recording below is a **Hong Kong production** — 奇音樂奇世界, 天晴童謠,

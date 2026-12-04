@@ -138,10 +138,10 @@ python3 "$S/build_cover.py" \
   --title 聖誕歌 --colour '#FDFCEA' \
   --out "$P/cantonese-christmas-songs/cover.jpg"
 #
-# 童謠: Alice Mak's watercolour "Love Socks", left as a page. The paper is the
-# scene; the title sits above the pig rather than over him.
+# 童謠: Alice Mak's full-bleed McDull portrait on pink. The artwork carries its
+# own ground, so there is no vignette or mount to fight; the title sits above.
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-nursery-rhymes-plate.jpg" \
-  --title-bottom 0.36 --max-size 160 --font "$CJK" --jitter 0.35 \
-  --title 童謠 --colour '#A94A2E' \
+  --title-bottom 0.30 --max-size 150 --font "$CJK" --jitter 0.35 \
+  --title 童謠 --colour '#20303A' \
   --out "$P/cantonese-nursery-rhymes/cover.jpg"
