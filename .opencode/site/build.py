@@ -144,6 +144,72 @@ def validate_meta(meta, folder):
     return issues
 
 
+
+def parse_tracks(text):
+    """Return the numbered songs from the card's track table.
+
+    The tables vary by card (Track/歌名/歌, extra Focus/Channel columns), but
+    they all start with a '#' header and a numeric first cell. Lyrics and links
+    stay single-sourced in the markdown.
+    """
+    lines = text.splitlines()
+    tracks = []
+    inside = False
+    for i, line in enumerate(lines):
+        if not line.startswith("|"):
+            if inside:
+                break
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not inside:
+            if cells and cells[0].replace("*", "").strip() == "#":
+                inside = True
+            continue
+        if not cells or set("".join(cells)) <= set("-: "):
+            continue
+        m = re.match(r"^\**\s*(\d+)", cells[0])
+        if not m:
+            if tracks:
+                break
+            continue
+        n = int(m.group(1))
+        title = cells[1] if len(cells) > 1 else ""
+        title = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", title).replace("**", "").strip()
+        url = ""
+        for c in cells:
+            m2 = re.search(r"https?://\S+", c)
+            if m2:
+                url = m2.group(0).rstrip(").,;")
+                break
+        length = ""
+        for c in cells[2:]:
+            m3 = re.search(r"\b\d{1,2}:\d{2}\b", c)
+            if m3:
+                length = m3.group(0)
+                break
+        tracks.append({"n": n, "title": title, "length": length, "url": url})
+    return tracks
+
+
+def parse_lyrics(text):
+    """Read a lyrics.md file into {track number: text}.
+
+    Sections look like:
+        ## 1. 點蟲蟲
+        lyric lines...
+    """
+    out = {}
+    for part in re.split(r"^##\s+", text, flags=re.M)[1:]:
+        lines = part.splitlines()
+        if not lines:
+            continue
+        m = re.match(r"\s*(\d+)\s*[.\-–:]\s*(.*)", lines[0])
+        if not m:
+            continue
+        out[int(m.group(1))] = "\n".join(lines[1:]).strip()
+    return out
+
+
 def pretty(folder):
     return folder.replace("-", " ")
 

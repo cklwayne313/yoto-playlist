@@ -24,6 +24,8 @@ const countBy = (key) => Object.fromEntries(
 )
 const SERIES_COUNTS = countBy()
 const TAGGED = playlists.filter(p => p.speechLevel).length
+const LYRIC_COUNT = playlists.reduce((n, p) => n + (p.songs || []).filter(t => t.lyrics).length, 0)
+const SONG_TOTAL = playlists.reduce((n, p) => n + (p.songs || []).length, 0)
 
 const minutesOf = (p) => {
   const parts = (p.runtime || '').split(':').map(Number)
@@ -47,7 +49,8 @@ const matchesFilters = (p, f, q, skip = '') => {
   if (skip !== 'target' && f.target !== 'all' && !(p.targets || []).includes(f.target)) return false
   if (skip !== 'energy' && f.energy !== 'all' && p.energy !== f.energy) return false
   if (needle) {
-    const hay = (p.name + ' ' + (p.subtitle || '') + ' ' + p.kicker + ' ' + p.why).toLowerCase()
+    const songText = (p.songs || []).map(t => t.title + ' ' + (t.lyrics || '')).join(' ')
+    const hay = (p.name + ' ' + (p.subtitle || '') + ' ' + p.kicker + ' ' + p.why + ' ' + songText).toLowerCase()
     if (!hay.includes(needle)) return false
   }
   return true
@@ -55,6 +58,15 @@ const matchesFilters = (p, f, q, skip = '') => {
 
 
 const shortName = (p) => p.name.split(' — ')[0]
+
+const snippet = (text, q) => {
+  const needle = q.trim().toLowerCase()
+  const i = text.toLowerCase().indexOf(needle)
+  if (i < 0) return ''
+  const start = Math.max(0, i - 36)
+  const end = Math.min(text.length, i + needle.length + 54)
+  return `${start ? '…' : ''}${text.slice(start, end).replace(/\s+/g, ' ')}${end < text.length ? '…' : ''}`
+}
 
 function readHash() {
   const raw = (window.location.hash || '').replace(/^#/, '') || '/'
@@ -129,8 +141,19 @@ function Card({ p }) {
   )
 }
 
-function Detail({ p, onBack }) {
+function Detail({ p, onBack, track }) {
   const structured = Boolean(p.speechLevel || (p.targets && p.targets.length))
+
+  useEffect(() => {
+    if (!track) return
+    const el = document.getElementById(`lyrics-${track}`)
+    if (!el) return
+    if (el.tagName === 'DETAILS') el.open = true
+    const top = el.getBoundingClientRect().top + window.scrollY - 90
+    window.scrollTo({ top, behavior: 'auto' })
+    el.classList.add('lyricsHit')
+  }, [track, p.folder])
+
   return (
     <main className="detail">
       <button className="back" type="button" onClick={onBack}>← All cards</button>
@@ -160,6 +183,17 @@ function Detail({ p, onBack }) {
       </div>
       <p className="why">{p.why}</p>
       <article className="prose" dangerouslySetInnerHTML={{ __html: p.body }} />
+      {p.songs && p.songs.some(t => t.lyrics) && (
+        <section className="lyricsBlock" aria-label="Lyrics">
+          <h2>Lyrics</h2>
+          {p.songs.filter(t => t.lyrics).map(t => (
+            <details key={t.n} id={`lyrics-${t.n}`} open={String(t.n) === String(track)}>
+              <summary>{t.n}. {t.title}</summary>
+              <p>{t.lyrics}</p>
+            </details>
+          ))}
+        </section>
+      )}
     </main>
   )
 }
@@ -197,6 +231,18 @@ export default function App() {
     if (sort === 'rank') list.sort((a, b) => a.rank - b.rank)
     return list
   }, [q, filters.lang, filters.series, filters.length, filters.use, filters.level, filters.target, filters.energy, sort])
+
+  const songHits = useMemo(() => {
+    const needle = q.trim().toLowerCase()
+    if (!needle) return []
+    const hits = []
+    for (const p of shown) {
+      for (const t of (p.songs || [])) {
+        if ((t.title + ' ' + (t.lyrics || '')).toLowerCase().includes(needle)) hits.push({ p, t })
+      }
+    }
+    return hits.slice(0, 50)
+  }, [shown, q])
 
   const activeCount = Object.values(filters).filter(v => v !== 'all').length
   const panelCount = activeCount
@@ -242,7 +288,7 @@ export default function App() {
   if (detail) {
     return (
       <div className="app">
-        <Detail p={detail} onBack={onBack} />
+        <Detail p={detail} onBack={onBack} track={params.track} />
         <footer className="foot">
           <span>Art belongs to its owners · built from RANKING.md</span>
           <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>All covers</a>
@@ -279,7 +325,7 @@ export default function App() {
         <div className="searchRow">
           <label className="srOnly" htmlFor="q">Search cards</label>
           <input className="search" id="q" type="search" value={q} enterKeyHint="search"
-            placeholder="Search a card by name" aria-label="Search cards"
+            placeholder="Search cards, songs or lyrics" aria-label="Search cards"
             onChange={e => set({ q: e.target.value })} />
           <button className="moreBtn" type="button" onClick={() => setOpen(o => !o)}
             aria-expanded={open}>
@@ -327,6 +373,7 @@ export default function App() {
                 <div>
                   <h2>Filters</h2>
                   <p className="sheetNote">Speech tags cover {TAGGED} of {stats.count} cards so far.</p>
+                  <p className="sheetNote">Lyrics cover {LYRIC_COUNT} of {SONG_TOTAL} songs so far.</p>
                 </div>
                 <button className="sheetClose" type="button" onClick={() => setOpen(false)}>Done</button>
               </div>
@@ -356,6 +403,26 @@ export default function App() {
               </div>
             </div>
           </div>
+      )}
+
+      {songHits.length > 0 && (
+        <section className="songHits" aria-label="Songs">
+          <div className="songHitsHead">
+            <h2>Songs matching “{q.trim()}”</h2>
+            <span>{songHits.length}{songHits.length === 50 ? '+' : ''} found</span>
+          </div>
+          <ul>
+            {songHits.map(({ p, t }) => (
+              <li key={`${p.folder}-${t.n}`}>
+                <a href={`#/p/${p.folder}?track=${t.n}`}>
+                  <span className="songHitTitle">{t.title}</span>
+                  <span className="songHitCard">{p.name}</span>
+                  {t.lyrics && <span className="songHitLine">{snippet(t.lyrics, q)}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <main className="shelf" aria-live="polite">

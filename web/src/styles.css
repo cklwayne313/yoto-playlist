@@ -670,3 +670,70 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- song search + lyrics ---------- */
+
+.songHits {
+  max-width: 1200px;
+  margin: 18px auto 0;
+  padding: 0 var(--gutter);
+}
+.songHitsHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.songHitsHead h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+}
+.songHitsHead span { color: var(--muted); font-size: 12px; }
+.songHits ul { list-style: none; margin: 0; padding: 0; }
+.songHits li + li { margin-top: 2px; }
+.songHits li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+.songHits li a:hover { background: var(--paper); }
+.songHitTitle { font-weight: 600; font-size: 14.5px; }
+.songHitCard { color: var(--muted); font-size: 12px; text-align: right; }
+.songHitLine {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lyricsBlock { margin-top: 38px; }
+.lyricsBlock h2 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+.lyricsBlock details {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.lyricsBlock summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+.lyricsBlock p {
+  white-space: pre-line;
+  margin: 10px 0 2px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+.lyricsBlock details.lyricsHit { background: var(--paper-2); border-radius: 10px; padding: 10px 12px; }

@@ -10,6 +10,24 @@ No scripts, no audio files. Links and art only.
 2-year-old with a speech delay — rated, with verdicts and the cards that were
 rejected.
 
+## Lyrics
+
+Optional, per card, in `playlists/<folder>/lyrics.md`:
+
+```md
+## 3. 有隻雀仔跌落水
+
+有隻雀仔跌落水，
+跌落水，跌落水，
+有隻雀仔跌落水，
+被水沖去。
+```
+
+The number and title must match the card's track table. The site shows the
+songs under the card and the search box matches both song titles and whatever
+lyrics exist. Keep it to traditional and public-domain songs; don't paste the
+full lyrics of modern copyrighted recordings.
+
 ## Current playlists
 
 | Playlist | Tracks | Runtime | Notes |

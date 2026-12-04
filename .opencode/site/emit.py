@@ -146,6 +146,14 @@ def main():
         total_min += minutes(rt)
         body = build.md_to_html(build.prep_markdown(body_text))
 
+        songs = build.parse_tracks(body_text)
+        lyrics = {}
+        lyrics_path = os.path.join(ROOT, "playlists", folder, "lyrics.md")
+        if os.path.exists(lyrics_path):
+            lyrics = build.parse_lyrics(build.read(lyrics_path))
+        for song in songs:
+            song["lyrics"] = lyrics.get(song["n"], "")
+
         cover_src = os.path.join(ROOT, "playlists", folder, "cover.jpg")
         if os.path.exists(cover_src):
             im = Image.open(cover_src).convert("RGB")
@@ -172,6 +180,7 @@ def main():
             "speechLevel": speech.get("level"),
             "targets": speech.get("targets") or [],
             "tracks": int(r["tracks"]),
+            "songs": songs,
             "runtime": rt,
             "speech": stars(r["speech"]),
             "age": stars(r["age"]),
