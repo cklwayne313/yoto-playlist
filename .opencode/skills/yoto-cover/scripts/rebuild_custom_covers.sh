@@ -138,13 +138,10 @@ python3 "$S/build_cover.py" \
   --title 聖誕歌 --colour '#FDFCEA' \
   --out "$P/cantonese-christmas-songs/cover.jpg"
 #
-# 童謠: McDull in a Hong Kong school hall, from the official 3D render, set on a
-# painted stage. The character is composited here so the title can centre on his
-# head; the horn runs off the right edge, as the official crop does.
+# 童謠: Alice Mak's watercolour "Love Socks", left as a page. The paper is the
+# scene; the title sits above the pig rather than over him.
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-nursery-rhymes-plate.jpg" \
-  --char "$A/cantonese-nursery-rhymes-character.png" \
-  --char-width 0.82 --char-bottom 0.0 \
-  --title-bottom 0.33 --max-size 170 --font "$CJK" --jitter 0.35 \
+  --title-bottom 0.36 --max-size 160 --font "$CJK" --jitter 0.35 \
   --title 童謠 --colour '#A94A2E' \
   --out "$P/cantonese-nursery-rhymes/cover.jpg"
