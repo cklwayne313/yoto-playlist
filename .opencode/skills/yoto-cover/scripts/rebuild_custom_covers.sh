@@ -73,6 +73,16 @@ build_en speech-therapy-social    '#902D65' 124 PRE-SCHOOL "$SPE" SOCIAL  SONGS
 build_en speech-therapy-feelings  '#74380F' 120 PRE-SCHOOL "$SPE" FEELING SONGS
 build_en super-simple-favourites  '#0B6FA8' 118 -         -    MY PICKS
 
+# Extra Songs puts Noodle at the play table; the title sits in the open striped
+# wall above him.
+python3 "$S/build_cover.py" \
+  --bg "$A/super-simple-extras-plate.jpg" \
+  --char "$A/super-simple-extras-character.png" \
+  --char-top 0.45 --char-x -0.14 --char-bottom 0.0 \
+  --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
+  --title-bottom 0.38 \
+  --out "$P/super-simple-extras/cover.jpg"
+
 # --- Cantonese ---------------------------------------------------------------
 build_cjk cantonese-animal-songs      '#216347' 嘉芙姐姐 "$JIA"  140 動物朋友
 build_cjk cantonese-community-songs   '#863C23' 嘉芙姐姐 "$JIA"  140 社區英雄
@@ -86,6 +96,22 @@ build_cjk cantonese-rhymes-calm       '#312F5F' 天晴童謠 "$TIAN" 140 慢慢�
 build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選歌
 build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
+
+# 詞語歌 and 返學歌 have a painted toddler integrated into the plate, so their
+# titles sit at the same band as the other character cards.
+python3 "$S/build_cover.py" \
+  --bg "$A/cantonese-word-boosters-plate.jpg" --font "$CJK" --jitter 0.35 \
+  --title-bottom 0.29 --max-size 140 \
+  --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
+  --title 詞語歌 --colour '#235325' \
+  --out "$P/cantonese-word-boosters/cover.jpg"
+
+python3 "$S/build_cover.py" \
+  --bg "$A/cantonese-nursery-routines-plate.jpg" --font "$CJK" --jitter 0.35 \
+  --title-bottom 0.38 --max-size 140 \
+  --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
+  --title 返學歌 --colour '#B4401C' \
+  --out "$P/cantonese-nursery-routines/cover.jpg"
 
 # Classic Christmas composites the publisher's Snowman rather than repainting him:
 # white pencil on white snow only survives as the exact Raymond Briggs art.

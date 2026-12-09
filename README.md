@@ -34,6 +34,8 @@ full lyrics of modern copyrighted recordings.
 |---|---|---|---|
 | `sing-with-raffi` | 10 | 21:28 | official audio, exact durations — best speech input |
 | `cantonese-nursery-rhymes` | 12 | 21:49 | Hong Kong recordings only |
+| `cantonese-word-boosters` | 9 | 10:00 | 五官 + 身體 + 交通 + 水果 — 樂在課中, one word per track |
+| `cantonese-nursery-routines` | 8 | 11:00 | 校園程序 — welcome → line up → school bus → bag → toilet → goodbye |
 | `cantonese-life-songs` | 14 | 24:28 | 生活歌 — 志安歌歌 daily-life album; trim marks measured |
 | `cantonese-rhymes-active` | 15 | 37:47 | 跳跳歌 — 天晴童謠 action songs, home language |
 | `cantonese-rhymes-calm` | 14 | 40:43 | 慢慢歌 — same channel, slower songs |
@@ -59,6 +61,7 @@ full lyrics of modern copyrighted recordings.
 | `sing-and-dance-with-raffi` | 10 | 17:44 | 10/10 official, exact durations |
 | `super-simple-christmas` | 15 | 39:11 | 15/15 official, seasonal |
 | `super-simple-favourites` | 16 | 37:58 | your six + routines/actions, official; custom cover art |
+| `super-simple-extras` | 15 | 38:40 | the missing half of the 177-song card — vehicles, colours, counting; one version each, custom cover art |
 | `bedtime-songs` | 15 | 37:51 | Super Simple Bedtime Songs, real card art |
 | `silly-songs` | 15 | 40:31 | Super Simple Silly Songs, real card art |
 | `underwater-songs` | 14 | 36:17 | Super Simple Underwater Songs, real card art |
@@ -105,6 +108,10 @@ the Make Your Own card, and it looks the same on the player.
   characters are Super Simple's; the backgrounds and lettering are ours.
 - `super-simple-favourites` has a custom cover: Super Simple's Noodle character
   on flat cream, titled *My Favourites*.
+- `super-simple-extras` puts Super Simple's Noodle at a low table with a toy
+  bus, plane and stacking rings, titled *Extra Songs*. The painted toddler stays
+  on `cantonese-word-boosters` (pointing at his nose in the mirror) and
+  `cantonese-nursery-routines` (hanging up his backpack).
 - Each Cantonese collection carries **its own character**, one per card and never
   repeated: Super Simple art on the eight 志安/天晴 cards (Bumble Num, Noodle &
   Pals, Rhymington Square, Peekaboo Cat, the smiling sun) and Pinkfong's Shark
