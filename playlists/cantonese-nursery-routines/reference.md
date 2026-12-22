@@ -66,10 +66,11 @@ place.
 
 ## Cover build
 
-- **Character art:** Donkey Kong from Nintendo, painted in the house gouache
-  style. He is hanging up the tiny coral backpack in the cloakroom.
-- **Background:** painted for this card (cream polka-dot wall, wooden cubbies,
-  coral backpack, mustard coat, tiny shoes, sage mat, no text), kept as
+- **Character art:** Donkey Kong from Nintendo in the official vivid Nintendo
+  style (repainted 2026-12-22 on request). He stands on the grass holding a
+  tiny coral-red backpack, about to board the bus.
+- **Background:** painted for this card (bright blue sky, saturated green
+  grass, cheerful yellow school bus at the right edge, no text), kept as
   `.opencode/skills/yoto-cover/assets/cantonese-nursery-routines-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
@@ -79,7 +80,7 @@ place.
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/cantonese-nursery-routines-plate.jpg \
   --font "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc#2" --jitter 0.35 \
-  --title-bottom 0.36 --max-size 140 \
+  --title-bottom 0.41 --max-size 140 \
   --series 學前 --series-colour '#165462' --series-size 24 \
   --title 返學歌 --colour '#B4401C' \
   --out playlists/cantonese-nursery-routines/cover.jpg

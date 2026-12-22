@@ -108,14 +108,13 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 
 ## Cover build
 
-- **Character art:** Mario from Nintendo, painted in the house gouache style
-  (red cap, blue overalls, waving hello). Generated on a flat chroma-green
-  field, keyed out with `cutout.py`; kept as
-  `.opencode/skills/yoto-cover/assets/super-simple-extras-character.png`.
-  Personal card only.
-- **Background:** painted for this card — cream playroom with sage pinstripe
-  wallpaper, a window, a low table with a toy bus, plane and stacking rings, and
-  an open left side for the character; no text — kept as
+- **Character art:** Mario from Nintendo in the official vivid Nintendo style
+  (repainted 2026-12-22 on request — red cap, blue overalls, waving hello).
+  He is now part of the plate itself; the old chroma-key cutout
+  `super-simple-extras-character.png` is no longer used.
+- **Background:** painted for this card — vivid Nintendo-style playroom with a
+  striped cream wall, a big window with blue sky, a table holding a red toy
+  bus, blue plane and stacking rings, and a green rug; no text — kept as
   `.opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
@@ -124,10 +123,8 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 ```bash
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg \
-  --char .opencode/skills/yoto-cover/assets/super-simple-extras-character.png \
-  --char-top 0.42 --char-x -0.12 --char-bottom 0.0 \
   --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
-  --title-bottom 0.38 \
+  --title-bottom 0.44 \
   --out playlists/super-simple-extras/cover.jpg
 ```
 

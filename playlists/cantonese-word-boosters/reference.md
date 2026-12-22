@@ -66,10 +66,12 @@ Three or four tracks at a time is enough. Repeat the same three tomorrow.
 
 ## Cover build
 
-- **Character art:** Toad from Nintendo, painted in the house gouache style.
-  He is standing on the step stool and pointing at his face in the mirror.
-- **Background:** painted for this card (pale mint tiled wall, round mirror, step
-  stool, towel, plant, no text), kept as
+- **Character art:** Toad from Nintendo in the official vivid Nintendo style
+  (repainted 2026-12-22 on request — saturated colours, clean outlines).
+  He stands on a green hill pointing at his cheek.
+- **Background:** painted for this card (bright blue sky with clouds, rolling
+  green hills, green warp pipe, yellow question blocks, distant castle, no
+  text), kept as
   `.opencode/skills/yoto-cover/assets/cantonese-word-boosters-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
@@ -79,7 +81,7 @@ Three or four tracks at a time is enough. Repeat the same three tomorrow.
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/cantonese-word-boosters-plate.jpg \
   --font "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc#2" --jitter 0.35 \
-  --title-bottom 0.33 --max-size 140 \
+  --title-bottom 0.42 --max-size 140 \
   --series 學前 --series-colour '#165462' --series-size 24 \
   --title 詞語歌 --colour '#235325' \
   --out playlists/cantonese-word-boosters/cover.jpg

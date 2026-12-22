@@ -47,10 +47,11 @@ The bonus disc of "MUSIC BOX" instrumentals is not included in this card.
 
 ## Cover build
 
-- **Character art:** Mario and Peach from Nintendo, painted in the house gouache
-  style on a dusk hill with small coral hearts. The generated plate was
-  recomposed with `recompose_plate.py` (head at 70% moved to 40%) so the title
-  band sits in the open sky; kept as
+- **Character art:** Mario and Peach from Nintendo in the official vivid
+  Nintendo style (repainted 2026-12-22 on request), holding hands on a hill
+  crest under a saturated sunset sky with coral hearts and stars. The
+  generated plate was recomposed with `recompose_plate.py` (head at 76%
+  moved to 55%) so the title band sits in the open sky; kept as
   `.opencode/skills/yoto-cover/assets/the-power-of-love-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
@@ -60,7 +61,7 @@ The bonus disc of "MUSIC BOX" instrumentals is not included in this card.
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/the-power-of-love-plate.jpg \
   --title "THE POWER" "OF LOVE" --colour '#8E3B54' --max-size 118 \
-  --title-bottom 0.34 \
+  --title-bottom 0.53 \
   --out playlists/the-power-of-love/cover.jpg
 ```
 

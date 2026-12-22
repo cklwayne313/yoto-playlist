@@ -77,10 +77,8 @@ build_en super-simple-favourites  '#0B6FA8' 118 -         -    MY PICKS
 # wall above him.
 python3 "$S/build_cover.py" \
   --bg "$A/super-simple-extras-plate.jpg" \
-  --char "$A/super-simple-extras-character.png" \
-  --char-top 0.42 --char-x -0.12 --char-bottom 0.0 \
   --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
-  --title-bottom 0.38 \
+  --title-bottom 0.44 \
   --out "$P/super-simple-extras/cover.jpg"
 
 # --- Cantonese ---------------------------------------------------------------
@@ -101,14 +99,14 @@ build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
 # titles sit at the same band as the other character cards.
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-word-boosters-plate.jpg" --font "$CJK" --jitter 0.35 \
-  --title-bottom 0.33 --max-size 140 \
+  --title-bottom 0.42 --max-size 140 \
   --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
   --title 詞語歌 --colour '#235325' \
   --out "$P/cantonese-word-boosters/cover.jpg"
 
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-nursery-routines-plate.jpg" --font "$CJK" --jitter 0.35 \
-  --title-bottom 0.36 --max-size 140 \
+  --title-bottom 0.41 --max-size 140 \
   --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
   --title 返學歌 --colour '#B4401C' \
   --out "$P/cantonese-nursery-routines/cover.jpg"
@@ -178,5 +176,5 @@ python3 "$S/build_cover.py" \
 python3 "$S/build_cover.py" \
   --bg "$A/the-power-of-love-plate.jpg" \
   --title "THE POWER" "OF LOVE" --colour '#8E3B54' --max-size 118 \
-  --title-bottom 0.34 \
+  --title-bottom 0.53 \
   --out "$P/the-power-of-love/cover.jpg"
