@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "youtube": {
+        "type": "local",
+        "command": [
+          "/home/wayne/Documents/yoto/.venv/bin/python",
+          "/home/wayne/Documents/yoto/youtube_mp3_mcp.py"
+        ]
+      }
+    }
+  }
+}

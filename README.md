@@ -2,9 +2,12 @@
 
 One folder per card: a `reference.md` with the link it was inspired by, a
 numbered track list, and a YouTube link for every song — plus the card's own
-`cover.jpg` when it mirrors a real Yoto card.
+`cover.jpg` when it mirrors a real Yoto card. The same folder also carries the
+upload pipeline when a card has been published: `playlist.json` (title,
+cardId), a square `cover.png`, `icons/`, and gitignored `audio/` + `build/`.
 
-No scripts, no audio files. Links and art only.
+The markdown stays the source of truth; `playlist.py` turns it into a card on
+the Yoto account — see [Build & publish](#build--publish).
 
 **→ See [RANKING.md](RANKING.md)** for which playlists are actually good for a
 2-year-old with a speech delay — rated, with verdicts and the cards that were
@@ -155,6 +158,47 @@ Send a YouTube link — a playlist, a single video, or a card you've seen. I'll 
 `playlists/<name>/reference.md` with the tracks pulled out, in order, each with
 its link, and notes on anything swapped or missing.
 
+To scaffold it yourself:
+
+```bash
+./playlist.py init <name> --youtube <playlist-or-video-url> [--title "..."]
+```
+
+That writes `reference.md` (tracks, lengths, links) and `playlist.json`. Review
+the track list, add a Trim column (`m:ss`) where an intro jingle needs cutting,
+then `./playlist.py publish <name>`.
+
+## Build & publish
+
+One folder per card is the whole workflow — the YouTube downloader and the Yoto
+API uploader live in this repo now:
+
+```bash
+./playlist.py init <name> --youtube <url>   # scaffold reference.md from a YouTube link
+./playlist.py sync <name>     # download missing tracks into audio/ (applies Trim cuts)
+./playlist.py build <name>    # normalise to mono 44.1k/128k, -16 LUFS, tag, zip
+./playlist.py upload <name>   # create or update the card on the Yoto account
+./playlist.py publish <name>  # sync + build + upload in one go
+```
+
+- `sync`/`publish` need `.venv` (yt-dlp + ffmpeg); if it goes missing, rebuild
+  it with `python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+  `YTMP3_OUTPUT_DIR` / `YTMP3_FFMPEG` override the download dir and ffmpeg path.
+- `sync` is idempotent: existing tracks are skipped, Trim cuts are applied once
+  (recorded in `audio/.trims.json`), and length mismatches vs `reference.md`
+  are reported at the end.
+- `upload` remembers the resulting `cardId` in `playlist.json`, so re-running
+  updates the same card instead of duplicating it; uploads are SHA-256
+  deduplicated, so re-runs are cheap. `verify` prints what is stored on Yoto.
+- Auth is one-time: create a **public** OAuth client at
+  <https://dashboard.yoto.dev> (redirect `http://127.0.0.1:8787/callback`), then
+  `./yoto_upload.py login --client-id <ID>`. Tokens live in `.yoto-token.json`
+  (gitignored) and refresh automatically.
+- Chapter icons: `./playlist.py official <name>` copies the retail card's icons
+  when one exists; the `create-yoto-playlist` skill covers the rest.
+- The `youtube` MCP server (download / inspect / search from any agent session)
+  is registered in `opencode.json`.
+
 ## Printing the covers
 
 Every card has **one** image: `playlists/<name>/cover.jpg` at **638 × 1011 px,
@@ -211,8 +255,9 @@ deploys it to GitHub Pages on every push to `main`. The site lives under
 ## Using a playlist
 
 1. Open its `reference.md` and listen through the links.
-2. Put the audio on a Make Your Own playlist at
-   [yotoplay.com](https://yotoplay.com) (Make Your Own → create playlist).
+2. Publish it: `./playlist.py publish <name>` — or upload the MP3s from
+   `build/` by hand at [yotoplay.com](https://yotoplay.com) (Make Your Own →
+   create playlist), which works but won't track the `cardId` for you.
 3. Link the blank card: Yoto app → *Players* → your player → *Link a card*, then
    hold the card flat on the player's NFC spot until it beeps.
 

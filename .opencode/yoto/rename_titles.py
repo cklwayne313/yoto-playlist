@@ -2,13 +2,13 @@
 """Give every card the name that is printed on its cover.
 
 `playlists/*/reference.md` in this repo records the card name as
-`**Title:** …` — the same words as the cover lettering. The uploader repo (the
-one holding `yoto_upload.py` and `playlists/<folder>/playlist.json`) holds the
-card IDs and the metadata the app shows. This script reads the names here,
-compares each card on the server, and renames the ones that differ.
+`**Title:** …` — the same words as the cover lettering. The same repo holds the
+card IDs (`playlists/<folder>/playlist.json`) and the metadata the app shows.
+This script reads the names, compares each card on the server, and renames the
+ones that differ.
 
-    python3 .opencode/yoto/rename_titles.py --cards ~/Documents/yoto-2
-    python3 .opencode/yoto/rename_titles.py --cards ~/Documents/yoto-2 --apply
+    python3 .opencode/yoto/rename_titles.py               # dry run, this repo
+    python3 .opencode/yoto/rename_titles.py --apply
 
 Dry run by default: it prints a before/after table and writes nothing. `--apply`
 uses the uploader's own API helper and then re-reads every card to confirm.
@@ -90,8 +90,8 @@ def call(yoto, method: str, path: str, token: str, payload=None):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--cards", required=True, type=Path,
-                    help="uploader repo, e.g. ~/Documents/yoto-2")
+    ap.add_argument("--cards", default=ROOT, type=Path,
+                    help="repo root holding yoto_upload.py (default: this repo)")
     ap.add_argument("--apply", action="store_true",
                     help="write the changes (default: dry run)")
     ap.add_argument("--dry-run", action="store_true",
