@@ -13,31 +13,35 @@ This is a grown-ups card, kept outside the 51-card toddler shelf. It is not in
 
 The bonus disc of "MUSIC BOX" instrumentals is not included in this card.
 
-| # | Song | Artist | Length |
-|---|---|---|---|
-| 1 | Without You | Mariah Carey | 3:35 |
-| 2 | That's Why (You Go Away) | Michael Learns To Rock | 4:12 |
-| 3 | Right Here Waiting | Richard Marx | 4:23 |
-| 4 | My Heart Will Go On (Love Theme from *Titanic*) | Céline Dion | 4:40 |
-| 5 | I Believe I Can Fly (Theme from *Space Jam*) | R. Kelly | 4:42 |
-| 6 | Against All Odds (Theme from *Against All Odds*) | Phil Collins | 3:25 |
-| 7 | Tears In Heaven (Theme from *Rush*) | Eric Clapton | 4:32 |
-| 8 | Goodbye | Air Supply | 4:03 |
-| 9 | It Must Have Been Love (Theme from *Pretty Woman*) | Roxette | 4:19 |
-| 10 | Un-Break My Heart | Toni Braxton | 4:29 |
-| 11 | What Can I Do? | The Corrs | 4:20 |
-| 12 | How Do I Live | LeAnn Rimes | 4:58 |
-| 13 | There You'll Be (Love Theme from *Pearl Harbour*) | Faith Hill | 3:44 |
-| 14 | Have I Told You Lately | Rod Stewart | 4:01 |
-| 15 | I Knew I Loved You | Savage Garden | 4:14 |
-| 16 | I'll Make Love To You | Boyz II Men | 4:08 |
-| 17 | Please Forgive Me | Bryan Adams | 5:58 |
-| 18 | Take A Bow | Madonna | 4:34 |
+| # | Song | Artist | Length | 聽 |
+|---|---|---|---|---|
+| 1 | Without You | Mariah Carey | 3:35 | https://youtu.be/4iusJui-BxM |
+| 2 | That's Why (You Go Away) | Michael Learns To Rock | 4:12 | https://youtu.be/yK5FoTxJuF0 |
+| 3 | Right Here Waiting | Richard Marx | 4:23 | https://youtu.be/S_E2EHVxNAE |
+| 4 | My Heart Will Go On (Love Theme from *Titanic*) | Céline Dion | 4:40 | https://youtu.be/mNsm2P0l_7Y |
+| 5 | I Believe I Can Fly (Theme from *Space Jam*) | R. Kelly | 4:42 | https://youtu.be/hY50eTk353A |
+| 6 | Against All Odds (Theme from *Against All Odds*) | Phil Collins | 3:25 | https://youtu.be/wuvtoyVi7vY |
+| 7 | Tears In Heaven (Theme from *Rush*) | Eric Clapton | 4:32 | https://youtu.be/VVqXLXMch9g |
+| 8 | Goodbye | Air Supply | 4:03 | https://youtu.be/h_pF0my1GP4 |
+| 9 | It Must Have Been Love (Theme from *Pretty Woman*) | Roxette | 4:19 | https://youtu.be/k2C5TjS2sh4 |
+| 10 | Un-Break My Heart | Toni Braxton | 4:29 | https://youtu.be/p2Rch6WvPJE |
+| 11 | What Can I Do? | The Corrs | 4:20 | https://youtu.be/RibtqL3Y0Cg |
+| 12 | How Do I Live | LeAnn Rimes | 4:58 | https://youtu.be/N8kUuNyuPuE |
+| 13 | There You'll Be (Love Theme from *Pearl Harbour*) | Faith Hill | 3:44 | https://youtu.be/pJSjXZdKj8s |
+| 14 | Have I Told You Lately | Rod Stewart | 4:01 | https://youtu.be/doCIvWFEgN4 |
+| 15 | I Knew I Loved You | Savage Garden | 4:14 | https://youtu.be/DLh4JCSDpGQ |
+| 16 | I'll Make Love To You | Boyz II Men | 4:08 | https://youtu.be/G85oVQDMw4Q |
+| 17 | Please Forgive Me | Bryan Adams | 5:58 | https://youtu.be/JYSDmyDMJss |
+| 18 | Take A Bow | Madonna | 4:34 | https://youtu.be/XDeiovnCv1o |
 
 ## Notes
 
 - The order above is the Hong Kong 2-CD edition's first disc, as printed on the
   sleeve. Discogs release `r36144403` lists the same 18 tracks in this order.
+- **Audio:** YouTube rips matched to the CD lengths (added 2026-12-22). Most
+  links are the artists' own uploads; where no full-length official upload
+  exists (12, 15, 16, 17) the closest album-version rip within 15 seconds of
+  the CD length is used, and `sync` reports any longer mismatch.
 - The bonus disc is a set of "MUSIC BOX" instrumentals of selected songs; it is
   deliberately left out for now.
 - The compilation cover is square CD art and the Discogs scan is only thumbnail
