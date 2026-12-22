@@ -42,3 +42,6 @@ Rebuild:
 ```bash
 python3 .opencode/print/build_vendor.py
 ```
+
+The `yoto-labels-*.zip` bundles are **not** rebuilt by that script, and should
+not be repacked on every cover change — only when asked.
