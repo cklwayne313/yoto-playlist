@@ -15,9 +15,9 @@ speech:
 **Inspired by:** the 177-song Super Simple *Sing Along* index you sent, minus
 everything already on the shelf. One version of each song, no seasonal tracks,
 no duplicate entries.
-**Cover:** `cover.jpg` — Mario (Nintendo), painted in the house gouache style,
-waving in the playroom with a toy bus, plane and stacking rings; `HimHim` mark.
-Not a Yoto card, and not official Yoto artwork.
+**Cover:** `cover.jpg` — Noodle from the official *Stand Up, Sit Down* video,
+standing at a low table with a toy bus, plane and stacking rings; `HimHim` mark.
+Official Super Simple character art on our painted background; not a Yoto card.
 **Tracks:** 15 · **Runtime:** 38:40 · **Status:** verified
 
 ## How to use it
@@ -108,12 +108,15 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 
 ## Cover build
 
-- **Art:** official Nintendo eShop key art: Super Mario Bros. Wonder (the
-  trio running down the crop), used directly as the card background. The
-  title sits in the sky band above them on a cream halo; the painted plate
-  is kept beside it as `-plate-painted.jpg`, and the old chroma-key cutout
-  `super-simple-extras-character.png` is no longer used.
-  Stored as `.opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg`.
+- **Character art:** Super Simple's Noodle, cut from the official *Stand Up,
+  Sit Down* video at **0:19** (full body, arms out, plain blue panel). Background
+  removed with `rembg`; kept as
+  `.opencode/skills/yoto-cover/assets/super-simple-extras-character.png`.
+  Official Super Simple art, personal card only.
+- **Background:** painted for this card — cream playroom with sage pinstripe
+  wallpaper, a window, a low table with a toy bus, plane and stacking rings, and
+  an open left side for Noodle; no text — kept as
+  `.opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
   sheet:
@@ -121,8 +124,10 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 ```bash
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg \
-  --title EXTRA SONGS --colour '#0B6FA8' --max-size 128 \
-  --title-bottom 0.30 --halo '#FBF3DE' --halo-width 6 \
+  --char .opencode/skills/yoto-cover/assets/super-simple-extras-character.png \
+  --char-top 0.45 --char-x -0.14 --char-bottom 0.0 \
+  --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
+  --title-bottom 0.38 \
   --out playlists/super-simple-extras/cover.jpg
 ```
 

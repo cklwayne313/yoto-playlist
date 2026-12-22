@@ -132,13 +132,6 @@ def main():
                     help="series word colour; default is the title colour")
     ap.add_argument("--series-size", type=int, default=0,
                     help="series word size in px; default is 79%% of the mark")
-    ap.add_argument("--series-ink", default=None,
-                    help="force the series word ink, e.g. cream on a saturated sky; "
-                         "default picks from the band brightness")
-    ap.add_argument("--halo", default=None,
-                    help="sticker halo colour behind the title; for official art "
-                         "whose background is too busy or too pale for one ink")
-    ap.add_argument("--halo-width", type=int, default=0, help="halo stroke, in px")
 
     args = ap.parse_args()
 
@@ -197,10 +190,7 @@ def main():
         s_col = tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
         band = np.asarray(canvas.convert("RGB").crop(
             (0, mark_top, W, mark_top + 120))).astype(np.float32)
-        if args.series_ink == "cream":
-            s_ink = CREAM
-        else:
-            s_ink = CREAM if band.mean() < 110 else s_col
+        s_ink = CREAM if band.mean() < 110 else s_col
         s_size = args.series_size or max(18, int(args.mark_size * 0.79))
         seed = (args.seed * 97 + len(args.series)) & 0xFFFFFFFF
         # render_hand_line is tuned for title sizes; draw at 120 px and scale
@@ -235,33 +225,9 @@ def main():
     title_top_eff = band_top
 
     _ = title_top
-
     def render(text, size, ink=colour):
-        """Hand-letter one title line, optionally on a sticker halo.
-
-        The halo is the glyph silhouette dilated by --halo-width, so the ink
-        keeps its hand-cut edge and only the busy or pale ground behind it is
-        separated off. Without --halo nothing changes, and the published cards
-        rebuild byte-identically.
-        """
-        from PIL import ImageFilter
         seed = (args.seed * 131 + len(text)) & 0xFFFFFFFF
-        raw = render_hand_line(text, font_path, size, ink, seed, args.jitter)
-        layer = hand(raw, seed, size)
-        if args.halo and args.halo_width > 0:
-            w = args.halo_width
-            alpha = raw.split()[3].filter(ImageFilter.MaxFilter(2 * w + 1))
-            hc = tuple(int(args.halo.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
-            halo = Image.new("RGBA", layer.size, hc + (255,))
-            mask = Image.new("L", layer.size, 0)
-            mask.paste(alpha, ((layer.width - raw.width) // 2,
-                               (layer.height - raw.height) // 2))
-            halo.putalpha(mask)
-            out = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-            out.alpha_composite(halo)
-            out.alpha_composite(layer)
-            layer = out
-        return layer
+        return hand(render_hand_line(text, font_path, size, ink, seed, args.jitter), seed, size)
 
     size = args.max_size or 220
     while size > 24:

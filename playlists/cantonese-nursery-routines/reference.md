@@ -14,9 +14,9 @@ speech:
 
 **Inspired by:** the nursery day, sung with 樂在課中's school-routine songs. Eight
 short tracks for the transitions that repeat every morning and afternoon.
-**Cover:** `cover.jpg` — a painted nursery cloakroom with Donkey Kong (Nintendo)
-reaching up to hang up a tiny coral backpack, cubbies, a coat and tiny shoes;
-`HimHim` mark and plain type. Not a Yoto card, and not official Yoto artwork.
+**Cover:** `cover.jpg` — a painted nursery cloakroom with a toddler hanging up a
+coral backpack, cubbies, a coat and tiny shoes; `HimHim` mark and plain type.
+Not a Yoto card, and not official artwork.
 **Tracks:** 8 · **Runtime:** 11:00 · **Status:** verified
 
 ## 點用（how to use it）
@@ -66,11 +66,10 @@ place.
 
 ## Cover build
 
-- **Art:** official Nintendo eShop key art: Donkey Kong Country Tropical
-  Freeze (DK and Diddy on the frozen island), used directly as the card
-  background, cropped so the game's own logo sits whole at the foot of the
-  card. The painted plate is kept beside it as `-plate-painted.jpg`.
-  Stored as
+- **Character art:** a painted toddler, original to this card — not a publisher
+  character. He is hanging up the coral backpack in the cloakroom.
+- **Background:** painted for this card (cream polka-dot wall, wooden cubbies,
+  coral backpack, mustard coat, tiny shoes, sage mat, no text), kept as
   `.opencode/skills/yoto-cover/assets/cantonese-nursery-routines-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
@@ -80,11 +79,9 @@ place.
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/cantonese-nursery-routines-plate.jpg \
   --font "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc#2" --jitter 0.35 \
-  --title-bottom 0.26 --max-size 128 \
+  --title-bottom 0.38 --max-size 140 \
   --series 學前 --series-colour '#165462' --series-size 24 \
-  --series-ink cream \
   --title 返學歌 --colour '#B4401C' \
-  --halo '#FBF3DE' --halo-width 6 \
   --out playlists/cantonese-nursery-routines/cover.jpg
 ```
 

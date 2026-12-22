@@ -51,11 +51,11 @@ The bonus disc of "MUSIC BOX" instrumentals is not included in this card.
 
 ## Cover build
 
-- **Art:** official Nintendo eShop key art: Mario Kart 8 Deluxe (Mario and
-  Peach over the neon track), used directly as the card background — night
-  sky, so the title is cream on a dark halo. The painted plate is kept
-  beside it as `-plate-painted.jpg`.
-  Stored as `.opencode/skills/yoto-cover/assets/the-power-of-love-plate.jpg`.
+- **Character art:** Mario and Peach from Nintendo, painted in the house gouache
+  style on a dusk hill with small coral hearts. The generated plate was
+  recomposed with `recompose_plate.py` (head at 70% moved to 40%) so the title
+  band sits in the open sky; kept as
+  `.opencode/skills/yoto-cover/assets/the-power-of-love-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
   sheet:
@@ -63,8 +63,8 @@ The bonus disc of "MUSIC BOX" instrumentals is not included in this card.
 ```bash
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/the-power-of-love-plate.jpg \
-  --title "THE POWER" "OF LOVE" --colour '#FBF3DE' --max-size 118 \
-  --title-bottom 0.42 --halo '#2A1B26' --halo-width 6 \
+  --title "THE POWER" "OF LOVE" --colour '#8E3B54' --max-size 118 \
+  --title-bottom 0.34 \
   --out playlists/the-power-of-love/cover.jpg
 ```
 

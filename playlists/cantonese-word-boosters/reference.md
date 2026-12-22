@@ -15,9 +15,9 @@ speech:
 **Inspired by:** 樂在課中's word-card songs — the same format as `衫褲鞋襪`, cut
 down to one target per track. Five face songs, two body-part songs, then
 vehicles and fruit.
-**Cover:** `cover.jpg` — a painted bathroom with Toad (Nintendo) on a step
-stool pointing at his face in the mirror; `HimHim` mark and plain type. Not a
-Yoto card, and not official Yoto artwork.
+**Cover:** `cover.jpg` — a painted bathroom with a toddler on a step stool
+pointing at his nose in the mirror; `HimHim` mark and plain type. Not a Yoto
+card, and not official artwork.
 **Tracks:** 9 · **Runtime:** 10:00 · **Status:** verified
 
 ## 點用（how to use it）
@@ -66,12 +66,11 @@ Three or four tracks at a time is enough. Repeat the same three tomorrow.
 
 ## Cover build
 
-- **Art:** official Nintendo eShop key art: the Mario Party Superstars
-  "YOU ARE THE SUPERSTAR!" art (Toad and Peach on the tea-party table), used
-  directly as the card background. The game's own caption is patched out of
-  the plate with a fill stretched from the plain table at its left; the
-  painted plate is kept beside it as `-plate-painted.jpg`.
-  Stored as `.opencode/skills/yoto-cover/assets/cantonese-word-boosters-plate.jpg`.
+- **Character art:** a painted toddler, original to this card — not a publisher
+  character. He is standing on the step stool and pointing at his nose.
+- **Background:** painted for this card (pale mint tiled wall, round mirror, step
+  stool, towel, plant, no text), kept as
+  `.opencode/skills/yoto-cover/assets/cantonese-word-boosters-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
   sheet:
@@ -80,10 +79,9 @@ Three or four tracks at a time is enough. Repeat the same three tomorrow.
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/cantonese-word-boosters-plate.jpg \
   --font "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc#2" --jitter 0.35 \
-  --title-bottom 0.28 --max-size 140 \
+  --title-bottom 0.29 --max-size 140 \
   --series 學前 --series-colour '#165462' --series-size 24 \
   --title 詞語歌 --colour '#235325' \
-  --halo '#FBF3DE' --halo-width 6 \
   --out playlists/cantonese-word-boosters/cover.jpg
 ```
 
