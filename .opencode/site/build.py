@@ -257,7 +257,7 @@ CUSTOM_COVERS = {
     "speech-therapy-animals", "speech-therapy-actions", "speech-therapy-food",
     "speech-therapy-routines", "speech-therapy-social", "speech-therapy-feelings",
     "speech-therapy-cantonese-animals", "speech-therapy-cantonese-routines",
-    "cantonese-word-boosters", "cantonese-nursery-routines",
+    "cantonese-nursery-routines",
     "super-simple-favourites",
     "super-simple-extras",
     "cantonese-life-songs",
@@ -331,7 +331,6 @@ SERIES = {
     "cantonese-rhymes-calm": ("天晴童謠", "sunshine"),
 
     "speech-therapy-cantonese": ("學前", "therapy"),
-    "cantonese-word-boosters": ("學前", "therapy"),
     "cantonese-nursery-routines": ("學前", "therapy"),
     "speech-therapy-cantonese-routines": ("學前", "therapy"),
     "speech-therapy-cantonese-animals": ("學前", "therapy"),

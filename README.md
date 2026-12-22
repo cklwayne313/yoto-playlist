@@ -37,7 +37,6 @@ full lyrics of modern copyrighted recordings.
 |---|---|---|---|
 | `sing-with-raffi` | 10 | 21:28 | official audio, exact durations — best speech input |
 | `cantonese-nursery-rhymes` | 12 | 21:49 | Hong Kong recordings only |
-| `cantonese-word-boosters` | 9 | 10:00 | 五官 + 身體 + 交通 + 水果 — 樂在課中, one word per track |
 | `cantonese-nursery-routines` | 8 | 11:00 | 校園程序 — welcome → line up → school bus → bag → toilet → goodbye |
 | `cantonese-life-songs` | 14 | 24:28 | 生活歌 — 志安歌歌 daily-life album; trim marks measured |
 | `cantonese-rhymes-active` | 15 | 37:47 | 跳跳歌 — 天晴童謠 action songs, home language |
@@ -77,7 +76,7 @@ full lyrics of modern copyrighted recordings.
 | `speech-therapy-social` | 10 | 21:48 | greet, ask, share, thank |
 | `speech-therapy-feelings` | 10 | 24:00 | name a feeling, then settle |
 | `speech-therapy-cantonese-animals` | 10 | 23:02 | 動物名 + 動物聲 |
-| `speech-therapy-cantonese-routines` | 10 | 21:15 | 早晨到睡覺的程序 |
+| `speech-therapy-cantonese-routines` | 14 | 27:56 | 早晨到睡覺的程序 + 樂在課中五官、身體、交通、水果歌 |
 | `caspar-traditional` | 20 | 46:34 | acoustic, official, best of the new batch for age 2 |
 | `caspar-singalong` | 16 | 40:19 | acoustic originals, call-and-response |
 | `sesame-elmo` | 10 | 17:19 | Elmo's World songs, official |
@@ -113,8 +112,7 @@ the Make Your Own card, and it looks the same on the player.
   on flat cream, titled *My Favourites*.
 - `super-simple-extras` puts Super Simple's Noodle at a low table with a toy
   bus, plane and stacking rings, titled *Extra Songs*. The painted toddler stays
-  on `cantonese-word-boosters` (pointing at his nose in the mirror) and
-  `cantonese-nursery-routines` (hanging up his backpack).
+  on `cantonese-nursery-routines` (hanging up his backpack).
 - Each Cantonese collection carries **its own character**, one per card and never
   repeated: Super Simple art on the eight 志安/天晴 cards (Bumble Num, Noodle &
   Pals, Rhymington Square, Peekaboo Cat, the smiling sun) and Pinkfong's Shark
