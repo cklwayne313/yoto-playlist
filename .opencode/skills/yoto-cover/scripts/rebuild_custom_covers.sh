@@ -73,12 +73,12 @@ build_en speech-therapy-social    '#902D65' 124 PRE-SCHOOL "$SPE" SOCIAL  SONGS
 build_en speech-therapy-feelings  '#74380F' 120 PRE-SCHOOL "$SPE" FEELING SONGS
 build_en super-simple-favourites  '#0B6FA8' 118 -         -    MY PICKS
 
-# Extra Songs puts Noodle at the play table; the title sits in the open striped
+# Extra Songs puts Mario at the play table; the title sits in the open striped
 # wall above him.
 python3 "$S/build_cover.py" \
   --bg "$A/super-simple-extras-plate.jpg" \
   --char "$A/super-simple-extras-character.png" \
-  --char-top 0.45 --char-x -0.14 --char-bottom 0.0 \
+  --char-top 0.42 --char-x -0.12 --char-bottom 0.0 \
   --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
   --title-bottom 0.38 \
   --out "$P/super-simple-extras/cover.jpg"
@@ -101,14 +101,14 @@ build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
 # titles sit at the same band as the other character cards.
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-word-boosters-plate.jpg" --font "$CJK" --jitter 0.35 \
-  --title-bottom 0.29 --max-size 140 \
+  --title-bottom 0.33 --max-size 140 \
   --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
   --title 詞語歌 --colour '#235325' \
   --out "$P/cantonese-word-boosters/cover.jpg"
 
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-nursery-routines-plate.jpg" --font "$CJK" --jitter 0.35 \
-  --title-bottom 0.38 --max-size 140 \
+  --title-bottom 0.36 --max-size 140 \
   --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
   --title 返學歌 --colour '#B4401C' \
   --out "$P/cantonese-nursery-routines/cover.jpg"
@@ -171,3 +171,12 @@ python3 "$S/build_cover.py" \
   --title-bottom 0.30 --max-size 150 --font "$CJK" --jitter 0.35 \
   --title 童謠 --colour '#20303A' \
   --out "$P/cantonese-nursery-rhymes/cover.jpg"
+
+# The Power Of Love is the grown-ups card. Its plate is a painted dusk sky
+# (Mario and Peach on a hill), recomposed with recompose_plate.py so the couple
+# sits low; the two-line title is mauve-on-cream against the open sky.
+python3 "$S/build_cover.py" \
+  --bg "$A/the-power-of-love-plate.jpg" \
+  --title "THE POWER" "OF LOVE" --colour '#8E3B54' --max-size 118 \
+  --title-bottom 0.34 \
+  --out "$P/the-power-of-love/cover.jpg"

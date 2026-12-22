@@ -3,7 +3,9 @@
 **Title:** The Power Of Love
 **Subtitle:** 18 love songs
 **Source:** 2×CD, Warner Strategic Marketing / Sony Music, Hong Kong, 2002 (5046-60173-2)
-**Cover:** `cover.jpg` — the compilation's own cover. A high-resolution scan is still needed; see the note below.
+**Cover:** `cover.jpg` — a painted dusk hill with Mario and Peach (Nintendo)
+holding hands; `HimHim` mark and plain type. Not the CD sleeve, and not
+official Yoto artwork. See Cover build below.
 **Tracks:** 18 · **Runtime:** 78:17 · **Status:** track list verified against the CD release
 
 This is a grown-ups card, kept outside the 51-card toddler shelf. It is not in
@@ -38,7 +40,28 @@ The bonus disc of "MUSIC BOX" instrumentals is not included in this card.
   sleeve. Discogs release `r36144403` lists the same 18 tracks in this order.
 - The bonus disc is a set of "MUSIC BOX" instrumentals of selected songs; it is
   deliberately left out for now.
-- The compilation cover is square CD art. The Discogs scan is only available at
-  thumbnail size, so a photo or scan of the sleeve is needed before the card art
-  can be prepared at print resolution.
+- The compilation cover is square CD art and the Discogs scan is only thumbnail
+  size, so the card uses custom painted art instead (Mario and Peach on a dusk
+  hill, in the house gouache style). Not official Yoto art. Personal card only.
 - Adult material: this card is for the grown-ups, not for the child.
+
+## Cover build
+
+- **Character art:** Mario and Peach from Nintendo, painted in the house gouache
+  style on a dusk hill with small coral hearts. The generated plate was
+  recomposed with `recompose_plate.py` (head at 70% moved to 40%) so the title
+  band sits in the open sky; kept as
+  `.opencode/skills/yoto-cover/assets/the-power-of-love-plate.jpg`.
+- **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
+  (54 × 85.6 mm) — one image per card, used for the app upload and the print
+  sheet:
+
+```bash
+python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
+  --bg .opencode/skills/yoto-cover/assets/the-power-of-love-plate.jpg \
+  --title "THE POWER" "OF LOVE" --colour '#8E3B54' --max-size 118 \
+  --title-bottom 0.34 \
+  --out playlists/the-power-of-love/cover.jpg
+```
+
+- Not official Yoto art. Personal card only.

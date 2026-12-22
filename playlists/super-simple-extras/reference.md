@@ -15,9 +15,9 @@ speech:
 **Inspired by:** the 177-song Super Simple *Sing Along* index you sent, minus
 everything already on the shelf. One version of each song, no seasonal tracks,
 no duplicate entries.
-**Cover:** `cover.jpg` — Noodle from the official *Stand Up, Sit Down* video,
-standing at a low table with a toy bus, plane and stacking rings; `HimHim` mark.
-Official Super Simple character art on our painted background; not a Yoto card.
+**Cover:** `cover.jpg` — Mario (Nintendo), painted in the house gouache style,
+waving in the playroom with a toy bus, plane and stacking rings; `HimHim` mark.
+Not a Yoto card, and not official Yoto artwork.
 **Tracks:** 15 · **Runtime:** 38:40 · **Status:** verified
 
 ## How to use it
@@ -108,14 +108,14 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 
 ## Cover build
 
-- **Character art:** Super Simple's Noodle, cut from the official *Stand Up,
-  Sit Down* video at **0:19** (full body, arms out, plain blue panel). Background
-  removed with `rembg`; kept as
+- **Character art:** Mario from Nintendo, painted in the house gouache style
+  (red cap, blue overalls, waving hello). Generated on a flat chroma-green
+  field, keyed out with `cutout.py`; kept as
   `.opencode/skills/yoto-cover/assets/super-simple-extras-character.png`.
-  Official Super Simple art, personal card only.
+  Personal card only.
 - **Background:** painted for this card — cream playroom with sage pinstripe
   wallpaper, a window, a low table with a toy bus, plane and stacking rings, and
-  an open left side for Noodle; no text — kept as
+  an open left side for the character; no text — kept as
   `.opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
@@ -125,7 +125,7 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg \
   --char .opencode/skills/yoto-cover/assets/super-simple-extras-character.png \
-  --char-top 0.45 --char-x -0.14 --char-bottom 0.0 \
+  --char-top 0.42 --char-x -0.12 --char-bottom 0.0 \
   --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
   --title-bottom 0.38 \
   --out playlists/super-simple-extras/cover.jpg

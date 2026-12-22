@@ -15,9 +15,9 @@ speech:
 **Inspired by:** 樂在課中's word-card songs — the same format as `衫褲鞋襪`, cut
 down to one target per track. Five face songs, two body-part songs, then
 vehicles and fruit.
-**Cover:** `cover.jpg` — a painted bathroom with a toddler on a step stool
-pointing at his nose in the mirror; `HimHim` mark and plain type. Not a Yoto
-card, and not official artwork.
+**Cover:** `cover.jpg` — a painted bathroom with Toad (Nintendo) on a step
+stool pointing at his face in the mirror; `HimHim` mark and plain type. Not a
+Yoto card, and not official Yoto artwork.
 **Tracks:** 9 · **Runtime:** 10:00 · **Status:** verified
 
 ## 點用（how to use it）
@@ -66,8 +66,8 @@ Three or four tracks at a time is enough. Repeat the same three tomorrow.
 
 ## Cover build
 
-- **Character art:** a painted toddler, original to this card — not a publisher
-  character. He is standing on the step stool and pointing at his nose.
+- **Character art:** Toad from Nintendo, painted in the house gouache style.
+  He is standing on the step stool and pointing at his face in the mirror.
 - **Background:** painted for this card (pale mint tiled wall, round mirror, step
   stool, towel, plant, no text), kept as
   `.opencode/skills/yoto-cover/assets/cantonese-word-boosters-plate.jpg`.
@@ -79,7 +79,7 @@ Three or four tracks at a time is enough. Repeat the same three tomorrow.
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/cantonese-word-boosters-plate.jpg \
   --font "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc#2" --jitter 0.35 \
-  --title-bottom 0.29 --max-size 140 \
+  --title-bottom 0.33 --max-size 140 \
   --series 學前 --series-colour '#165462' --series-size 24 \
   --title 詞語歌 --colour '#235325' \
   --out playlists/cantonese-word-boosters/cover.jpg
