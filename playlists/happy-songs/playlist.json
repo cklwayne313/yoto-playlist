@@ -1,0 +1,11 @@
+{
+  "title": "Happy Songs",
+  "artist": "Super Simple Songs",
+  "description": "14 happy songs for little ears.",
+  "cardId": "fSupd",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

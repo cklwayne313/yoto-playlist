@@ -1,0 +1,11 @@
+{
+  "title": "Kidz Bop Party Playlist!",
+  "artist": "Kidz Bop Kids",
+  "description": "10 party songs for little ears.",
+  "cardId": "8PUBl",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

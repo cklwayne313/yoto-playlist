@@ -1,0 +1,11 @@
+{
+  "title": "\u52d5\u4f5c\u6b4c",
+  "artist": "HimHim",
+  "description": "9 Cantonese movement songs for little ears.",
+  "cardId": "fArHb",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

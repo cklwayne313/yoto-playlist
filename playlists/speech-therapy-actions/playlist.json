@@ -1,0 +1,11 @@
+{
+  "title": "Action Songs",
+  "artist": "Yoto Originals",
+  "description": "10 action songs for little ears.",
+  "cardId": "4Kb4e",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

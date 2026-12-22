@@ -1,0 +1,11 @@
+{
+  "title": "\u751f\u6d3b\u6b4c",
+  "artist": "HimHim",
+  "description": "14 Cantonese songs about everyday life.",
+  "cardId": "f3Ewf",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

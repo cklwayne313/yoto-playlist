@@ -1,0 +1,11 @@
+{
+  "title": "\u4ea4\u901a\u5de5\u5177",
+  "artist": "HimHim",
+  "description": "16 Cantonese transport songs for little ears.",
+  "cardId": "7kNzN",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

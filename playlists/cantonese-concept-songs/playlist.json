@@ -1,0 +1,11 @@
+{
+  "title": "\u8a8d\u77e5\u6b4c",
+  "artist": "HimHim",
+  "description": "7 Cantonese songs about colours, shapes and the world.",
+  "cardId": "7lPpq",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

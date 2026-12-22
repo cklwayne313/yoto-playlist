@@ -1,0 +1,11 @@
+{
+  "title": "Sing with Raffi",
+  "artist": "Raffi",
+  "description": "10 sing-along songs for little ears.",
+  "cardId": "2R9u4",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

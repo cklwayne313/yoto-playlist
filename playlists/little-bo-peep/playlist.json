@@ -1,0 +1,11 @@
+{
+  "title": "Little Bo Peep and Other Pre-School Songs",
+  "artist": "Yoto Originals",
+  "description": "15 pre-school songs for little ears.",
+  "cardId": "i0cxM",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

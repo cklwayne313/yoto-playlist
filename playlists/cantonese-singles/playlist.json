@@ -1,0 +1,11 @@
+{
+  "title": "\u7cbe\u9078\u6b4c",
+  "artist": "HimHim",
+  "description": "18 favourite Cantonese songs.",
+  "cardId": "70yuv",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

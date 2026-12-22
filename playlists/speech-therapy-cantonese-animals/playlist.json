@@ -1,0 +1,11 @@
+{
+  "title": "\u52d5\u7269\u6b4c",
+  "artist": "Yoto Originals",
+  "description": "10 Cantonese animal songs for little ears.",
+  "cardId": "gaXU1",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

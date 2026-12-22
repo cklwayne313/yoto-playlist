@@ -1,0 +1,11 @@
+{
+  "title": "說話歌",
+  "artist": "HimHim",
+  "description": "12 Cantonese speech-therapy songs for little ears.",
+  "cardId": "eaLXs",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

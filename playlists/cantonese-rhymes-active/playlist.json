@@ -1,0 +1,11 @@
+{
+  "title": "\u8df3\u8df3\u6b4c",
+  "artist": "HimHim",
+  "description": "15 Cantonese action rhymes for little ears.",
+  "cardId": "5ruyX",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

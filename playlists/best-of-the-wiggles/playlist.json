@@ -1,0 +1,11 @@
+{
+  "title": "The Best of The Wiggles",
+  "artist": "The Wiggles",
+  "description": "20 Wiggles favourites for little ears.",
+  "cardId": "6oYkg",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

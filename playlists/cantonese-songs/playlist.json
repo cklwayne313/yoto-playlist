@@ -1,0 +1,11 @@
+{
+  "title": "\u7ae5\u8b20",
+  "artist": "Traditional",
+  "description": "12 Cantonese nursery rhymes for little ears.",
+  "cardId": "ar1ju",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

@@ -1,0 +1,11 @@
+{
+  "title": "\u52d5\u7269\u670b\u53cb",
+  "artist": "HimHim",
+  "description": "9 Cantonese animal songs for little ears.",
+  "cardId": "1o3zW",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Doggyland",
+  "artist": "Doggyland - Snoop Dogg",
+  "description": "17 songs and nursery rhymes for little ears.",
+  "cardId": "5CjQf",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

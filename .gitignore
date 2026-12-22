@@ -1,6 +1,26 @@
 __pycache__/
 *.pyc
 
+# Yoto API credentials — never commit
+.yoto-token.json
+.yoto-client-id
+
+# source audio, generated builds and zips are local only
+playlists/*/audio/
+playlists/*/build/
+playlists/*/*.zip
+
+# icon-lab working art (source renders + 16px intermediates)
+icon-lab/src/
+icon-lab/icons16/
+
+# downloaded reference art from Yoto product pages
+icon-lab/ref/
+
+# youtube downloader
+.venv/
+downloads/
+
 # web app
 web/node_modules/
 web/dist/

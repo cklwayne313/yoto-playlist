@@ -1,0 +1,11 @@
+{
+  "title": "Feeling Songs",
+  "artist": "Yoto Originals",
+  "description": "10 feeling songs for little ears.",
+  "cardId": "3qj9w",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

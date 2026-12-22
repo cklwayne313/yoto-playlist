@@ -1,0 +1,11 @@
+{
+  "title": "Songs from Tangled",
+  "artist": "Disney",
+  "description": "9 songs from Tangled.",
+  "cardId": "cj03K",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

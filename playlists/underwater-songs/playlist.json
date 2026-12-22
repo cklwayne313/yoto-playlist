@@ -1,0 +1,11 @@
+{
+  "title": "Underwater Songs",
+  "artist": "Super Simple Songs",
+  "description": "14 songs from under the sea.",
+  "cardId": "abQS2",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

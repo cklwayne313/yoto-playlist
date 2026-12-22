@@ -1,0 +1,11 @@
+{
+  "title": "\u8056\u8a95\u6b4c",
+  "artist": "HimHim",
+  "description": "11 Cantonese Christmas songs for little ears.",
+  "cardId": "2CgGf",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}
