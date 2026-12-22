@@ -73,12 +73,14 @@ build_en speech-therapy-social    '#902D65' 124 PRE-SCHOOL "$SPE" SOCIAL  SONGS
 build_en speech-therapy-feelings  '#74380F' 120 PRE-SCHOOL "$SPE" FEELING SONGS
 build_en super-simple-favourites  '#0B6FA8' 118 -         -    MY PICKS
 
-# Extra Songs puts Mario at the play table; the title sits in the open striped
-# wall above him.
+# Extra Songs now rides the official Super Mario Bros. Wonder key art (the
+# painted plate is kept beside it as -plate-painted.jpg). The crop keeps
+# Luigi, Peach and Mario; the title sits in the sky band above them on a cream
+# halo, and the band runs to 0.30 or two Latin lines shrink below house size.
 python3 "$S/build_cover.py" \
   --bg "$A/super-simple-extras-plate.jpg" \
-  --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
-  --title-bottom 0.44 \
+  --title EXTRA SONGS --colour '#0B6FA8' --max-size 128 \
+  --title-bottom 0.30 --halo '#FBF3DE' --halo-width 6 \
   --out "$P/super-simple-extras/cover.jpg"
 
 # --- Cantonese ---------------------------------------------------------------
@@ -95,20 +97,28 @@ build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選�
 build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
 
-# 詞語歌 and 返學歌 have a painted toddler integrated into the plate, so their
-# titles sit at the same band as the other character cards.
+# 詞語歌 now rides the official Mario Party Superstars tea-party art: Toad and
+# Peach on the table. The game's own "YOU ARE THE SUPERSTAR!" caption is patched
+# out of the plate with a fill stretched from the plain table at its left, so it
+# does not fight the title; the house green sits on a cream halo above the heads.
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-word-boosters-plate.jpg" --font "$CJK" --jitter 0.35 \
-  --title-bottom 0.42 --max-size 140 \
+  --title-bottom 0.28 --max-size 140 \
   --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
-  --title 詞語歌 --colour '#235325' \
+  --title 詞語歌 --colour '#235325' --halo '#FBF3DE' --halo-width 6 \
   --out "$P/cantonese-word-boosters/cover.jpg"
 
+# 返學歌 now rides the Donkey Kong Country Tropical Freeze key art, cropped so
+# the game's own logo sits whole at the foot of the card. DK's fur and the
+# pale ice behind it want opposite inks, so the house red sits on a cream halo
+# and the band stops above his eyes; the series word is forced cream because
+# teal drowns on the saturated sky behind the masthead.
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-nursery-routines-plate.jpg" --font "$CJK" --jitter 0.35 \
-  --title-bottom 0.41 --max-size 140 \
+  --title-bottom 0.26 --max-size 128 \
   --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
-  --title 返學歌 --colour '#B4401C' \
+  --series-ink cream \
+  --title 返學歌 --colour '#B4401C' --halo '#FBF3DE' --halo-width 6 \
   --out "$P/cantonese-nursery-routines/cover.jpg"
 
 # Classic Christmas composites the publisher's Snowman rather than repainting him:
@@ -170,11 +180,12 @@ python3 "$S/build_cover.py" \
   --title 童謠 --colour '#20303A' \
   --out "$P/cantonese-nursery-rhymes/cover.jpg"
 
-# The Power Of Love is the grown-ups card. Its plate is a painted dusk sky
-# (Mario and Peach on a hill), recomposed with recompose_plate.py so the couple
-# sits low; the two-line title is mauve-on-cream against the open sky.
+# The Power Of Love is the grown-ups card, now on the official Mario Kart 8
+# Deluxe key art: Mario and Peach over the neon track. The ground is night
+# sky, so the title flips to cream on a dark halo, in the open band above the
+# couple.
 python3 "$S/build_cover.py" \
   --bg "$A/the-power-of-love-plate.jpg" \
-  --title "THE POWER" "OF LOVE" --colour '#8E3B54' --max-size 118 \
-  --title-bottom 0.53 \
+  --title "THE POWER" "OF LOVE" --colour '#FBF3DE' --max-size 118 \
+  --title-bottom 0.42 --halo '#2A1B26' --halo-width 6 \
   --out "$P/the-power-of-love/cover.jpg"

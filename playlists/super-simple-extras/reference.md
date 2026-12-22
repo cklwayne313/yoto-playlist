@@ -108,14 +108,12 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 
 ## Cover build
 
-- **Character art:** Mario from Nintendo in the official vivid Nintendo style
-  (repainted 2026-12-22 on request — red cap, blue overalls, waving hello).
-  He is now part of the plate itself; the old chroma-key cutout
+- **Art:** official Nintendo eShop key art: Super Mario Bros. Wonder (the
+  trio running down the crop), used directly as the card background. The
+  title sits in the sky band above them on a cream halo; the painted plate
+  is kept beside it as `-plate-painted.jpg`, and the old chroma-key cutout
   `super-simple-extras-character.png` is no longer used.
-- **Background:** painted for this card — vivid Nintendo-style playroom with a
-  striped cream wall, a big window with blue sky, a table holding a red toy
-  bus, blue plane and stacking rings, and a green rug; no text — kept as
-  `.opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg`.
+  Stored as `.opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
   sheet:
@@ -123,8 +121,8 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 ```bash
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg \
-  --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
-  --title-bottom 0.44 \
+  --title EXTRA SONGS --colour '#0B6FA8' --max-size 128 \
+  --title-bottom 0.30 --halo '#FBF3DE' --halo-width 6 \
   --out playlists/super-simple-extras/cover.jpg
 ```
 
