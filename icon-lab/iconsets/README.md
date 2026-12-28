@@ -21,9 +21,22 @@ unchanged.
 | `hk-taxi.svg` | `1f695` | red body `#E04334`, dark red trim `#B02A21` | 交通工具 06 搭的士 |
 | `hk-ferry.svg` | `26f4` | green hull `#2E9E5B`, green funnel `#1F7A45` | 交通工具 09 搭渡輪 |
 | `metro.svg` | `1f687` | none | 交通工具 11 搭港鐵 |
+| `toilet.svg` | `1f6bd` | none | 生活歌 04 痾臭臭 |
+| `bubbles.svg` | `1fae7` | none | 生活歌 11 吹泡泡 |
+| `rotate-arrows.svg` | `1f504` | none | 動作歌 08 轉轉轉 |
+| `rock.svg` | `1faa8` | none | 遊戲歌 05 抌個大石頭 |
+| `ant.svg` | `1f41c` | none | 慢慢歌 07 勤力螞蟻懶蟋蟀; 動物歌 07 有隻蟻 |
+| `goose.svg` | `1fabf` | none | 慢慢歌 11 詠鵝 |
+| `cyclone.svg` | `1f300` | none | 童謠 02 氹氹轉 |
+| `mosquito.svg` | `1f99f` | none | 童謠 09 打開蚊帳 |
+| `laugh.svg` | `1f604` | none | 精選歌 08 開心笑 |
+| `lantern.svg` | `1f3ee` | none | 精選歌 10 元宵節 |
+| `rowing-boat.svg` | `1f6a3` | none | 精選歌 16 龍舟競渡，衝！ |
 
 Twemoji's tram `1f68b` was tried and dropped: it is a single-deck streetcar and
-did not read as the Hong Kong double-decker 電車 / 叮叮 at 16×16.
+did not read as the Hong Kong double-decker 電車 / 叮叮 at 16×16. Its rowing
+boat `1f6a3` is used for the dragon-boat race song instead of a dragon-boat
+silhouette, because the paddler and water read much more clearly at 16×16.
 
 ## Wikimedia Commons
 
