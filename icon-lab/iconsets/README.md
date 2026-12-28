@@ -19,9 +19,21 @@ unchanged.
 | `person-standing.svg` | `1f9cd` | none | 日常歌 12 頭頸手腳 |
 | `hk-minibus.svg` | `1f690` | cream body `#F3E3A3`, red roof/trim `#C0392B` | 日常歌 13 香港的交通工具; 交通工具 07 搭小巴 |
 | `hk-taxi.svg` | `1f695` | red body `#E04334`, dark red trim `#B02A21` | 交通工具 06 搭的士 |
-| `hk-tram.svg` | `1f68b` | green body `#2E9E5B` / `#1F7A45`, dark green `#165C34` | 交通工具 08 搭電車; 跳跳歌 13 媽媽帶我去搭叮叮 |
 | `hk-ferry.svg` | `26f4` | green hull `#2E9E5B`, green funnel `#1F7A45` | 交通工具 09 搭渡輪 |
 | `metro.svg` | `1f687` | none | 交通工具 11 搭港鐵 |
+
+Twemoji's tram `1f68b` was tried and dropped: it is a single-deck streetcar and
+did not read as the Hong Kong double-decker 電車 / 叮叮 at 16×16.
+
+## Wikimedia Commons
+
+| File | Source | Licence | Used on |
+|---|---|---|---|
+| `wikimedia/BSicon_DDTRAM.svg` | [BSicon DDTRAM.svg](https://commons.wikimedia.org/wiki/File:BSicon_DDTRAM.svg), author Sameboat | Public domain | 交通工具 08 搭電車; 跳跳歌 13 媽媽帶我去搭叮叮 |
+
+This is the Hong Kong double-deck tramway route-diagram icon: a green
+double-decker front view with two rows of windows, a yellow destination box
+and roof pole, which stays readable at 16×16.
 
 ## Rendering
 

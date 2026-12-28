@@ -1,0 +1,18 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="500" height="500" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <path id="tracks" style="fill:none;stroke:black;stroke-width:10" d="M 135,510 L 195,450 305,450 365,510"/>
+  <path id="wire" style="fill:black;stroke:black;stroke-width:10" d="M 250,0 L 250,100"/>
+  <rect id="top" fill="#bbbbbb" x="200" y="30" width="100" height="50"/>
+  <rect id="body" fill="darkgreen" x="140" y="50" width="220" height="380"/>
+  <rect id="bottom" fill="black" x="140" y="430" width="220" height="40"/>
+  <rect id="wu1" fill="#eeeeee" rx="5" x="150" y="80" width="40" height="70"/>
+  <rect id="wu2" fill="#eeeeee" rx="5" x="200" y="80" width="100" height="70"/>
+  <rect id="wu3" fill="#eeeeee" rx="5" x="310" y="80" width="40" height="70"/>
+  <rect id="wd1" fill="#eeeeee" rx="5" x="150" y="270" width="60" height="70"/>
+  <rect id="wd2" fill="#eeeeee" rx="5" x="220" y="270" width="60" height="70"/>
+  <rect id="wd3" fill="#eeeeee" rx="5" x="290" y="270" width="60" height="70"/>
+  <rect id="label" fill="yellow" x="215" y="210" width="70" height="40" style="stroke:black; stroke-width:2;"/>
+  <circle id="spot" cx="250" cy="400" r="17" fill="white" style="stroke:grey; stroke-width:5;"/>
+</svg>
