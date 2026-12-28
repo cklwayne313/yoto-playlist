@@ -15,8 +15,8 @@ unchanged.
 | File | Twemoji code | Change | Used on |
 |---|---|---|---|
 | `backpack.svg` | `1f392` | none | 日常歌 09 返學啦 |
-| `boy-face.svg` | `1f466` | none | 日常歌 11 眼耳口鼻 |
-| `person-standing.svg` | `1f9cd` | none | 日常歌 12 頭頸手腳 |
+| `boy-face.svg` | `1f466` | none | 日常歌 11 眼耳口鼻; 認知歌 03 眼耳口鼻 |
+| `person-standing.svg` | `1f9cd` | none | 日常歌 12 頭頸手腳; speech-therapy-english 08 and super-simple-favourites 08 Head Shoulders Knees And Toes |
 | `hk-minibus.svg` | `1f690` | cream body `#F3E3A3`, red roof/trim `#C0392B` | 日常歌 13 香港的交通工具; 交通工具 07 搭小巴 |
 | `hk-taxi.svg` | `1f695` | red body `#E04334`, dark red trim `#B02A21` | 交通工具 06 搭的士 |
 | `hk-ferry.svg` | `26f4` | green hull `#2E9E5B`, green funnel `#1F7A45` | 交通工具 09 搭渡輪 |
@@ -32,6 +32,19 @@ unchanged.
 | `laugh.svg` | `1f604` | none | 精選歌 08 開心笑 |
 | `lantern.svg` | `1f3ee` | none | 精選歌 10 元宵節 |
 | `rowing-boat.svg` | `1f6a3` | none | 精選歌 16 龍舟競渡，衝！ |
+| `pot-of-food.svg` | `1f372` | none | 認知歌 05 打邊爐 |
+| `swimming.svg` | `1f3ca` | none | 認知歌 07 游泳去 |
+| `face-mask.svg` | `1f637` | none | 社區英雄 05 抗疫天使 |
+| `playground-slide.svg` | `1f6dd` | none | 社區英雄 07 我愛遊樂場; 跳跳歌 09 去公園玩 |
+| `yoga.svg` | `1f9d8` | none | 開心歌 06 Q版護脊操 |
+| `running.svg` | `1f3c3` | none | 動作歌 01 跟我做早操 |
+| `open-hands.svg` | `1f450` | none | 動作歌 05 左手右手轉個圈 |
+| `pinching-hand.svg` | `1f90f` | none | 遊戲歌 03 抓抓抓 |
+| `toothbrush.svg` | `1faa5` | none | 跳跳歌 05 數字歌 刷牙歌 |
+| `walking.svg` | `1f6b6` | none | speech-therapy-actions 03 Forward and Back |
+| `man-walking.svg` | `1f6b6-200d-2642-fe0f` | none | speech-therapy-actions 08 Walking Down the Street |
+| `red-circle.svg` | `2b55` | none | speech-therapy-actions 05 Make A Circle |
+| `speech-balloon.svg` | `1f4ac` | none | speech-therapy-social 01 What's Your Name? |
 
 Twemoji's tram `1f68b` was tried and dropped: it is a single-deck streetcar and
 did not read as the Hong Kong double-decker 電車 / 叮叮 at 16×16. Its rowing
