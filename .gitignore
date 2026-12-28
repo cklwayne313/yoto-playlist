@@ -17,6 +17,9 @@ icon-lab/icons16/
 # downloaded reference art from Yoto product pages
 icon-lab/ref/
 
+# generated icon review sheets (icon-lab/audit.py)
+icon-lab/review/
+
 # youtube downloader
 .venv/
 downloads/
@@ -29,6 +32,7 @@ web/dist/
 web/src/data/playlists.json
 web/public/covers/
 web/public/covers-sheet.jpg
+web/public/card-icons/
 web/public/icons/
 
 # local tooling

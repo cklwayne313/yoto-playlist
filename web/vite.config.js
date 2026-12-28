@@ -28,10 +28,20 @@ export default defineConfig({
       },
       workbox: {
         // Shell + the 50 grid thumbnails are precached; full covers are fetched
-        // when a card is opened and kept after that.
+        // when a card is opened and kept after that. Chapter icons are small but
+        // numerous, so they cache on first view instead of bloating precache.
         globPatterns: ['**/*.{js,css,html,json,png,svg}'],
+        globIgnores: ['card-icons/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
+          {
+            urlPattern: /\/card-icons\/.*\.png(\?.*)?$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'card-icons',
+              expiration: { maxEntries: 1600, maxAgeSeconds: 60 * 60 * 24 * 90 }
+            }
+          },
           {
             // Versioned cover URLs (?v=...) make a changed cover a new cache
             // key; unchanged covers stay instant.

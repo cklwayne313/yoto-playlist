@@ -26,9 +26,12 @@ transition it names, sing the instruction, do the action, then pause and let him
 do the next step.
 
 - **歡迎歌** — the moment he arrives; wave and sit down.
-- **排隊歌** — before lining up; walk to the line, stand still, wait.
-- **搭校巴** — only if he takes one; otherwise it is still a vehicle song.
-- **校園設施歌** — name the classroom, toilet and playground as you pass them.
+- **排隊歌** — before lining up; one behind another, hands down, eyes front,
+  quiet.
+- **搭校巴** — the boarding steps: bag off, seatbelt on, sit well, look at the
+  scenery. Only if he takes one; otherwise it is still a vehicle song.
+- **校園設施歌** — name the music room, art room, library and playground as you
+  pass them.
 - **朝早返到課室要做啲乜** — bag away, then sit down.
 - **放學執書包** — bag packed, coat on, ready to go.
 - **沖廁歌** — the toilet steps, one at a time.
@@ -43,9 +46,9 @@ place.
 | # | 歌 | 長度 | 目標 | 頻道 | 聽 |
 |---|---|---|---|---|---|
 | 1 | 歡迎歌（早晨） | 1:12 | 打招呼、坐好 | 樂在課中 | https://youtu.be/0PzUpcQXTIQ |
-| 2 | 排隊歌（童聲版） | 1:00 | 排隊、輪流 | 樂在課中 | https://youtu.be/M5TjBQrYAsU |
-| 3 | 搭校巴 | 1:25 | 校車、交通工具 | 樂在課中 | https://youtu.be/MkYjx83GKAo |
-| 4 | 校園設施歌 | 1:18 | 課室、廁所、操場 | 樂在課中 | https://youtu.be/gmeHw2W9gV0 |
+| 2 | 排隊歌（童聲版） | 1:00 | 排隊、跟好、安靜 | 樂在課中 | https://youtu.be/M5TjBQrYAsU |
+| 3 | 搭校巴 | 1:25 | 上車程序、安全帶 | 樂在課中 | https://youtu.be/MkYjx83GKAo |
+| 4 | 校園設施歌 | 1:18 | 音樂室、視藝室、圖書館、操場 | 樂在課中 | https://youtu.be/gmeHw2W9gV0 |
 | 5 | 朝早返到課室要做啲乜 | 1:22 | 早晨程序、執書包 | 樂在課中 | https://youtu.be/_kKWvM6jV14 |
 | 6 | 放學執書包 | 1:28 | 放學程序、收拾 | 樂在課中 | https://youtu.be/f_-vFYk5Nnc |
 | 7 | 沖廁歌 | 2:13 | 廁所程序、自理 | 樂在課中 | https://youtu.be/Xp_IW6yFhno |
@@ -62,6 +65,10 @@ place.
   the children's-voice version, which is easier to join.
 - `洗手歌` already lives on `speech-therapy-cantonese-routines`, so it is not
   repeated here.
+- **Lyrics verified 2026-12-21** against the on-screen text (frame OCR): the
+  targets in the table are what the videos actually sing — 排隊歌 is 一個跟一個、
+  手放兩旁、雙眼望前、保持安靜 (no 輪流), and 校園設施歌 names 音樂室、視藝室、
+  圖書館、操場, not 課室 or 廁所.
 - No Mandarin. Hong Kong channel only.
 
 ## Cover build
@@ -90,6 +97,7 @@ python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
 ## Checklist
 
 - [x] every link opened and duration checked
+- [x] on-screen lyrics checked with OCR, 2026-12-21
 - [x] Hong Kong channels only, no Mandarin
 - [ ] listen through once
 - [ ] add the audio to a Make Your Own playlist

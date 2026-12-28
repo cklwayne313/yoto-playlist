@@ -9,6 +9,7 @@ Writes, all generated:
     web/public/covers/<folder>.jpg  400 px thumbnails for the grid
     web/public/covers/full/<folder>.jpg   638 x 1011 originals for the detail view
     web/public/covers-sheet.jpg     every cover on one page
+    web/public/card-icons/<folder>/<NN>.png  16x16 chapter icons
     web/public/icons/*.png          home-screen icons
 
 Parsing is not duplicated: RANKING.md and playlists/*/reference.md are read by
@@ -20,7 +21,10 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+import urllib.request
+from datetime import date
 
 from PIL import Image
 
@@ -78,6 +82,54 @@ def hhmm(total):
     return f"{total // 60}h {total % 60:02d}m"
 
 
+def updated_at(folder, src):
+    """The day the card folder last changed in git, as YYYY-MM-DD — the shelf's
+    "updated time". Falls back to the reference file's mtime when git is not
+    available (a zip download, or a shallow clone with no history)."""
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", f"playlists/{folder}"],
+            cwd=ROOT, capture_output=True, text=True, timeout=10)
+        day = out.stdout.strip()
+        if out.returncode == 0 and day:
+            return day
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return date.fromtimestamp(os.path.getmtime(src)).isoformat()
+
+
+ICON_CACHE = "/tmp/opencode/icon-cache"
+
+
+def icon_bytes(folder, key, mapping):
+    """The 16x16 PNG for one chapter: local icons/ first, else Yoto's CDN."""
+    local = os.path.join(ROOT, "playlists", folder, "icons", f"{key}.png")
+    if os.path.exists(local):
+        with open(local, "rb") as fh:
+            return fh.read()
+    value = mapping.get(key) or mapping.get(str(int(key)))
+    if not value:
+        return None
+    media_id = value.split("#", 1)[-1]
+    os.makedirs(ICON_CACHE, exist_ok=True)
+    cached = os.path.join(ICON_CACHE, f"{media_id}.png")
+    if os.path.exists(cached):
+        with open(cached, "rb") as fh:
+            return fh.read()
+    try:
+        req = urllib.request.Request(
+            f"https://media-static.yotomedia.com/icons/{media_id}",
+            headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = resp.read()
+    except Exception as exc:
+        print(f"  icon fetch failed: {folder}/{key} ({media_id}): {exc}")
+        return None
+    with open(cached, "wb") as fh:
+        fh.write(data)
+    return data
+
+
 def icons():
     """Home-screen icons drawn from shapes only, so the build needs no CJK font."""
     from PIL import ImageDraw
@@ -117,6 +169,10 @@ def main():
             if name.endswith(".jpg"):
                 os.remove(os.path.join(d, name))
 
+    shutil.rmtree(os.path.join(PUB, "card-icons"), ignore_errors=True)
+    os.makedirs(os.path.join(PUB, "card-icons"), exist_ok=True)
+    icon_digest = hashlib.sha1()
+
     ranking = build.parse_ranking()
     playlists = []
     total_min = 0
@@ -154,6 +210,25 @@ def main():
         for song in songs:
             song["lyrics"] = lyrics.get(song["n"], "")
 
+        icons_json = os.path.join(ROOT, "playlists", folder, "icons.json")
+        icon_map = {}
+        if os.path.exists(icons_json):
+            with open(icons_json, encoding="utf-8") as fh:
+                icon_map = json.load(fh)
+        for song in songs:
+            key = f"{song['n']:02d}"
+            data = icon_bytes(folder, key, icon_map)
+            if data:
+                rel = f"card-icons/{folder}/{key}.png"
+                dst = os.path.join(PUB, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                with open(dst, "wb") as fh:
+                    fh.write(data)
+                song["icon"] = rel
+                icon_digest.update(data)
+            else:
+                song["icon"] = ""
+
         cover_src = os.path.join(ROOT, "playlists", folder, "cover.jpg")
         if os.path.exists(cover_src):
             im = Image.open(cover_src).convert("RGB")
@@ -182,6 +257,7 @@ def main():
             "tracks": int(r["tracks"]),
             "songs": songs,
             "runtime": rt,
+            "updated": updated_at(folder, src),
             "speech": stars(r["speech"]),
             "age": stars(r["age"]),
             "verdict": r["verdict"],
@@ -203,7 +279,8 @@ def main():
             digest.update(fh.read())
     cover_version = digest.hexdigest()[:10]
     with open(os.path.join(DATA, "playlists.json"), "w", encoding="utf-8") as fh:
-        json.dump({"stats": stats, "coverVersion": cover_version, "playlists": playlists},
+        json.dump({"stats": stats, "coverVersion": cover_version,
+                   "iconVersion": icon_digest.hexdigest()[:10], "playlists": playlists},
                   fh, ensure_ascii=False)
 
     # contact sheet, written straight into the app's public folder
@@ -218,6 +295,7 @@ def main():
 
     print(f"data  -> {os.path.join(DATA, 'playlists.json')}")
     print(f"covers-> {os.path.join(PUB, 'covers')} (+ full/)")
+    print(f"icons -> {os.path.join(PUB, 'card-icons')}")
     print(f"{stats['count']} playlists · {stats['songs']} songs · {stats['runtime']}")
 
 

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import data from './data/playlists.json'
 
-const { stats, playlists, coverVersion } = data
+const { stats, playlists, coverVersion, iconVersion } = data
 const BASE = import.meta.env.BASE_URL
 const COVER_V = coverVersion ? `?v=${coverVersion}` : ''
+const ICON_V = iconVersion ? `?v=${iconVersion}` : ''
+const iconSrc = (song) => (song.icon ? `${BASE}${song.icon}${ICON_V}` : '')
 
 const LANGS = [['all', 'All'], ['cantonese', 'Cantonese'], ['english', 'English']]
 const SERIES = [['all', 'All series'], ['zeongogo', '志安哥哥'], ['kafoo', '嘉芙姐姐'],
@@ -17,7 +19,7 @@ const TARGETS = [['all', 'Any target'], ['animals', 'Animals'], ['body', 'Body']
   ['actions', 'Actions'], ['food', 'Food'], ['feelings', 'Feelings'], ['social', 'Social'],
   ['numbers', 'Numbers'], ['sounds', 'Noises'], ['choice', 'Choice'], ['concepts', 'Concepts']]
 const ENERGIES = [['all', 'Any energy'], ['calm', 'Calm'], ['mixed', 'Mixed'], ['active', 'Active']]
-const SORTS = [['rank', 'Best first'], ['short', 'Shortest first'], ['name', 'A–Z']]
+const SORTS = [['rank', 'Best first'], ['recent', 'Newest first'], ['short', 'Shortest first'], ['name', 'A–Z']]
 
 const countBy = (key) => Object.fromEntries(
   SERIES.map(([group]) => [group, group === 'all' ? playlists.length : playlists.filter(p => p.series === group).length])
@@ -141,6 +143,100 @@ function Card({ p }) {
   )
 }
 
+function PixelIcon({ song, cls = 'pixelTile-48' }) {
+  if (!song.icon) {
+    return <span className={`pixelTile ${cls} isMissing`} aria-hidden="true">?</span>
+  }
+  return (
+    <span className={`pixelTile ${cls}`}>
+      <img src={iconSrc(song)} alt="" width="16" height="16"
+        loading="lazy" decoding="async" />
+    </span>
+  )
+}
+
+function TrackIcons({ songs }) {
+  if (!songs || !songs.length) return null
+  const withIcon = songs.filter(t => t.icon).length
+  return (
+    <section className="trackIcons" aria-label="Track icons">
+      <div className="trackIconsHead">
+        <h2>Track icons</h2>
+        <span>{withIcon} of {songs.length} set · 3× and actual 16px</span>
+      </div>
+      <ol className="trackIconList">
+        {songs.map(t => (
+          <li key={t.n}>
+            <span className="trackIconNo">{String(t.n).padStart(2, '0')}</span>
+            <span className="trackIconPair">
+              <PixelIcon song={t} cls="pixelTile-48" />
+              <PixelIcon song={t} cls="pixelTile-16" />
+            </span>
+            <span className="trackIconTitle">{t.title}</span>
+            {t.length && <span className="trackIconLen">{t.length}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function IconReview({ q, onQ, onBack }) {
+  const needle = q.trim().toLowerCase()
+  const cards = playlists.filter(p => {
+    if (!needle) return true
+    const hay = [p.name, p.folder, p.kicker, ...(p.songs || []).map(t => t.title)]
+      .join(' ').toLowerCase()
+    return hay.includes(needle)
+  })
+  const totalIcons = playlists.reduce((n, p) => n + (p.songs || []).filter(t => t.icon).length, 0)
+  const totalSongs = playlists.reduce((n, p) => n + (p.songs || []).length, 0)
+  return (
+    <main className="iconsPage">
+      <div className="iconsTop">
+        <button className="back" type="button" onClick={onBack}>← Shelf</button>
+        <p className="detailLine">Icon review</p>
+        <h1 className="iconsTitle">Every song's chapter icon</h1>
+        <p className="iconsNote">
+          {totalIcons} icons across {totalSongs} songs · shown at 3× and actual 16×16 on Yoto.
+          Tap a card name to open its page.
+        </p>
+      </div>
+      <div className="iconsBar">
+        <label className="srOnly" htmlFor="iq">Filter icons</label>
+        <input className="search" id="iq" type="search" value={q}
+          placeholder="Filter cards or songs" aria-label="Filter cards or songs"
+          onChange={e => onQ(e.target.value)} />
+        <span className="counting">{cards.length} of {playlists.length} cards</span>
+      </div>
+      {cards.map(p => (
+        <section className="iconCard" key={p.folder}>
+          <div className="iconCardHead">
+            <div>
+              <p className="cardLine">{p.rank} · {p.kicker}</p>
+              <h2><a href={`#/p/${p.folder}`}>{p.name}</a></h2>
+            </div>
+            <span className="iconCardMeta">
+              {(p.songs || []).filter(t => t.icon).length}/{(p.songs || []).length} icons
+            </span>
+          </div>
+          <ol className="iconGrid">
+            {(p.songs || []).map(t => (
+              <li className="iconRow" key={t.n}>
+                <span className="trackIconNo">{String(t.n).padStart(2, '0')}</span>
+                <PixelIcon song={t} cls="pixelTile-48" />
+                <PixelIcon song={t} cls="pixelTile-16" />
+                <span className="iconRowTitle">{t.title}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      {!cards.length && <p className="empty">No card or song matches that.</p>}
+    </main>
+  )
+}
+
 function Detail({ p, onBack, track }) {
   const structured = Boolean(p.speechLevel || (p.targets && p.targets.length))
 
@@ -182,6 +278,7 @@ function Detail({ p, onBack, track }) {
         </div>
       </div>
       <p className="why">{p.why}</p>
+      <TrackIcons songs={p.songs} />
       <article className="prose" dangerouslySetInnerHTML={{ __html: p.body }} />
       {p.songs && p.songs.some(t => t.lyrics) && (
         <section className="lyricsBlock" aria-label="Lyrics">
@@ -220,7 +317,7 @@ export default function App() {
     target: params.target || 'all',
     energy: params.energy || 'all',
   }
-  const sort = params.sort === 'short' || params.sort === 'name' ? params.sort : 'rank'
+  const sort = ['short', 'name', 'recent'].includes(params.sort) ? params.sort : 'rank'
 
   const set = (patch, replace = true) => go(path, { ...params, ...patch }, replace)
 
@@ -228,6 +325,7 @@ export default function App() {
     const list = playlists.filter(p => matchesFilters(p, filters, q))
     if (sort === 'name') list.sort((a, b) => shortName(a).localeCompare(shortName(b), 'zh-Hant'))
     if (sort === 'short') list.sort((a, b) => (minutesOf(a) ?? 99) - (minutesOf(b) ?? 99) || a.rank - b.rank)
+    if (sort === 'recent') list.sort((a, b) => (b.updated || '').localeCompare(a.updated || '') || a.rank - b.rank)
     if (sort === 'rank') list.sort((a, b) => a.rank - b.rank)
     return list
   }, [q, filters.lang, filters.series, filters.length, filters.use, filters.level, filters.target, filters.energy, sort])
@@ -273,6 +371,7 @@ export default function App() {
     }
   }, [q, filters.lang, filters.series, filters.length, filters.use, filters.level, filters.target, filters.energy])
   const detail = path.startsWith('/p/') ? playlists.find(p => p.folder === path.slice(3)) : null
+  const iconReview = path === '/icons'
 
   const onBack = () => {
     if (window.history.length > 1) window.history.back()
@@ -291,7 +390,21 @@ export default function App() {
         <Detail p={detail} onBack={onBack} track={params.track} />
         <footer className="foot">
           <span>Art belongs to its owners · built from RANKING.md</span>
-          <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>All covers</a>
+          <span>
+            <a href="#/icons">Track icons</a> · <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>All covers</a>
+          </span>
+        </footer>
+      </div>
+    )
+  }
+
+  if (iconReview) {
+    return (
+      <div className="app">
+        <IconReview q={q} onQ={v => go('/icons', { q: v }, true)} onBack={onBack} />
+        <footer className="foot">
+          <span>{stats.songs} songs · {stats.runtime}</span>
+          <a href="#/">Back to the shelf</a>
         </footer>
       </div>
     )
@@ -317,6 +430,8 @@ export default function App() {
             {stats.songs} songs · {stats.runtime}
             <br />
             <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>Every cover on one page</a>
+            <br />
+            <a href="#/icons">Review track icons</a>
           </p>
         </div>
       </div>
@@ -415,6 +530,7 @@ export default function App() {
             {songHits.map(({ p, t }) => (
               <li key={`${p.folder}-${t.n}`}>
                 <a href={`#/p/${p.folder}?track=${t.n}`}>
+                  <PixelIcon song={t} cls="pixelTile-32" />
                   <span className="songHitTitle">{t.title}</span>
                   <span className="songHitCard">{p.name}</span>
                   {t.lyrics && <span className="songHitLine">{snippet(t.lyrics, q)}</span>}
@@ -437,7 +553,9 @@ export default function App() {
 
       <footer className="foot">
         <span>{stats.songs} songs · {stats.runtime} · art belongs to its owners</span>
-        <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>Every cover on one page</a>
+        <span>
+          <a href="#/icons">Track icons</a> · <a href={`${BASE}covers-sheet.jpg${COVER_V}`}>Every cover on one page</a>
+        </span>
       </footer>
     </div>
   )

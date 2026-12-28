@@ -244,7 +244,9 @@ source of truth, and React never parses it.
 
 On a phone the app installs to the home screen and works offline: the shell, the
 data and every cover thumbnail are precached, and full covers are cached as you
-open them.
+open them. Chapter icons are exported alongside each card — open a card to see
+its track icons at 3× and actual 16×16 size, or use *Review track icons*
+(`#/icons`) to scan every card's icons on one page.
 
 Publishing is automatic: `.github/workflows/pages.yml` builds `web/dist` and
 deploys it to GitHub Pages on every push to `main`. The site lives under
