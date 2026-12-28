@@ -122,7 +122,7 @@ explicitly (check `icon-lab/find_card.py <name>` for candidates) or leave the
 icons as they are. Never force icons from a card whose tracklist does not
 overlap — wrong art is worse than generic art.
 
-### Custom cards — generate crisp 16x16 pixel-art sprites
+### Custom cards — find good art online, then pixelize
 
 The public Yoto catalog is only ~465 generic icons. It does not have a Hong
 Kong minibus, green tram, school bag, or most Cantonese song subjects, and
@@ -130,57 +130,64 @@ picking "close enough" (a double-decker for 小巴, a building for 返學啦) is
 made icons misleading. Since he reads the icons, each one must show the song's
 actual subject or action.
 
-**Do not crop video frames down to 16x16** — video crops turn soft and muddy.
-Use the original `icon-lab/` pixel-art pipeline: generate a full-size sprite,
-then snap it to 16x16 with nearest-neighbour sampling.
+**Prefer existing art found online over generating new illustrations, and do
+not crop video frames down to 16x16.** Flat vector/emoji art with a consistent
+style pixelizes cleanly; generated pixel art and video crops come out noisy or
+muddy. (The `yoto-cover` skill follows the same rule: find real art first.)
 
-1. **Generate the full-size source illustration** (1024–1600 px, square) with
-   the image tool, using existing sprites in `icon-lab/src/` and
-   `icon-lab/sheet.png` as style references. Use one concrete subject per
-   icon and this prompt pattern:
+1. **Find a simple flat source icon** — one concrete subject, 1:1, ideally SVG:
+   - **Twemoji** (CC BY 4.0, simple flat shapes, works well at 16px):
+     `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/<code>.svg`
+     — `1f690` minibus, `1f695` taxi, `1f68b` tram, `26f4` ferry, `1f687`
+     metro, `1f392` backpack, `1f466` boy face (eyes/ears/nose/mouth),
+     `1f9cd` person standing (full body).
+   - **OpenMoji** (CC BY-SA 4.0) or public-domain vector icons (SVG Repo,
+     Wikimedia Commons) for a more specific object, e.g. `BSicon DDTRAM.svg`
+     for a green Hong Kong double-decker tram.
+   - Publisher/song art is fine when it is already a clean flat illustration
+     (not a screenshot with UI/text).
 
-   > Use the reference images ONLY for pixel-art style: chunky 16-bit
-   > game-sprite pixels, bold dark-brown outline, flat bright colours, simple
-   > centred subject on a plain light-green background (#8ED36A). Create a
-   > square 1:1 pixel-art game icon sprite of **\<one concrete subject\>**,
-   > centred and filling most of the frame. No text, no letters, no extra
-   > objects, no gradients, no shadows.
+   For Hong Kong colourways, recolour the SVG by swapping its fill hex values
+   — e.g. minibus cream `#F3E3A3` with red trim `#C0392B`; taxi red `#E04334`;
+   tram green `#2E9E5B`; ferry hull green `#2E9E5B`. Keep the modified SVGs in
+   `icon-lab/iconsets/<set>/` and record source, licence and changes in
+   `icon-lab/iconsets/README.md`. The current Twemoji set lives in
+   `icon-lab/iconsets/twemoji/`.
 
-   Subjects that worked: a red children's school backpack (返學啦); a happy
-   toddler's face with eyes, ears, nose and mouth (眼耳口鼻); a toddler
-   standing with arms out, full body (頭頸手腳); a cream Hong Kong minibus
-   with red roof (小巴 / 香港的交通工具); a red Hong Kong taxi (的士); a green
-   double-decker tram (電車 / 叮叮); a green-and-white Star Ferry (渡輪); a
-   white metro train with a red stripe (港鐵). Save the source under
-   `icon-lab/src/<name>.webp` (gitignored).
+2. **Rasterise directly to 16x16 with a transparent background.** Render the
+   SVG at 16×16 in headless Chrome (no green backdrop, no added outline):
 
-2. **Snap the sprites to 16x16 with `build_icons.py`** (nearest-neighbour
-   keeps the hard pixel edges; `--crop 0.0 --colors 0` keeps the generated
-   palette intact). Copy the sources to a temp folder with numeric names if
-   you want a clean batch:
-
-   ```bash
-   /usr/bin/python3 icon-lab/build_icons.py /tmp/opencode/pixel-src /tmp/opencode/pixel-16 \
-     --crop 0.0 --colors 0 --sheet /tmp/opencode/pixel-16-sheet.png
+   ```html
+   <html><body style="margin:0;background:transparent">
+     <img src="file:///abs/path/icon.svg"
+          style="display:block;width:16px;height:16px">
+   </body></html>
    ```
 
-   Use `/usr/bin/python3` for the PIL tools — `.venv` does not ship Pillow.
-   `build_icons.py` (NEAREST) gives the crisp sprite look; `pixelate.py`
-   (BOX downscale + palette) is for non-pixel illustrations and comes out
-   softer, so prefer `build_icons.py`.
+   ```bash
+   google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+     --force-device-scale-factor=1 --default-background-color=00000000 \
+     --window-size=16,16 --screenshot=playlists/<name>/icons/NN.png \
+     file:///tmp/icon.html
+   ```
 
-3. **Review at real size before applying.** Copy the chosen 16x16 PNGs into
+   Then zero out near-transparent pixels (alpha < 8 → 0). If you are working
+   from a large raster illustration instead of an SVG, `icon-lab/build_icons.py`
+   (nearest-neighbour) still snaps it to 16x16; `pixelate.py` (BOX + limited
+   palette) is softer. `/usr/bin/python3` is the Python with Pillow installed
+   — `.venv` lacks it.
+
+3. **Review at real size before applying.** Put the 16x16 PNGs in
    `playlists/<name>/icons/NN.png` and run the review sheet:
 
    ```bash
    /usr/bin/python3 icon-lab/audit.py <name>      # or --all
-   # writes icon-lab/review/<name>.png, 3x/4x preview + actual 16x16 size
+   # writes icon-lab/review/<name>.png, 4x preview + actual 16x16 size
    ```
 
    Every row must read as the song title at 16x16, be distinct from the other
-   icons on the card, and be something a 2-year-old can name. If a sprite is
-   muddy or has too much detail, regenerate the source with fewer elements and
-   a bigger subject — don't shrink or blur it.
+   icons on the card, and be something a 2-year-old can name. Recolour or pick
+   a simpler source if it is unclear — don't blur or shrink it.
 
 4. **Apply to the card and record it:**
 
