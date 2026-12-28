@@ -83,7 +83,14 @@ def main() -> None:
 
     card["cardId"] = card_id
     y.api("POST", "/content", token, payload=card)
-    print(f"updated {card_id}")
+
+    icons_json = folder / "icons.json"
+    local_icons = (json.loads(icons_json.read_text())
+                   if icons_json.exists() else {})
+    local_icons.update(uploaded)
+    icons_json.write_text(
+        json.dumps(dict(sorted(local_icons.items())), indent=2) + "\n")
+    print(f"updated {card_id} (+ {len(uploaded)} icons in icons.json)")
 
 
 if __name__ == "__main__":

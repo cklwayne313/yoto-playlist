@@ -94,7 +94,7 @@ refresh automatically.
 One chapter per song. The new `cardId` is written into `playlist.json`.
 Uploading again updates the same card in place.
 
-## 5. Icons — official first, then the song's own video art
+## 5. Icons — official retail card first, then crisp pixel art
 
 Every card's chapter icons should match the retail card when one exists.
 
@@ -122,7 +122,7 @@ explicitly (check `icon-lab/find_card.py <name>` for candidates) or leave the
 icons as they are. Never force icons from a card whose tracklist does not
 overlap — wrong art is worse than generic art.
 
-### Custom cards — icon quality rules
+### Custom cards — generate crisp 16x16 pixel-art sprites
 
 The public Yoto catalog is only ~465 generic icons. It does not have a Hong
 Kong minibus, green tram, school bag, or most Cantonese song subjects, and
@@ -130,57 +130,73 @@ picking "close enough" (a double-decker for 小巴, a building for 返學啦) is
 made icons misleading. Since he reads the icons, each one must show the song's
 actual subject or action.
 
-1. **Prefer the song's own video art.** Word-card videos and thumbnails show
-   the exact picture he already recognises (cream minibus with red roof, red
-   school bag, green tram). Use the first or key frame:
+**Do not crop video frames down to 16x16** — video crops turn soft and muddy.
+Use the original `icon-lab/` pixel-art pipeline: generate a full-size sprite,
+then snap it to 16x16 with nearest-neighbour sampling.
+
+1. **Generate the full-size source illustration** (1024–1600 px, square) with
+   the image tool, using existing sprites in `icon-lab/src/` and
+   `icon-lab/sheet.png` as style references. Use one concrete subject per
+   icon and this prompt pattern:
+
+   > Use the reference images ONLY for pixel-art style: chunky 16-bit
+   > game-sprite pixels, bold dark-brown outline, flat bright colours, simple
+   > centred subject on a plain light-green background (#8ED36A). Create a
+   > square 1:1 pixel-art game icon sprite of **\<one concrete subject\>**,
+   > centred and filling most of the frame. No text, no letters, no extra
+   > objects, no gradients, no shadows.
+
+   Subjects that worked: a red children's school backpack (返學啦); a happy
+   toddler's face with eyes, ears, nose and mouth (眼耳口鼻); a toddler
+   standing with arms out, full body (頭頸手腳); a cream Hong Kong minibus
+   with red roof (小巴 / 香港的交通工具); a red Hong Kong taxi (的士); a green
+   double-decker tram (電車 / 叮叮); a green-and-white Star Ferry (渡輪); a
+   white metro train with a red stripe (港鐵). Save the source under
+   `icon-lab/src/<name>.webp` (gitignored).
+
+2. **Snap the sprites to 16x16 with `build_icons.py`** (nearest-neighbour
+   keeps the hard pixel edges; `--crop 0.0 --colors 0` keeps the generated
+   palette intact). Copy the sources to a temp folder with numeric names if
+   you want a clean batch:
 
    ```bash
-   # preview + save playlists/<name>/icons/NN.png (no upload)
-   /usr/bin/python3 icon-lab/frame_icon.py cantonese-transport-songs 07 \
-     --video https://youtu.be/XIMZD1dPAHU --time 22 \
-     --crop 60,30,580,215 --outline
-
-   # upload the saved icon, patch the card, update icons.json
-   /usr/bin/python3 icon-lab/frame_icon.py cantonese-transport-songs 07 \
-     --video XIMZD1dPAHU --time 22 --crop 60,30,580,215 --outline --apply
+   /usr/bin/python3 icon-lab/build_icons.py /tmp/opencode/pixel-src /tmp/opencode/pixel-16 \
+     --crop 0.0 --colors 0 --sheet /tmp/opencode/pixel-16-sheet.png
    ```
 
-   `frame_icon.py` grabs a 640x360 frame, floods out the flat background,
-   crops, fits it into 16x16 with a small palette and can add a 1px dark
-   outline (`--outline`). `--image path` does the same for a local image
-   (thumbnail, Twemoji/OpenMoji PNG, generated art). Use `/usr/bin/python3`
-   for the PIL tools — `.venv` does not ship Pillow.
+   Use `/usr/bin/python3` for the PIL tools — `.venv` does not ship Pillow.
+   `build_icons.py` (NEAREST) gives the crisp sprite look; `pixelate.py`
+   (BOX downscale + palette) is for non-pixel illustrations and comes out
+   softer, so prefer `build_icons.py`.
 
-2. **A public icon is fine only when it is an exact match** (sun, apple,
-   panda, toothbrush). Avoid reusing generic buildings, buses, hands or
-   symbols for specific songs, and don't repeat one icon for two different
-   tracks on the same card.
-
-3. **Generation is a fallback, not the default.** A different image model is
-   not required: at 16x16 the constraints matter more than the model. If you
-   do generate, ask for one flat icon on a plain background — single subject,
-   bold dark outline, 4-8 flat colours, no text — then run it through
-   `frame_icon.py --image ... --outline` and inspect it at real size. The
-   song's on-screen art is still more faithful and free.
-
-4. **Review every changed card on a contact sheet before calling it done:**
+3. **Review at real size before applying.** Copy the chosen 16x16 PNGs into
+   `playlists/<name>/icons/NN.png` and run the review sheet:
 
    ```bash
    /usr/bin/python3 icon-lab/audit.py <name>      # or --all
-   # writes icon-lab/review/<name>.png, 4x preview + actual 16x16 size
+   # writes icon-lab/review/<name>.png, 3x/4x preview + actual 16x16 size
    ```
 
-   Check each row: does the picture read as the song title at 16x16, is it
-   distinct from the others on the card, and is it something a 2-year-old can
-   name? Fix before applying (or re-run `frame_icon.py --apply`).
+   Every row must read as the song title at 16x16, be distinct from the other
+   icons on the card, and be something a 2-year-old can name. If a sprite is
+   muddy or has too much detail, regenerate the source with fewer elements and
+   a bigger subject — don't shrink or blur it.
 
-Fallbacks when there is no usable video art:
+4. **Apply to the card and record it:**
 
-- keep the existing public icons, or
-- pick public icons manually from `icons-public.json` into `playlists/<name>/icons.json`
-  (`{"01": "yoto:#<mediaId>"}`) and re-run `./playlist.py upload <name>`, or
-- generate custom 16x16 pixel art with `icon-lab/` (`build_icons.py` then
-  `apply_icons.py`, or `frame_icon.py --image ... --outline --apply`).
+   ```bash
+   /usr/bin/python3 icon-lab/apply_icons.py <name> --dir playlists/<name>/icons
+   ```
+
+   This uploads each PNG as a Yoto display icon, patches chapter and track
+   icons in place, and records the media ids in `icons.json`. Chapters without
+   a PNG in `--dir` are left untouched.
+
+Public icons are fine only when they are an exact match (sun, apple, panda,
+toothbrush). Pick from `icons-public.json` into `playlists/<name>/icons.json`
+(`{"01": "yoto:#<mediaId>"}`) and re-run `./playlist.py upload <name>` if you
+use one. Never reuse a generic building/bus/hand for a specific song, and
+don't repeat one icon for two different tracks on the same card.
 
 ## 6. Artwork-only / title-only updates
 
