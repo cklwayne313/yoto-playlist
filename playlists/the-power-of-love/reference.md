@@ -5,7 +5,8 @@
 **Source:** 2×CD, Warner Strategic Marketing / Sony Music, Hong Kong, 2002 (5046-60173-2)
 **Cover:** `cover.jpg` — a painted dusk hill with Mario and Peach (Nintendo)
 holding hands; `HimHim` mark and plain type. Not the CD sleeve, and not
-official Yoto artwork. See Cover build below.
+official Yoto artwork. Make Your Own card, not a retail Yoto card. See Cover
+build below.
 **Tracks:** 18 · **Runtime:** 78:17 · **Status:** track list verified against the CD release
 
 This is a grown-ups card, kept outside the 51-card toddler shelf. It is not in
@@ -69,3 +70,10 @@ python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
 ```
 
 - Not official Yoto art. Personal card only.
+
+## Checklist
+
+- [x] every link opened and duration checked
+- [ ] listen through once
+- [x] add the audio to a Make Your Own playlist
+- [ ] link the blank card

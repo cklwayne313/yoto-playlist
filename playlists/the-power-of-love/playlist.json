@@ -1,0 +1,11 @@
+{
+  "title": "The Power Of Love",
+  "artist": "Various Artists",
+  "description": "18 love songs for grown-ups.",
+  "cardId": "bQLuU",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

@@ -1,0 +1,11 @@
+{
+  "title": "\u8fd4\u5b78\u6b4c",
+  "artist": "HimHim",
+  "description": "8 Cantonese nursery routine songs for little ears.",
+  "cardId": "hbQzA",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

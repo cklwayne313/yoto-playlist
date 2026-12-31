@@ -1,0 +1,11 @@
+{
+  "title": "Extra Songs",
+  "artist": "Super Simple Songs",
+  "description": "15 extra Super Simple songs for little ears.",
+  "cardId": "6eyOw",
+  "cover": "cover.png",
+  "icons": "icons.json",
+  "audio": "audio",
+  "build": "build",
+  "trim": true
+}

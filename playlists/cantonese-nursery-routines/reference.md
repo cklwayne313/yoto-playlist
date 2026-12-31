@@ -18,7 +18,7 @@ short tracks for the transitions that repeat every morning and afternoon.
 (from Eric Hill's *Where's Spot?*) looking up at a hanging coral backpack,
 cubbies, a mustard coat and tiny shoes, in the same gouache style; `HimHim`
 mark and plain type. The character is the publisher's art; the scene and
-lettering are ours. Not a Yoto card.
+lettering are ours. Make Your Own card, not a retail Yoto card.
 **Tracks:** 8 · **Runtime:** 11:00 · **Status:** verified
 
 ## 點用（how to use it）
@@ -105,5 +105,5 @@ python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
 - [x] on-screen lyrics checked with OCR, 2026-12-21
 - [x] Hong Kong channels only, no Mandarin
 - [ ] listen through once
-- [ ] add the audio to a Make Your Own playlist
+- [x] add the audio to a Make Your Own playlist
 - [ ] link the blank card

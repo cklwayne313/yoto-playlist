@@ -18,7 +18,7 @@ no duplicate entries.
 **Cover:** `cover.jpg` — the pink pal from Super Simple's Noodle & Pals,
 painted into a bright playroom with a toy bus, plane, stacking rings, blocks and
 counting beads; `HimHim` mark. Official Super Simple character art on our
-painted background; not a Yoto card.
+painted background; Make Your Own card, not a retail Yoto card.
 **Tracks:** 15 · **Runtime:** 38:40 · **Status:** verified
 
 ## How to use it
@@ -134,5 +134,5 @@ python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
 
 - [x] every link opened and duration checked
 - [ ] listen through once
-- [ ] add the audio to a Make Your Own playlist
+- [x] add the audio to a Make Your Own playlist
 - [ ] link the blank card
