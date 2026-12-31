@@ -15,9 +15,10 @@ speech:
 **Inspired by:** the 177-song Super Simple *Sing Along* index you sent, minus
 everything already on the shelf. One version of each song, no seasonal tracks,
 no duplicate entries.
-**Cover:** `cover.jpg` — Noodle from the official *Stand Up, Sit Down* video,
-standing at a low table with a toy bus, plane and stacking rings; `HimHim` mark.
-Official Super Simple character art on our painted background; not a Yoto card.
+**Cover:** `cover.jpg` — the pink pal from Super Simple's Noodle & Pals,
+painted into a bright playroom with a toy bus, plane, stacking rings, blocks and
+counting beads; `HimHim` mark. Official Super Simple character art on our
+painted background; not a Yoto card.
 **Tracks:** 15 · **Runtime:** 38:40 · **Status:** verified
 
 ## How to use it
@@ -98,24 +99,22 @@ Free printables that pair with the shelf — personal use, not for redistributio
 - [Give Me Something Good To Eat coloring page](https://supersimple.com/free-printables/give-me-something-good-to-eat-noodle-and-pals-version-coloring-page/)
   — food
 
-Not usable for the cover: the 800 × 800 song thumbnails are close-up heads on
-sunbursts, so they do not key cleanly, and the circular Noodle face badge is a
-head, not a full body. The card stays character-free; the painted playroom does
-the work.
+For the cover, the pink pal comes from Super Simple's official full-body
+Noodle & Pals character line-up on supersimple.com/noodle-and-pals/; the
+circular face badges are head-only, so they were not used.
 
 Next strongest candidates from the same page: `My Yellow Car` (2:59) for
 vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 
 ## Cover build
 
-- **Character art:** Super Simple's Noodle, cut from the official *Stand Up,
-  Sit Down* video at **0:19** (full body, arms out, plain blue panel). Background
-  removed with `rembg`; kept as
-  `.opencode/skills/yoto-cover/assets/super-simple-extras-character.png`.
-  Official Super Simple art, personal card only.
-- **Background:** painted for this card — cream playroom with sage pinstripe
-  wallpaper, a window, a low table with a toy bus, plane and stacking rings, and
-  an open left side for Noodle; no text — kept as
+- **Character art:** the pink pal from Super Simple's official Noodle & Pals
+  character line-up, painted into the playroom plate in the house soft gouache
+  style. Official Super Simple art, personal card only; the pal is baked into
+  the plate, so there is no separate character cut-out.
+- **Background:** painted for this card — cream pinstripe playroom with window,
+  bunting, low table with a toy bus, plane and stacking rings, blocks and
+  counting beads; no text — kept as
   `.opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg`.
 - **Composed** with the `yoto-cover` skill at **638 × 1011 px, 300 DPI**
   (54 × 85.6 mm) — one image per card, used for the app upload and the print
@@ -124,8 +123,6 @@ vehicles + colour and `I'm A Little Train` (2:29) for train parts.
 ```bash
 python3 .opencode/skills/yoto-cover/scripts/build_cover.py \
   --bg .opencode/skills/yoto-cover/assets/super-simple-extras-plate.jpg \
-  --char .opencode/skills/yoto-cover/assets/super-simple-extras-character.png \
-  --char-top 0.45 --char-x -0.14 --char-bottom 0.0 \
   --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
   --title-bottom 0.38 \
   --out playlists/super-simple-extras/cover.jpg

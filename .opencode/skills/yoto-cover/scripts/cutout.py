@@ -24,12 +24,15 @@ def main():
     ap.add_argument("--erode", type=int, default=2)
     ap.add_argument("--feather", type=float, default=55.0,
                     help="width of the soft alpha ramp, in colour distance")
+    ap.add_argument("--key", default="0,177,64",
+                    help="chroma background RGB, e.g. 255,0,255 for magenta")
     args = ap.parse_args()
 
     im = Image.open(args.src).convert("RGB")
     rgb = np.asarray(im).astype(np.float32)
+    key = np.array([int(v) for v in args.key.split(",")], dtype=np.float32)
 
-    dist = np.sqrt(((rgb - KEY) ** 2).sum(axis=2))
+    dist = np.sqrt(((rgb - key) ** 2).sum(axis=2))
 
     # soft edge: a ramp between two thresholds, not a hard cut, so the
     # silhouette stays smooth at card size

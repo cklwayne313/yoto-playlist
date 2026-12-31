@@ -110,9 +110,11 @@ the Make Your Own card, and it looks the same on the player.
   characters are Super Simple's; the backgrounds and lettering are ours.
 - `super-simple-favourites` has a custom cover: Super Simple's Noodle character
   on flat cream, titled *My Favourites*.
-- `super-simple-extras` puts Super Simple's Noodle at a low table with a toy
-  bus, plane and stacking rings, titled *Extra Songs*. The painted toddler stays
-  on `cantonese-nursery-routines` (hanging up his backpack).
+- `super-simple-extras` paints the pink Noodle & Pals pal into the playroom
+  with a toy bus, plane, stacking rings, blocks and counting beads, titled
+  *Extra Songs*. `cantonese-nursery-routines` puts Spot the Dog (from Eric
+  Hill's *Where's Spot?*) in the painted cloakroom, looking up at the hanging
+  coral backpack.
 - Each Cantonese collection carries **its own character**, one per card and never
   repeated: Super Simple art on the eight 志安/天晴 cards (Bumble Num, Noodle &
   Pals, Rhymington Square, Peekaboo Cat, the smiling sun) and Pinkfong's Shark

@@ -73,12 +73,10 @@ build_en speech-therapy-social    '#902D65' 124 PRE-SCHOOL "$SPE" SOCIAL  SONGS
 build_en speech-therapy-feelings  '#74380F' 120 PRE-SCHOOL "$SPE" FEELING SONGS
 build_en super-simple-favourites  '#0B6FA8' 118 -         -    MY PICKS
 
-# Extra Songs puts Noodle at the play table; the title sits in the open striped
-# wall above him.
+# Extra Songs has the pink Noodle & Pals pal painted into the playroom plate;
+# the title sits in the open striped wall above.
 python3 "$S/build_cover.py" \
   --bg "$A/super-simple-extras-plate.jpg" \
-  --char "$A/super-simple-extras-character.png" \
-  --char-top 0.45 --char-x -0.14 --char-bottom 0.0 \
   --title EXTRA SONGS --colour '#0B6FA8' --max-size 118 \
   --title-bottom 0.38 \
   --out "$P/super-simple-extras/cover.jpg"
@@ -97,11 +95,10 @@ build_cjk cantonese-singles           '#603562' 志安哥哥 "$ZHI"  140 精選�
 build_cjk speech-therapy-cantonese        '#165462' 學前 "$YIN" 140 說話歌
 build_cjk speech-therapy-cantonese-animals '#235325' 學前 "$YIN" 140 動物歌
 
-# 返學歌 has a painted toddler integrated into the plate, so its title sits
-# at the same band as the other character cards.
+# 返學歌 has Spot painted into the cloakroom plate, looking up at the backpack.
 python3 "$S/build_cover.py" \
   --bg "$A/cantonese-nursery-routines-plate.jpg" --font "$CJK" --jitter 0.35 \
-  --title-bottom 0.38 --max-size 140 \
+  --title-bottom 0.42 --max-size 140 \
   --series 學前 --series-colour "$YIN" --series-size "$SERIES_SIZE" \
   --title 返學歌 --colour '#B4401C' \
   --out "$P/cantonese-nursery-routines/cover.jpg"
